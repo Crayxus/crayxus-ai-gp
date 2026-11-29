@@ -68,8 +68,9 @@ h2{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;line-height:1.1;margin
 select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{font-weight:500;color:var(--mute);text-align:left;font-size:13px;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:500;color:var(--mute);text-align:left;font-size:13px;padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+@media(min-width:1000px) and (max-width:1560px){.hide-l{display:none}}
 tr:last-child td{border-bottom:0}
 td.r,th.r{text-align:right}
 td .g{font-weight:600}
@@ -136,7 +137,7 @@ dialog::backdrop{background:rgb(0 0 0/.5)}
 
     <section>
       <h1>NVIDIA B300, billed by the second.</h1>
-      <p class="lede">Rent verified B300 machines in North America, Europe and Asia through one Australian account. Per-second billing in AUD, prepaid credit, no contract.</p>
+      <p class="lede">Rent B300 machines in North America, Europe and Asia through one Australian account. Every host is labelled verified or not verified. Per-second billing in AUD, prepaid credit, no contract.</p>
       <div class="specs">
         <div><b>288 GB</b><span>HBM3e per GPU</span></div>
         <div><b>8 TB/s</b><span>memory bandwidth</span></div>
@@ -153,26 +154,28 @@ dialog::backdrop{background:rgb(0 0 0/.5)}
       </div>
       <div class="scale" id="scale"></div>
       <div class="gpus" id="gpus"></div>
-      <div class="mfoot"><span>Example instance. Billed every second while it runs.</span><button class="btn ghost" type="button" id="mToggle">Stop</button></div>
+      <div class="mfoot"><span id="mNote">Example instance. Billed every second while it runs.</span><span style="display:flex;gap:8px"><button class="btn ghost" type="button" id="mToggle">Stop</button><button class="btn ghost" type="button" id="mKill">Destroy</button></span></div>
     </section>
 
     <section id="market">
       <h2>B300 machines available now</h2>
-      <p class="sub">Prices per hour for the whole machine, in AUD excluding GST.</p>
+      <p class="sub">Prices per hour for the whole machine, in AUD excluding GST, as listed on <span id="asOf"></span>. Listings and prices change daily. Machine numbers and addresses are partly hidden; the full connection details appear only in your account after launch.</p>
       <div class="bar">
         <select id="fN" aria-label="GPUs"><option value="">Any size</option><option value="1">1 GPU</option><option value="2">2 GPUs</option><option value="4">4 GPUs</option><option value="8">8 GPUs</option></select>
         <select id="fV" aria-label="Verification"><option value="">All hosts</option><option value="v">Verified only</option></select>
         <select id="fSort" aria-label="Sort"><option value="g">Price per GPU</option><option value="p">Price per machine</option><option value="r">Reliability</option></select>
       </div>
-      <div class="scroll"><table><thead><tr><th>Machine</th><th class="hide-s">Location</th><th class="hide-m">Reliability</th><th class="r hide-s">Per GPU</th><th class="r">Per hour</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Machine</th><th class="hide-s">Location</th><th class="hide-m">Reliability</th><th class="r hide-s hide-l">Per GPU</th><th class="r">Per hour</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
     </section>
 
     <section id="pricing">
       <h2>Pay for seconds, not hours</h2>
-      <p class="sub">Running instances draw down prepaid credit each second. Stop one and only its disk keeps billing.</p>
+      <p class="sub">Running instances draw down prepaid credit each second. Stop one and only its disk keeps billing. Destroy it and billing ends.</p>
       <div class="grid2">
-        <div class="card"><h3>Compute</h3><p>Hourly price ÷ 3600, charged each second from boot to stop. 60-second minimum per start.</p></div>
-        <div class="card"><h3>Disk</h3><p>A$0.35 per GB-month while the instance exists, running or stopped.</p></div>
+        <div class="card"><h3>Compute</h3><p>Hourly price ÷ 3600, charged each second while the instance runs.</p></div>
+        <div class="card"><h3>Disk</h3><p>A$0.35 per GB-month while the instance exists, running or stopped. Destroy the instance to stop all charges.</p></div>
+        <div class="card"><h3>Stopped instances</h3><p>Stopping keeps your disk but releases the GPUs. Another renter can take them, so a restart may have to wait.</p></div>
+        <div class="card"><h3>Data transfer</h3><p>Some hosts charge per TB for data in and out. The rate is shown before you launch.</p></div>
         <div class="card"><h3>Credit</h3><p>Top up in AUD. Instances pause when credit runs out; disks are kept for 7 days.</p></div>
         <div class="card calc">
           <h3>Estimate a job</h3>
@@ -187,7 +190,7 @@ dialog::backdrop{background:rgb(0 0 0/.5)}
 
     <div class="foot">
       <span>Crayxus Compute · The Newbility Pty Ltd · ACN 604 157 271</span>
-      <span>Demo. Machines and prices are sample figures; nothing on this page rents compute or takes payment.</span>
+      <span>Demo. Machines and prices reflect public market listings on 30 Nov 2026; nothing on this page rents compute or takes payment.</span>
     </div>
   </main>
 
@@ -230,31 +233,42 @@ dialog::backdrop{background:rgb(0 0 0/.5)}
 
 <script>
 {
+/* Market snapshot 30 Nov 2026: whole-machine AUD per hour, excluding GST. v = host passed verification. */
+const AS_OF = '30 Nov 2026';
 const SRC = [
-  {id:'on8', n:8, loc:'Ontario, CA', rel:95.2, v:false, hr:110.70},
-  {id:'on4', n:4, loc:'Ontario, CA', rel:94.9, v:false, hr:55.30},
-  {id:'on1', n:1, loc:'Ontario, CA', rel:95.2, v:false, hr:13.80},
-  {id:'tx2', n:2, loc:'Texas, US', rel:91.8, v:false, hr:29.50},
-  {id:'hr2', n:2, loc:'Croatia', rel:99.3, v:true, hr:36.70},
-  {id:'hr1', n:1, loc:'Croatia', rel:99.3, v:true, hr:18.30},
-  {id:'tw8', n:8, loc:'Taiwan', rel:98.0, v:false, hr:147.60},
-  {id:'wa1', n:1, loc:'Washington, US', rel:97.4, v:true, hr:20.70},
-  {id:'co4', n:4, loc:'Colorado, US', rel:99.8, v:true, hr:83.00},
-  {id:'ca2', n:2, loc:'California, US', rel:97.9, v:true, hr:41.50},
-  {id:'md2', n:2, loc:'Maryland, US', rel:99.3, v:true, hr:41.50}
+  {id:'on1', n:1, loc:'Ontario, CA', ip:'192.81.*.*', mid:'158***2', rel:97.5, v:false, hr:13.84},
+  {id:'on2', n:2, loc:'Ontario, CA', ip:'192.81.*.*', mid:'158***2', rel:97.5, v:false, hr:27.68},
+  {id:'on4', n:4, loc:'Ontario, CA', ip:'192.81.*.*', mid:'158***2', rel:97.5, v:false, hr:55.35},
+  {id:'on8', n:8, loc:'Ontario, CA', ip:'192.81.*.*', mid:'158***2', rel:97.5, v:false, hr:110.70},
+  {id:'id1', n:1, loc:'Indonesia', ip:'117.54.*.*', mid:'159***4', rel:93.8, v:false, hr:16.15},
+  {id:'id2', n:2, loc:'Indonesia', ip:'117.54.*.*', mid:'159***4', rel:93.8, v:false, hr:32.29},
+  {id:'tw4', n:4, loc:'Taiwan', ip:'61.220.*.*', mid:'158***2', rel:98.3, v:true, hr:69.19},
+  {id:'co1', n:1, loc:'Colorado, US', ip:'162.43.*.*', mid:'151***2', rel:99.7, v:true, hr:17.88},
+  {id:'co2', n:2, loc:'Colorado, US', ip:'162.43.*.*', mid:'151***2', rel:99.7, v:true, hr:35.75},
+  {id:'hr1', n:1, loc:'Croatia', ip:'185.200.*.*', mid:'148***7', rel:95.1, v:true, hr:18.34},
+  {id:'tw4b', n:4, loc:'Taiwan', ip:'61.220.*.*', mid:'156***5', rel:99.4, v:false, hr:73.80},
+  {id:'tw8', n:8, loc:'Taiwan', ip:'61.220.*.*', mid:'156***5', rel:99.4, v:false, hr:147.60},
+  {id:'tx2', n:2, loc:'Texas, US', ip:'45.79.*.*', mid:'159***7', rel:96.9, v:true, hr:38.75},
+  {id:'tx4', n:4, loc:'Texas, US', ip:'45.79.*.*', mid:'159***7', rel:96.9, v:true, hr:77.49},
+  {id:'ga2', n:2, loc:'Georgia, US', ip:'157.254.*.*', mid:'157***7', rel:98.6, v:true, hr:39.21},
+  {id:'ga4', n:4, loc:'Georgia, US', ip:'157.254.*.*', mid:'157***7', rel:98.6, v:true, hr:78.41},
+  {id:'ca2', n:2, loc:'California, US', ip:'147.185.*.*', mid:'158***5', rel:98.6, v:true, hr:41.52},
+  {id:'ca4', n:4, loc:'California, US', ip:'147.185.*.*', mid:'158***4', rel:98.6, v:true, hr:83.03}
 ];
 const OFFERS = SRC;
-const DISK_MO = 0.35, $ = (s) => document.querySelector(s);
+const DISK_MO = 0.35, DISK_GB = 200, $ = (s) => document.querySelector(s);
+const diskHr = () => DISK_MO * DISK_GB / (30 * 24);
 const fmt = (v, d=2) => 'A$' + v.toLocaleString('en-AU', {minimumFractionDigits:d, maximumFractionDigits:d});
 const hms = (s) => [s/3600|0, (s%3600)/60|0, s%60|0].map((x) => String(x).padStart(2,'0')).join(':');
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const off = (id) => OFFERS.find((o) => o.id === id);
 const name = (o) => `${o.n}× B300`;
 
-const M = {off: 'on8', secs: 763, cost: 0, run: true};
+const M = {off: 'on8', secs: 763, cost: 0, st: 'run'};
 M.cost = off(M.off).hr / 3600 * M.secs;
 
 $('#fromPrice').textContent = fmt(Math.min(...OFFERS.map((o) => o.hr / o.n)));
+$('#asOf').textContent = AS_OF;
 $('#cOffer').innerHTML = OFFERS.map((o) => `<option value="${o.id}">${esc(name(o))} · ${esc(o.loc)} · ${fmt(o.hr)}/h</option>`).join('');
 
 function rows() {
@@ -262,10 +276,10 @@ function rows() {
   const list = OFFERS.filter((o) => (!n || o.n === n) && (!v || o.v))
     .sort((a, b) => s === 'r' ? b.rel - a.rel : s === 'p' ? a.hr - b.hr : a.hr / a.n - b.hr / b.n);
   $('#rows').innerHTML = list.map((o) => `<tr>
-    <td><span class="g">${esc(name(o))}</span><small>${o.v ? '<span class="vf">Verified</span> · ' : ''}${288 * o.n} GB HBM3e</small></td>
-    <td class="hide-s">${esc(o.loc)}</td>
+    <td><span class="g">${esc(name(o))}</span><small>${o.v ? '<span class="vf">Verified</span>' : 'Not verified'} · B3-${esc(o.mid)}</small></td>
+    <td class="hide-s">${esc(o.loc)}<small class="mono">${esc(o.ip)}</small></td>
     <td class="hide-m mono">${o.rel.toFixed(1)}%</td>
-    <td class="r mono hide-s">${fmt(o.hr / o.n)}</td>
+    <td class="r mono hide-s hide-l">${fmt(o.hr / o.n)}</td>
     <td class="r mono"><b>${fmt(o.hr)}</b></td>
     <td class="r"><button class="btn ghost" type="button" data-rent="${o.id}" style="padding:6px 12px;min-height:40px">Rent</button></td></tr>`).join('') || `<tr><td colspan="6" style="color:var(--mute);text-align:center;padding:18px">No machines match these filters.</td></tr>`;
 }
@@ -282,10 +296,13 @@ function calc() {
 function meter() {
   const o = off(M.off);
   $('#mName').textContent = `${name(o)} · ${o.loc}`;
-  $('#mState').className = M.run ? 'live' : 'stopped'; $('#mState').textContent = M.run ? 'Running' : 'Stopped';
+  const run = M.st === 'run', dead = M.st === 'dead';
+  $('#mState').className = run ? 'live' : 'stopped'; $('#mState').textContent = run ? 'Running' : dead ? 'Destroyed' : 'Stopped';
   $('#mTime').textContent = hms(M.secs); $('#mCost').textContent = fmt(M.cost, 4);
-  $('#mRate').textContent = `running cost · ${fmt(o.hr / 3600, 4)}/s`;
-  $('#mToggle').textContent = M.run ? 'Stop' : 'Start';
+  $('#mRate').textContent = run ? `running cost · ${fmt(o.hr / 3600, 4)}/s` : dead ? 'billing ended' : `disk only · ${fmt(diskHr() / 3600, 6)}/s for ${DISK_GB} GB`;
+  $('#mNote').textContent = run ? 'Example instance. Billed every second while it runs.' : dead ? 'Destroyed: disk deleted, nothing more is billed.' : 'Stopped: the disk keeps billing and the GPUs can go to another renter.';
+  $('#mToggle').textContent = dead ? 'Launch again' : run ? 'Stop' : 'Start';
+  $('#mKill').hidden = dead;
   const s = $('#scale'), W = s.clientWidth, H = s.clientHeight, top = Math.max(10, Math.ceil(M.cost / 10) * 10);
   const x = (v) => 26 + (W - 52) * Math.min(1, v / top);
   let t = '';
@@ -295,16 +312,18 @@ function meter() {
   s.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Running cost scale">${t}</svg>`;
   const g = $('#gpus');
   if (g.children.length !== o.n) g.innerHTML = Array.from({length: o.n}, (_, k) => `<div class="gpu"><i></i><small>${k}</small></div>`).join('');
-  [...g.children].forEach((c, k) => { const u = M.run ? 62 + 34 * Math.abs(Math.sin(M.secs / 7 + k * 1.7)) : 0; const b = c.firstElementChild; b.style.height = Math.max(2, u * .8) + '%'; b.className = u > 90 ? 'hot' : ''; });
+  [...g.children].forEach((c, k) => { const u = run ? 62 + 34 * Math.abs(Math.sin(M.secs / 7 + k * 1.7)) : 0; const b = c.firstElementChild; b.style.height = Math.max(2, u * .8) + '%'; b.className = u > 90 ? 'hot' : ''; });
 }
 
 let pick = null;
 function openRent(id) {
   pick = off(id);
   $('#dTitle').textContent = `${name(pick)} · ${pick.loc}`;
-  $('#dLines').innerHTML = `<div><span>Compute</span><span class="mono">${fmt(pick.hr)}/h · ${fmt(pick.hr / 3600, 4)}/s</span></div>
+  $('#dLines').innerHTML = `<div><span>Machine</span><span class="mono">B3-${esc(pick.mid)} · ${esc(pick.ip)}</span></div>
+    <div><span>Compute</span><span class="mono">${fmt(pick.hr)}/h · ${fmt(pick.hr / 3600, 4)}/s</span></div>
     <div><span>GPU memory</span><span class="mono">${288 * pick.n} GB</span></div>
-    <div><span>Host reliability</span><span class="mono">${pick.rel.toFixed(1)}%</span></div>`;
+    <div><span>Host</span><span class="mono">${pick.v ? 'Verified' : 'Not verified'} · ${pick.rel.toFixed(1)}% reliability</span></div>
+    <div><span>Data transfer</span><span class="mono">host rate shown at launch</span></div>`;
   $('#dlg').showModal();
 }
 $('#dGo').addEventListener('click', () => { $('#dlg').close(); $('#aEmail').focus(); say('Sign in to launch this machine.'); });
@@ -335,10 +354,11 @@ $('#aLink').addEventListener('click', () => say('Demo: sign-in links are not con
 $('#aForgot').addEventListener('click', (e) => { e.preventDefault(); say('Demo: password reset is not connected yet.'); });
 
 document.addEventListener('click', (e) => { const r = e.target.closest('[data-rent]'); if (r) openRent(r.dataset.rent); });
-$('#mToggle').addEventListener('click', () => { M.run = !M.run; meter(); });
+$('#mToggle').addEventListener('click', () => { if (M.st === 'dead') { M.secs = 0; M.cost = 0; M.st = 'run'; } else M.st = M.st === 'run' ? 'stop' : 'run'; meter(); });
+$('#mKill').addEventListener('click', () => { M.st = 'dead'; meter(); });
 ['#fN', '#fV', '#fSort'].forEach((s) => $(s).addEventListener('change', rows));
 ['#cOffer', '#cHrs'].forEach((s) => $(s).addEventListener('input', calc));
-setInterval(() => { if (!M.run) return; M.secs++; M.cost += off(M.off).hr / 3600; meter(); }, 1000);
+setInterval(() => { if (M.st === 'dead') return; M.secs++; M.cost += (M.st === 'run' ? off(M.off).hr : diskHr()) / 3600; meter(); }, 1000);
 const ro = new ResizeObserver(meter); ro.observe($('#scale'));
 rows(); calc(); meter();
 }
