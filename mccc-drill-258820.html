@@ -44,8 +44,15 @@ button{font:inherit;color:inherit}
 .unit h2{margin:0;font-size:17px;line-height:1.3}
 .unit small{display:block;opacity:.9;font-weight:700;font-size:12px;letter-spacing:.5px}
 .unit .mini{margin-left:auto;font-weight:900;font-size:14px;white-space:nowrap}
-.path{display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 0 4px}
-.node{position:relative;width:70px;height:64px;border-radius:50%;border:0;cursor:pointer;font-weight:900;font-size:15px;color:#fff;transition:transform .1s}
+.path{display:flex;flex-direction:column;gap:12px;padding:14px 0 4px}
+.qrow{display:flex;align-items:center;gap:14px;border:0;background:none;text-align:left;cursor:pointer;padding:6px 6px;border-radius:16px;width:100%}
+.qrow:hover{background:var(--bg2)}
+.qrow .qt{flex:1;min-width:0}
+.qrow .qt b{display:block;font-size:15px;line-height:1.35}
+.qrow .qt span{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.qrow:active .node{transform:translateY(5px)}
+.node{flex:none;position:relative;width:58px;height:54px;border-radius:50%;border:0;font-weight:900;font-size:15px;color:#fff;transition:transform .1s;display:flex;align-items:center;justify-content:center}
+.reveal{display:block;margin:12px auto 0}
 .node:active{transform:translateY(5px)}
 .node .ring{position:absolute;inset:-7px;border-radius:50%}
 .node .lb{position:relative;z-index:1}
@@ -297,15 +304,12 @@ function paintHome() {
     u.innerHTML = `<div><small>第 ${ti + 1} 单元 · ${t.qs[0].id}–${t.qs[t.qs.length - 1].id}</small><h2>${esc(t.name)}</h2></div><span class="mini">${m}/${t.qs.length} ★</span>`;
     box.appendChild(u);
     const path = document.createElement('div'); path.className = 'path';
-    t.qs.forEach((q, i) => {
-      const L = lv(q.id), x = Math.round(Math.sin(i * 0.9) * 70);
-      const b = document.createElement('button'); b.className = 'node' + (L >= 4 ? ' done' : '');
-      b.style.transform = `translateX(${x}px)`;
-      b.style.background = L ? c : 'var(--line)'; b.style.boxShadow = `0 6px 0 ${L ? cd : 'var(--line)'}`; b.style.color = L ? '#fff' : 'var(--mute)';
-      const pct = L / 5 * 100;
-      b.innerHTML = `<span class="ring" style="background:conic-gradient(${c} ${pct}%, transparent 0);-webkit-mask:radial-gradient(circle,transparent 39px,#000 40px);mask:radial-gradient(circle,transparent 39px,#000 40px)"></span><span class="lb">${q.id.slice(1)}</span>`;
-      b.title = q.q; b.onclick = () => startLesson([q], { single: true });
-      path.appendChild(b);
+    t.qs.forEach((q) => {
+      const L = lv(q.id), pct = L / 5 * 100;
+      const row = document.createElement('button'); row.className = 'qrow';
+      row.innerHTML = `<span class="node${L >= 4 ? ' done' : ''}" style="background:${L ? c : 'var(--line)'};box-shadow:0 5px 0 ${L ? cd : 'var(--line)'};color:${L ? '#fff' : 'var(--mute)'}"><span class="ring" style="background:conic-gradient(${c} ${pct}%, transparent 0);-webkit-mask:radial-gradient(circle,transparent 33px,#000 34px);mask:radial-gradient(circle,transparent 33px,#000 34px)"></span><span class="lb">${q.id.slice(1)}</span></span><span class="qt"><b>${esc(q.q)}</b><span>${esc(q.zh)}</span></span>`;
+      row.onclick = () => startLesson([q], { single: true });
+      path.appendChild(row);
     });
     box.appendChild(path);
   });
@@ -387,11 +391,12 @@ function renderStep() {
 }
 // 1) 听读：完整答案，逐词高亮朗读
 function stLearn(q, B) {
-  B.innerHTML = head(q, '新题 · 听一遍，跟着读', '先听问题，再听答案；可以放慢跟读') +
+  B.innerHTML = head(q, '新题 · 先自己想，再看答案', '先听问题、想想怎么答；准备好了再点「显示答案」') +
     `<div style="display:flex;gap:10px;margin:4px 0 10px"><button class="btn blue sm" data-say="a">🔊 听答案</button><button class="btn ghost sm" data-say="as">🐢 慢速</button></div>
-    <div class="ans" id="ansBox">${spanText(q.a)}</div>` + metaHtml(q);
-  wireSay(q); wireAlts(q); setTimeout(() => speak(q.q, { onend: () => setTimeout(() => speak(q.a, { el: $('#ansBox') }), 350) }), 250);
-  setFoot('', '', '我读完了', () => grade(true), true);
+    <div class="ans" id="ansBox" style="display:none">${spanText(q.a)}</div><button class="btn ghost reveal" id="showA">👀 显示答案</button><div id="metaBox" style="display:none">${metaHtml(q)}</div>`;
+  wireSay(q); wireAlts(q); setTimeout(() => speak(q.q), 250);
+  $('#showA').onclick = () => { $('#ansBox').style.display = ''; $('#metaBox').style.display = ''; $('#showA').remove(); setFoot('', '', '我读完了', () => grade(true), true); };
+  setFoot('', '', '我读完了', null, false);
 }
 // 2) 排句子
 function stOrder(q, B) {
@@ -458,9 +463,11 @@ function reciteStep(q, B, withHint) {
   const finish = (txt) => {
     said = txt || said; if (!said.trim()) { toast('没听到内容'); return; }
     const { html, score } = diffHtml(q.a, said); const pct = Math.round(score * 100);
-    $('#res').innerHTML = `<div class="score" style="color:${pct >= 80 ? 'var(--g)' : pct >= 55 ? 'var(--y)' : 'var(--r)'}">${pct}%</div><div class="ans diff">${html}</div><div style="margin-top:8px"><button class="btn blue sm" data-say="a">🔊 听标准答案</button></div><div class="ans" id="ansBox" style="display:none">${spanText(q.a)}</div>`;
+    $('#res').innerHTML = `<div class="score" style="color:${pct >= 80 ? 'var(--g)' : pct >= 55 ? 'var(--y)' : 'var(--r)'}">${pct}%</div><button class="btn ghost reveal" id="showA">👀 显示答案</button><div id="ansWrap" style="display:none"><div class="ans diff">${html}</div><div style="margin-top:8px"><button class="btn blue sm" data-say="a">🔊 听标准答案</button></div><div class="ans" id="ansBox" style="display:none">${spanText(q.a)}</div></div>`;
     wireSay(q);
-    grade(pct >= 80, pct >= 55 && pct < 80, pct >= 80 ? '' : '红色波浪线是漏掉或说错的词');
+    $('#showA').onclick = () => { $('#ansWrap').style.display = ''; $('#showA').remove(); };
+    if ($('#peek')) $('#peek').remove();
+    grade(pct >= 80, pct >= 55 && pct < 80, pct >= 80 ? '' : '点「显示答案」看哪些词漏了（红色波浪线）');
   };
   if (SR) {
     const mic = $('#mic');
@@ -499,10 +506,12 @@ function stMock(q, B) {
     stopSpeak();
     const d = said ? diffHtml(q.a, said) : null;
     $('#qtxt').textContent = ask; $('#qtxt').style.color = '';
-    $('#res').innerHTML = (d ? `<div class="score">${Math.round(d.score * 100)}%</div><div class="ans diff">${d.html}</div>` : `<div class="ans" id="ansBox">${spanText(q.a)}</div>`) +
+    $('#res').innerHTML = (d ? `<div class="score">${Math.round(d.score * 100)}%</div>` : '') +
+      `<button class="btn ghost reveal" id="showA">👀 显示答案</button><div id="ansWrap" style="display:none">${d ? `<div class="ans diff">${d.html}</div>` : `<div class="ans">${esc(q.a)}</div>`}</div>` +
       `<div style="margin-top:8px;font-size:13px;color:var(--mute)">${esc(q.id)} · ${esc(q.zh)}</div><div class="selfg"><button class="btn red" data-sg="0">😵 没答好</button><button class="btn" style="background:var(--y);box-shadow:0 4px 0 var(--yd)" data-sg="1">🤔 还行</button><button class="btn" data-sg="2">😎 答好了</button></div>`;
     document.querySelectorAll('[data-sg]').forEach((b) => b.onclick = () => { const g = +b.dataset.sg; $('.selfg').remove(); grade(g === 2, g === 1); });
-    setFoot('', '', '看答案', null, false);
+    $('#showA').onclick = () => { $('#ansWrap').style.display = ''; $('#showA').remove(); };
+    setFoot('', '', '自评后继续', null, false);
   };
   if (SR) {
     const mic = $('#mic');
