@@ -250,7 +250,7 @@ function speak(text, { el = null, rate = null, onend = null } = {}) {
     if (synth) synth.cancel(); const my = ++speakSeq;
     const spans = el ? [...el.querySelectorAll('.w')] : null;
     AU.pause(); AU.muted = false; AU.src = AUD_BASE + f;
-    AU.playbackRate = Math.max(0.5, Math.min(1.6, (rate || S.rate) / 0.92));
+    AU.playbackRate = Math.max(0.5, Math.min(1.8, (rate || S.rate) / 0.92 * 1.15)); AU.preservesPitch = true;   // 录音原速偏慢：默认 1.15 倍
     AU.ontimeupdate = () => { if (!spans || my !== speakSeq || !AU.duration) return; const k = Math.min(spans.length - 1, Math.floor(AU.currentTime / AU.duration * spans.length)); spans.forEach((s, i) => s.classList.toggle('hl', i === k)); };
     AU.onended = AU.onerror = () => { if (spans) spans.forEach((s) => s.classList.remove('hl')); if (my === speakSeq && onend) onend(); };
     AU.play().catch(() => toast('点一下 🔊 播放'));
