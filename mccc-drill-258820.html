@@ -147,22 +147,11 @@ input[type=range]{flex:1;accent-color:var(--b)}
 <body>
 <div class="top"><div class="in">
   <div class="logo">🦉 MCCC 面试背诵</div>
-  <span class="stat fire" title="连续天数">🔥 <span id="streak">0</span></span>
-  <span class="stat xp" title="经验">⚡ <span id="xp">0</span></span>
-  <button class="ib" id="bList" title="全部题目" aria-label="全部题目">📚</button>
   <button class="ib" id="bSet" title="设置" aria-label="设置">⚙️</button>
 </div></div>
 
 <div class="wrap" id="home">
-  <div class="goal"><div style="font-size:26px">🎯</div><div style="flex:1"><div style="font-weight:800">今日目标 <span id="gTxt"></span></div><div class="bar" style="margin-top:6px"><i id="gBar" style="width:0"></i></div></div></div>
-  <div class="hero">
-    <button class="btn" id="bGo">▶ 继续学习</button>
-    <button class="btn blue" id="bMock">🎤 模拟面试</button>
-  </div>
-  <div class="hero" style="margin-top:0">
-    <button class="btn ghost" id="bWeak">🔁 复习薄弱题</button>
-    <button class="btn ghost" id="bListen">🎧 连播听答案</button>
-  </div>
+  <div class="note" style="margin-top:16px">点一道题开始背：先听问题（英式发音），对着麦克风背，背完看分数；想看答案再点「显示答案」。</div>
   <div id="units"></div>
   <div class="foot">进度只存在这台设备的浏览器里 · 英式发音用设备自带的英国英语语音（⚙️ 里可换）</div>
 </div>
@@ -177,20 +166,12 @@ input[type=range]{flex:1;accent-color:var(--b)}
   <h3>设置</h3>
   <div class="row"><label>英式语音</label><select id="voice"></select></div>
   <div class="row"><label>语速</label><input type="range" id="rate" min="0.6" max="1.2" step="0.05"><span id="rateV" style="width:40px;text-align:right;font-weight:700"></span></div>
-  <div class="row"><label>每日目标</label><select id="goalSel"><option value="30">30 XP · 轻松</option><option value="60">60 XP · 正常</option><option value="100">100 XP · 认真</option><option value="160">160 XP · 冲刺</option></select></div>
-  <div class="row"><label>每课题数</label><select id="perSel"><option>4</option><option>5</option><option>6</option><option>8</option></select></div>
   <div class="row"><label>界面</label><select id="themeSel"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></div>
   <div class="row"><button class="btn ghost sm" id="tVoice">试听</button><span style="flex:1"></span><button class="btn red sm" id="reset">清空进度</button></div>
   <div class="note" id="vNote"></div>
   <div style="margin-top:14px"><button class="btn wide" id="sClose">好了</button></div>
 </div></div>
 
-<div class="sheet" id="sList"><div class="pn">
-  <h3>全部 <span id="nAll"></span> 题</h3>
-  <input type="search" id="q" placeholder="搜索英文 / 中文 / 题号">
-  <div id="qList"></div>
-  <div style="margin-top:14px"><button class="btn wide" id="lClose">关闭</button></div>
-</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -293,7 +274,7 @@ function listen(onText, onStop) {
   r.start(); return r;
 }
 // ---------- 首页 ----------
-function paintTop() { rollDay(); $('#xp').textContent = S.xp; $('#streak').textContent = S.streak; $('#gTxt').textContent = `${Math.min(S.dayXp, S.goal)} / ${S.goal} XP`; $('#gBar').style.width = Math.min(100, S.dayXp / S.goal * 100) + '%'; }
+function paintTop() { rollDay(); }
 function paintHome() {
   paintTop();
   const box = $('#units'); box.innerHTML = '';
@@ -308,7 +289,7 @@ function paintHome() {
       const L = lv(q.id), pct = L / 5 * 100;
       const row = document.createElement('button'); row.className = 'qrow';
       row.innerHTML = `<span class="node${L >= 4 ? ' done' : ''}" style="background:${L ? c : 'var(--line)'};box-shadow:0 5px 0 ${L ? cd : 'var(--line)'};color:${L ? '#fff' : 'var(--mute)'}"><span class="ring" style="background:conic-gradient(${c} ${pct}%, transparent 0);-webkit-mask:radial-gradient(circle,transparent 33px,#000 34px);mask:radial-gradient(circle,transparent 33px,#000 34px)"></span><span class="lb">${q.id.slice(1)}</span></span><span class="qt"><b>${esc(q.q)}</b><span>${esc(q.zh)}</span></span>`;
-      row.onclick = () => startLesson([q], { single: true });
+      row.onclick = () => startLesson(t.qs.slice(t.qs.indexOf(q)));
       path.appendChild(row);
     });
     box.appendChild(path);
@@ -316,7 +297,7 @@ function paintHome() {
 }
 // ---------- 出题 ----------
 // 按熟练度选题型：0 听读 → 1 排句子 → 2 填空 → 3 首字母提示背 → 4/5 只听问题背
-function stepFor(q) { const L = lv(q.id); return ['learn', 'order', 'cloze', 'hint', 'recall', 'recall'][L]; }
+function stepFor(q) { return 'recite'; }
 function pickLesson(pool) {
   const per = +S.per;
   const scored = pool.map((q) => ({ q, k: lv(q.id) * 10 + (S.seen[q.id] ? (Date.now() - S.seen[q.id] < 36e5 ? 5 : 0) : -3) + Math.random() * 3 }));
@@ -335,9 +316,8 @@ function startLesson(qs, opt = {}) {
   qs.forEach((q) => {
     const s = opt.mock ? 'mock' : stepFor(q);
     steps.push({ q, s });
-    if (opt.single && s === 'learn') steps.push({ q, s: 'order' });
   });
-  LS = { steps: opt.mock ? steps : shuffle(steps), i: 0, right: 0, combo: 0, xp: 0, mock: !!opt.mock, t0: Date.now() };
+  LS = { steps, i: 0, right: 0, combo: 0, xp: 0, mock: !!opt.mock, t0: Date.now() };
   $('#lesson').classList.add('on'); document.body.style.overflow = 'hidden';
   renderStep();
 }
@@ -346,7 +326,7 @@ function endLesson(show = true) {
   if (!show || !LS) { $('#lesson').classList.remove('on'); document.body.style.overflow = ''; LS = null; paintHome(); return; }
   const n = LS.steps.length, acc = Math.round(LS.right / n * 100), mins = Math.max(1, Math.round((Date.now() - LS.t0) / 60000));
   $('#lCombo').textContent = ''; $('#lBar').style.width = '100%';
-  $('#lBody').innerHTML = `<div class="done"><div class="big">${acc >= 80 ? '🏆' : acc >= 50 ? '💪' : '📖'}</div><h2>${acc >= 80 ? '太棒了！' : acc >= 50 ? '不错，继续！' : '多听几遍就熟了'}</h2><div class="tri"><div><b>经验</b><span>⚡ ${LS.xp}</span></div><div><b>正确率</b><span>🎯 ${acc}%</span></div><div><b>用时</b><span>⏱ ${mins} 分</span></div></div></div>`;
+  $('#lBody').innerHTML = `<div class="done"><div class="big">${acc >= 80 ? '🏆' : acc >= 50 ? '💪' : '📖'}</div><h2>${acc >= 80 ? '太棒了！' : acc >= 50 ? '不错，继续！' : '多听几遍就熟了'}</h2><div class="tri" style="grid-template-columns:1fr 1fr"><div><b>正确率</b><span>🎯 ${acc}%</span></div><div><b>用时</b><span>⏱ ${mins} 分</span></div></div></div>`;
   setFoot('', '', '继续', () => endLesson(false), true);
 }
 let REC = null;
@@ -364,7 +344,7 @@ function grade(ok, partial = false, msg = '') {
   save(); beep(ok || partial);
   $('#lCombo').textContent = LS.combo >= 2 ? '🔥' + LS.combo : '';
   const words = ok ? ['答得好！', '完美！', '很棒！', '漂亮！'] : partial ? ['差一点！'] : ['再练一次'];
-  setFoot(ok ? 'ok' : (partial ? 'ok' : 'bad'), words[Math.floor(Math.random() * words.length)], '继续', nextStep, true, msg ? `<small>${msg}</small>` : '');
+  setFoot(ok ? 'ok' : (partial ? 'ok' : 'bad'), words[Math.floor(Math.random() * words.length)], LS.i + 1 < LS.steps.length ? '下一题' : '完成', nextStep, true, msg ? `<small>${msg}</small>` : '');
 }
 function nextStep() { stopSpeak(); LS.i++; if (LS.i >= LS.steps.length) return endLesson(true); renderStep(); }
 function head(q, kind, sub, opts = {}) {
@@ -387,78 +367,19 @@ function renderStep() {
   const st = LS.steps[LS.i], q = st.q;
   $('#lBar').style.width = (LS.i / LS.steps.length * 100) + '%';
   const B = $('#lBody'); B.scrollTop = 0; $('.lb2').scrollTop = 0;
-  ({ learn: stLearn, order: stOrder, cloze: stCloze, hint: stHint, recall: stRecall, mock: stMock })[st.s](q, B);
-}
-// 1) 听读：完整答案，逐词高亮朗读
-function stLearn(q, B) {
-  B.innerHTML = head(q, '新题 · 先自己想，再看答案', '先听问题、想想怎么答；准备好了再点「显示答案」') +
-    `<div style="display:flex;gap:10px;margin:4px 0 10px"><button class="btn blue sm" data-say="a">🔊 听答案</button><button class="btn ghost sm" data-say="as">🐢 慢速</button></div>
-    <div class="ans" id="ansBox" style="display:none">${spanText(q.a)}</div><button class="btn ghost reveal" id="showA">👀 显示答案</button><div id="metaBox" style="display:none">${metaHtml(q)}</div>`;
-  wireSay(q); wireAlts(q); setTimeout(() => speak(q.q), 250);
-  $('#showA').onclick = () => { $('#ansBox').style.display = ''; $('#metaBox').style.display = ''; $('#showA').remove(); setFoot('', '', '我读完了', () => grade(true), true); };
-  setFoot('', '', '我读完了', null, false);
-}
-// 2) 排句子
-function stOrder(q, B) {
-  const ss = sents(q.a); if (ss.length < 3) return stCloze(q, B);
-  let order = shuffle(ss.map((s, i) => i)); if (order.every((v, i) => v === i)) order = order.reverse();
-  B.innerHTML = head(q, '把答案的句子排好顺序', '按你回答时的顺序点句子') + `<div class="slots" id="slots"></div><div class="pool" id="pool"></div>`;
-  wireSay(q);
-  const picked = [];
-  const pool = $('#pool'), slots = $('#slots');
-  order.forEach((si) => { const b = document.createElement('button'); b.className = 'tile'; b.textContent = ss[si]; b.onclick = () => { if (b.classList.contains('used')) return; b.classList.add('used'); picked.push({ si, b }); draw(); speak(ss[si], { rate: S.rate * 1.05 }); }; pool.appendChild(b); });
-  function draw() {
-    slots.innerHTML = ''; picked.forEach((p, k) => { const t = document.createElement('button'); t.className = 'tile'; t.textContent = p.si + 1 && ss[p.si]; t.onclick = () => { picked.splice(k, 1); p.b.classList.remove('used'); draw(); }; slots.appendChild(t); });
-    setFoot('', '', '检查', check, picked.length === ss.length);
-  }
-  function check() {
-    const ok = picked.every((p, k) => p.si === k);
-    [...slots.children].forEach((t, k) => { t.classList.add(picked[k].si === k ? 'right' : 'wrong'); t.onclick = null; });
-    grade(ok, false, ok ? '' : '正确顺序：' + esc(ss.map((s) => s.split(' ').slice(0, 3).join(' ') + '…').join(' → ')));
-    if (!ok) setTimeout(() => speak(q.a), 300);
-  }
-  draw();
-}
-// 3) 填空：挖掉关键词，从词块里选
-const STOP = new Set('i me my a an the and or but to of in on at for with as by is was be are were it its that this those these there their they them he she his her we our you your would could should can will what which who whom how why when where if then than so do does did not no from into about been have has had just also such may might one each any some more most very i’d i’m i’ve it’s don’t can’t'.split(' '));
-function stCloze(q, B) {
-  const ws = wordSpans(q.a);
-  const cand = ws.map((x, i) => ({ i, k: norm(x.w) })).filter((x) => x.k.length > 3 && !STOP.has(x.k) && !/^\d+$/.test(x.k));
-  const want = Math.min(cand.length, Math.max(4, Math.round(ws.length / 9)) + (lv(q.id) >= 2 ? 2 : 0));
-  const gaps = shuffle(cand).slice(0, want).map((x) => x.i).sort((a, b) => a - b);
-  const gset = new Set(gaps), fill = {};
-  B.innerHTML = head(q, '填空', '点空格，再点下面的词；点已填的词可以撤回') + `<div class="cloze" id="cz"></div><div class="words" id="wb"></div>`;
-  wireSay(q);
-  let cur = gaps[0];
-  const strip = (w) => w.replace(/^[“"‘(]+|[,.;:!?”"’)]+$/g, '');
-  const bank = shuffle(gaps.map((g) => strip(ws[g].w)));
-  function draw() {
-    $('#cz').innerHTML = ws.map((x, i) => gset.has(i) ? `<span class="gap${i === cur ? ' cur' : ''}" data-g="${i}">${fill[i] != null ? esc(bank[fill[i]]) : '&nbsp;'}</span>${esc(x.w.slice(strip(x.w).length + x.w.indexOf(strip(x.w))))}${x.sp}` : esc(x.w) + x.sp).join('');
-    $('#cz').querySelectorAll('.gap').forEach((g) => g.onclick = () => { const i = +g.dataset.g; if (fill[i] != null) { delete fill[i]; } cur = i; draw(); });
-    const used = new Set(Object.values(fill));
-    $('#wb').innerHTML = bank.map((w, k) => `<button class="tile${used.has(k) ? ' used' : ''}" data-k="${k}">${esc(w)}</button>`).join('');
-    $('#wb').querySelectorAll('.tile').forEach((t) => t.onclick = () => { const k = +t.dataset.k; if (cur == null) return; fill[cur] = k; cur = gaps.find((g) => fill[g] == null); draw(); });
-    setFoot('', '', '检查', check, gaps.every((g) => fill[g] != null));
-  }
-  function check() {
-    let bad = 0;
-    $('#cz').querySelectorAll('.gap').forEach((g) => { const i = +g.dataset.g; const ok = norm(bank[fill[i]]) === norm(strip(ws[i].w)); if (!ok) { bad++; g.innerHTML = `<s>${esc(bank[fill[i]])}</s> ${esc(strip(ws[i].w))}`; } g.classList.add(ok ? 'ok' : 'no'); g.onclick = null; });
-    $('#wb').innerHTML = '';
-    grade(bad === 0, bad === 1, bad ? `错了 ${bad} 个，红色是正确答案` : '');
-  }
-  draw();
+  reciteStep(q, B);
 }
 // 4) 首字母提示背诵 / 5) 只听问题背：麦克风识别打分；不支持就打字或自评
-function stHint(q, B) { reciteStep(q, B, true); }
-function stRecall(q, B) { reciteStep(q, B, false); }
-function reciteStep(q, B, withHint) {
+function reciteStep(q, B) {
+  const withHint = S.hint === true;
   const hint = wordSpans(q.a).map(({ w, sp }) => { const m = w.match(/^([^A-Za-z0-9]*)([A-Za-z0-9])(.*)$/); return m ? `${esc(m[1])}<span class="w">${esc(m[2])}</span>${esc(m[3].replace(/[A-Za-z0-9’']/g, '_'))}${sp}` : esc(w) + sp; }).join('');
-  B.innerHTML = head(q, withHint ? '看首字母，背出来' : '只听问题，完整背出来', withHint ? '每个词只给第一个字母' : '像真的面试一样，听完直接回答', { hideQ: !withHint, zh: withHint }) +
-    (withHint ? `<div class="hint">${hint}</div>` : '') +
+  B.innerHTML = head(q, '背诵', '听问题，对着麦克风背出来；需要的话打开首字母提示') +
+    `<div style="text-align:center;margin:4px 0 8px"><button class="btn ghost sm" id="hintT">${withHint ? '隐藏首字母提示' : '显示首字母提示'}</button></div><div class="hint" id="hintBox" style="display:${withHint ? '' : 'none'}">${hint}</div>` +
     (SR ? `<button class="mic" id="mic" aria-label="开始背">🎤</button><div class="heard" id="heard">点麦克风开始背，说完再点一次</div>` : `<textarea id="typed" placeholder="这个浏览器不能语音识别：把答案打出来，或直接看答案自评"></textarea>`) +
     `<div style="text-align:center;margin-top:6px"><button class="btn ghost sm" id="peek">👀 看答案自评</button></div><div id="res"></div>`;
   wireSay(q);
-  if (!withHint) setTimeout(() => speak(q.q), 300);
+  setTimeout(() => speak(q.q), 300);
+  $('#hintT').onclick = () => { S.hint = !(S.hint === true); save(); $('#hintBox').style.display = S.hint ? '' : 'none'; $('#hintT').textContent = S.hint ? '隐藏首字母提示' : '显示首字母提示'; };
   let said = '';
   const finish = (txt) => {
     said = txt || said; if (!said.trim()) { toast('没听到内容'); return; }
@@ -487,72 +408,17 @@ function reciteStep(q, B, withHint) {
     document.querySelectorAll('[data-sg]').forEach((b) => b.onclick = () => { const g = +b.dataset.sg; $('.selfg').remove(); grade(g === 2, g === 1); });
   };
 }
-// 模拟面试：随机抽题，随机用同类问法，90 秒作答
-function stMock(q, B) {
-  const en = [q.q, ...q.alts.filter((a) => /[a-z]{3}/i.test(a) && !/[一-鿿]/.test(a))];
-  const ask = en[Math.floor(Math.random() * en.length)];
-  B.innerHTML = `<div class="kind">模拟面试 · 第 ${LS.i + 1} 题</div><div class="kz">考官会用英式口音提问（有时换个问法）。听完直接回答，90 秒</div>
-    <div class="qcard"><button class="spk" id="again" aria-label="再听一遍">🔊</button><div class="bubble"><span style="color:var(--mute)" id="qtxt">（先听，想看再点）</span></div></div>
-    <div class="timer" id="tm">90</div>
-    ${SR ? `<button class="mic" id="mic" aria-label="作答">🎤</button><div class="heard" id="heard">点麦克风作答</div>` : '<div class="heard">这个浏览器不能录音识别：对着空气回答，时间到后看答案自评</div>'}
-    <div id="res"></div>`;
-  $('#again').onclick = () => speak(ask);
-  $('#qtxt').onclick = () => { $('#qtxt').textContent = ask; $('#qtxt').style.color = ''; };
-  setTimeout(() => speak(ask), 300);
-  let left = 90, said = '';
-  const tick = setInterval(() => { if (!LS || LS.steps[LS.i].q !== q) return clearInterval(tick); left--; const e = $('#tm'); if (e) e.textContent = left; if (left <= 0) { clearInterval(tick); stop(); } }, 1000);
-  const stop = () => { clearInterval(tick); if (REC) { REC.stop(); return; } reveal(); };
-  const reveal = () => {
-    stopSpeak();
-    const d = said ? diffHtml(q.a, said) : null;
-    $('#qtxt').textContent = ask; $('#qtxt').style.color = '';
-    $('#res').innerHTML = (d ? `<div class="score">${Math.round(d.score * 100)}%</div>` : '') +
-      `<button class="btn ghost reveal" id="showA">👀 显示答案</button><div id="ansWrap" style="display:none">${d ? `<div class="ans diff">${d.html}</div>` : `<div class="ans">${esc(q.a)}</div>`}</div>` +
-      `<div style="margin-top:8px;font-size:13px;color:var(--mute)">${esc(q.id)} · ${esc(q.zh)}</div><div class="selfg"><button class="btn red" data-sg="0">😵 没答好</button><button class="btn" style="background:var(--y);box-shadow:0 4px 0 var(--yd)" data-sg="1">🤔 还行</button><button class="btn" data-sg="2">😎 答好了</button></div>`;
-    document.querySelectorAll('[data-sg]').forEach((b) => b.onclick = () => { const g = +b.dataset.sg; $('.selfg').remove(); grade(g === 2, g === 1); });
-    $('#showA').onclick = () => { $('#ansWrap').style.display = ''; $('#showA').remove(); };
-    setFoot('', '', '自评后继续', null, false);
-  };
-  if (SR) {
-    const mic = $('#mic');
-    mic.onclick = () => { if (REC) { REC.stop(); return; } stopSpeak(); mic.classList.add('on'); $('#heard').textContent = '在听…'; REC = listen((t) => { $('#heard').textContent = t; said = t; }, (t) => { mic.classList.remove('on'); REC = null; said = t || said; clearInterval(tick); reveal(); }); };
-  }
-  setFoot('', '', '答完了', stop, true);
-}
 // ---------- 首页按钮 ----------
-$('#bGo').onclick = () => startLesson(pickLesson(nextUnitPool()));
-$('#bWeak').onclick = () => { const w = QS.filter((q) => S.seen[q.id] && lv(q.id) < 4); if (!w.length) return toast('还没有薄弱题，先学几课'); startLesson(pickLesson(w)); };
-$('#bMock').onclick = () => { const pool = QS.filter((q) => lv(q.id) >= 2); const src = pool.length >= 5 ? pool : QS; startLesson(shuffle(src).slice(0, 6), { mock: true }); };
-$('#bListen').onclick = () => {
-  if (playAll.on) { playAll.on = false; stopSpeak(); $('#bListen').textContent = '🎧 连播听答案'; return; }
-  const t = DATA.topics.find((t) => t.qs.some((q) => lv(q.id) < 4)) || DATA.topics[0];
-  playAll.on = true; $('#bListen').textContent = '⏹ 停止连播'; playAll(t.qs, 0);
-};
-function playAll(list, i) { if (!playAll.on || i >= list.length) { playAll.on = false; $('#bListen').textContent = '🎧 连播听答案'; return; } const q = list[i]; toast(q.id + ' ' + q.zh); speak(q.q, { onend: () => setTimeout(() => speak(q.a, { onend: () => setTimeout(() => playAll(list, i + 1), 1200) }), 500) }); }
 $('#lx').onclick = () => { if (confirm('退出这一课？进度会保留已答的部分。')) endLesson(false); };
 // ---------- 设置 / 列表 ----------
-$('#bSet').onclick = () => { $('#rate').value = S.rate; $('#rateV').textContent = (+S.rate).toFixed(2); $('#goalSel').value = S.goal; $('#perSel').value = S.per; $('#themeSel').value = S.theme; loadVoices(); $('#sSet').classList.add('on'); };
+$('#bSet').onclick = () => { $('#rate').value = S.rate; $('#rateV').textContent = (+S.rate).toFixed(2); $('#themeSel').value = S.theme; loadVoices(); $('#sSet').classList.add('on'); };
 $('#sClose').onclick = () => { $('#sSet').classList.remove('on'); paintHome(); };
 $('#voice').onchange = (e) => { S.voice = e.target.value; save(); speak('Good morning. Could you introduce yourself?'); };
 $('#rate').oninput = (e) => { S.rate = +e.target.value; $('#rateV').textContent = S.rate.toFixed(2); save(); };
-$('#goalSel').onchange = (e) => { S.goal = +e.target.value; save(); };
-$('#perSel').onchange = (e) => { S.per = +e.target.value; save(); };
 $('#themeSel').onchange = (e) => { S.theme = e.target.value; save(); if (S.theme) document.documentElement.dataset.theme = S.theme; else delete document.documentElement.dataset.theme; };
 $('#tVoice').onclick = () => speak('Why take a second master’s at HKU, and why does your question belong in MCCC?');
 $('#reset').onclick = () => { if (confirm('清空全部进度？')) { S.lv = {}; S.xp = 0; S.dayXp = 0; S.streak = 0; S.seen = {}; save(); paintHome(); toast('已清空'); } };
-$('#bList').onclick = () => { $('#sList').classList.add('on'); drawList(); };
-$('#lClose').onclick = () => { stopSpeak(); $('#sList').classList.remove('on'); };
-$('#q').oninput = drawList;
-function drawList() {
-  const k = $('#q').value.trim().toLowerCase();
-  const list = QS.filter((q) => !k || (q.id + q.q + q.zh + q.a + q.alts.join(' ')).toLowerCase().includes(k));
-  $('#nAll').textContent = QS.length;
-  $('#qList').innerHTML = list.map((q) => `<div class="qi" data-id="${q.id}"><b>${q.id}</b> <span class="lv">${[1, 2, 3, 4, 5].map((n) => `<i class="${lv(q.id) >= n ? 'f' : ''}"></i>`).join('')}</span><div style="font-weight:700">${esc(q.q)}</div><div class="z">${esc(q.zh)}${/待本人/.test(q.status) ? ' · <span style="color:#a06b00">待本人补充</span>' : ''}</div></div>`).join('') +
-    (DATA.closing && !k ? `<div class="qi" id="closing"><b>结尾反问</b><div style="font-weight:700">${esc(DATA.closing)}</div><div class="z">面试结束前可以问考官（点一下听）</div></div>` : '');
-  $('#qList').querySelectorAll('.qi[data-id]').forEach((e) => e.onclick = () => { $('#sList').classList.remove('on'); startLesson([BYID[e.dataset.id]], { single: true }); });
-  const c = $('#closing'); if (c) c.onclick = () => speak(DATA.closing);
-}
-document.addEventListener('visibilitychange', () => { if (document.hidden) { playAll.on = false; stopSpeak(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopSpeak(); });
 paintHome();
 </script>
 </body>
