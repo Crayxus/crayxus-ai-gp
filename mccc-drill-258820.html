@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#58cc02">
+<title>MCCC 面试背诵</title>
+<style>
+:root{--g:#58cc02;--gd:#46a302;--b:#1cb0f6;--bd:#1899d6;--r:#ff4b4b;--rd:#ea2b2b;--y:#ffc800;--yd:#e5b400;--p:#ce82ff;--pd:#a568cc;
+--bg:#ffffff;--bg2:#f7f7f7;--ink:#3c3c3c;--mute:#777;--line:#e5e5e5;--card:#fff;--ok:#d7ffb8;--okink:#58a700;--bad:#ffdfe0;--badink:#ea2b2b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131f24;--bg2:#1a2a31;--ink:#f1f7fb;--mute:#9fb3bd;--line:#37464f;--card:#131f24;--ok:#1f3a12;--okink:#79d634;--bad:#3a1b1d;--badink:#ff7b7b}}
+:root[data-theme="dark"]{--bg:#131f24;--bg2:#1a2a31;--ink:#f1f7fb;--mute:#9fb3bd;--line:#37464f;--card:#131f24;--ok:#1f3a12;--okink:#79d634;--bad:#3a1b1d;--badink:#ff7b7b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,sans-serif}
+button{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 96px}
+/* 顶栏 */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+.top .in{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.logo{font-weight:900;font-size:18px;color:var(--g);letter-spacing:.3px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat{display:flex;align-items:center;gap:4px;font-weight:800;font-size:15px}
+.stat.fire{color:#ff9600}.stat.xp{color:var(--b)}
+.ib{border:0;background:none;cursor:pointer;font-size:20px;padding:4px;border-radius:10px}
+.ib:hover{background:var(--bg2)}
+/* 按钮（多邻国式立体按钮） */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;padding:13px 20px;font-weight:800;font-size:15px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer;background:var(--g);color:#fff;box-shadow:0 4px 0 var(--gd);transition:transform .06s,box-shadow .06s,filter .15s}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--gd)}
+.btn.blue{background:var(--b);box-shadow:0 4px 0 var(--bd)}.btn.blue:active{box-shadow:none}
+.btn.red{background:var(--r);box-shadow:0 4px 0 var(--rd)}
+.btn.ghost{background:var(--card);color:var(--mute);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.ghost:active{box-shadow:none}
+.btn[disabled]{background:var(--line);color:var(--mute);box-shadow:0 4px 0 var(--line);cursor:default;transform:none}
+.btn.wide{width:100%}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:12px}
+/* 首页 */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
+.hero .btn{padding:14px 10px;text-transform:none;letter-spacing:0;font-size:15px}
+.goal{margin:14px 0;padding:14px 16px;border:2px solid var(--line);border-radius:16px;display:flex;gap:14px;align-items:center}
+.bar{flex:1;height:16px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--g);border-radius:9px;transition:width .5s;position:relative}
+.bar>i::after{content:"";position:absolute;left:8px;right:8px;top:4px;height:4px;border-radius:3px;background:rgba(255,255,255,.35)}
+.unit{margin:26px 0 8px;border-radius:16px;padding:14px 16px;color:#fff;display:flex;align-items:center;gap:12px}
+.unit h2{margin:0;font-size:17px;line-height:1.3}
+.unit small{display:block;opacity:.9;font-weight:700;font-size:12px;letter-spacing:.5px}
+.unit .mini{margin-left:auto;font-weight:900;font-size:14px;white-space:nowrap}
+.path{display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 0 4px}
+.node{position:relative;width:70px;height:64px;border-radius:50%;border:0;cursor:pointer;font-weight:900;font-size:15px;color:#fff;transition:transform .1s}
+.node:active{transform:translateY(5px)}
+.node .ring{position:absolute;inset:-7px;border-radius:50%}
+.node .lb{position:relative;z-index:1}
+.node.done::before{content:"★";position:absolute;top:-6px;right:-4px;z-index:2;font-size:16px;color:var(--y);text-shadow:0 1px 0 #b58c00}
+.tipc{font-size:12px;color:var(--mute);text-align:center;max-width:220px;margin-top:-6px}
+/* 课 */
+.lesson{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column}
+.lesson.on{display:flex}
+.lh{max-width:720px;width:100%;margin:0 auto;padding:14px 16px 6px;display:flex;align-items:center;gap:12px}
+.lb2{flex:1;overflow:auto}
+.lbody{max-width:720px;margin:0 auto;padding:10px 16px 24px}
+.lfoot{border-top:2px solid var(--line);transition:background .2s}
+.lfoot .in{max-width:720px;margin:0 auto;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center}
+.lfoot.ok{background:var(--ok);border-color:transparent}.lfoot.bad{background:var(--bad);border-color:transparent}
+.verdict{flex:1;font-weight:900;font-size:18px}
+.lfoot.ok .verdict{color:var(--okink)}.lfoot.bad .verdict{color:var(--badink)}
+.verdict small{display:block;font-weight:600;font-size:13px;line-height:1.35;margin-top:2px}
+.kind{font-weight:900;font-size:22px;margin:6px 0 4px}
+.kz{color:var(--mute);font-size:14px;margin-bottom:12px}
+.qcard{display:flex;gap:12px;align-items:flex-start;margin:8px 0 14px}
+.spk{flex:none;width:52px;height:52px;border-radius:14px;border:0;background:var(--b);box-shadow:0 4px 0 var(--bd);color:#fff;font-size:22px;cursor:pointer}
+.spk:active{transform:translateY(4px);box-shadow:none}
+.spk.slow{background:var(--bg2);color:var(--b);box-shadow:0 4px 0 var(--line);width:40px;height:40px;font-size:15px;border-radius:12px;margin-top:6px}
+.bubble{flex:1;border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700;font-size:17px;line-height:1.45;position:relative}
+.bubble::before{content:"";position:absolute;left:-9px;top:16px;width:14px;height:14px;background:var(--bg);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.ans{border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:17px;line-height:1.7}
+.ans .w{border-radius:5px;transition:background .1s}
+.ans .w.hl{background:var(--y);color:#3c3c3c}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--bg2);color:var(--mute)}
+.chip.warn{background:#fff4d6;color:#a06b00}
+.note{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg2);font-size:14px;color:var(--mute)}
+.note b{color:var(--ink)}
+.alts{margin-top:10px;font-size:14px}
+.alts div{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
+.alts button{flex:none}
+/* 排序 / 填空 */
+.slots{min-height:64px;border-bottom:2px solid var(--line);padding:6px 0 12px;display:flex;flex-direction:column;gap:8px}
+.pool{display:flex;flex-direction:column;gap:8px;padding-top:14px}
+.tile{border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:var(--card);padding:10px 12px;font-size:15px;line-height:1.4;text-align:left;cursor:pointer}
+.tile:active{border-bottom-width:2px;transform:translateY(2px)}
+.tile.used{visibility:hidden}
+.tile.wrong{border-color:var(--r);color:var(--r)}
+.tile.right{border-color:var(--g);color:var(--okink)}
+.cloze{font-size:17px;line-height:2.05}
+.gap{display:inline-block;min-width:70px;border-bottom:3px solid var(--line);text-align:center;margin:0 2px;padding:0 4px;font-weight:800;color:var(--b);cursor:pointer;line-height:1.3}
+.gap.cur{border-color:var(--b)}
+.gap.ok{color:var(--okink);border-color:var(--g)}.gap.no{color:var(--r);border-color:var(--r)}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.words .tile{padding:8px 12px}
+/* 背诵 */
+.hint{font-size:17px;line-height:1.9;letter-spacing:.3px;color:var(--mute);border:2px dashed var(--line);border-radius:16px;padding:12px 14px}
+.hint .w{color:var(--ink)}
+.mic{width:96px;height:96px;border-radius:50%;border:0;background:var(--r);box-shadow:0 6px 0 var(--rd);color:#fff;font-size:38px;cursor:pointer;display:block;margin:18px auto 8px}
+.mic.on{animation:pulse 1.1s infinite}
+@keyframes pulse{0%{box-shadow:0 6px 0 var(--rd),0 0 0 0 rgba(255,75,75,.5)}70%{box-shadow:0 6px 0 var(--rd),0 0 0 18px rgba(255,75,75,0)}100%{box-shadow:0 6px 0 var(--rd),0 0 0 0 rgba(255,75,75,0)}}
+.heard{min-height:48px;font-size:15px;color:var(--mute);text-align:center;padding:0 8px}
+.diff{font-size:16px;line-height:1.8}
+.diff .m{color:var(--okink)}.diff .x{color:var(--r);text-decoration:underline wavy;text-underline-offset:4px}
+.score{font-size:40px;font-weight:900;text-align:center;margin:6px 0}
+textarea{width:100%;min-height:120px;border:2px solid var(--line);border-radius:14px;background:var(--bg2);color:var(--ink);font:16px/1.5 inherit;padding:10px 12px;resize:vertical}
+.selfg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.selfg .btn{text-transform:none;letter-spacing:0;padding:12px 6px;font-size:14px}
+.timer{font-weight:900;font-size:28px;text-align:center;color:var(--b)}
+/* 结果页 */
+.done{text-align:center;padding:40px 0}
+.done .big{font-size:64px}
+.done h2{font-size:26px;margin:8px 0}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.tri div{border:2px solid var(--y);border-radius:14px;overflow:hidden}
+.tri b{display:block;background:var(--y);color:#fff;font-size:12px;padding:4px 0;letter-spacing:.6px}
+.tri span{display:block;font-weight:900;font-size:20px;padding:10px 0}
+/* 浏览 / 设置 */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .pn{background:var(--bg);width:100%;max-width:720px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 12px;font-size:20px}
+.row{display:flex;align-items:center;gap:10px;margin:12px 0}
+.row label{flex:none;width:76px;font-weight:700;font-size:14px;color:var(--mute)}
+select,input[type=search]{flex:1;min-width:0;border:2px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--ink);font:15px inherit;padding:9px 10px}
+input[type=range]{flex:1;accent-color:var(--b)}
+.qi{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;cursor:pointer}
+.qi b{color:var(--b)}
+.qi .z{font-size:13px;color:var(--mute)}
+.lv{display:inline-flex;gap:2px;margin-left:6px;vertical-align:middle}.lv i{width:7px;height:7px;border-radius:2px;background:var(--line)}.lv i.f{background:var(--y)}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%) translateY(-20px);opacity:0;z-index:80;background:var(--ink);color:var(--bg);font-weight:800;padding:8px 16px;border-radius:12px;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
+@media (max-width:380px){.node{width:62px;height:56px}.kind{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="logo">🦉 MCCC 面试背诵</div>
+  <span class="stat fire" title="连续天数">🔥 <span id="streak">0</span></span>
+  <span class="stat xp" title="经验">⚡ <span id="xp">0</span></span>
+  <button class="ib" id="bList" title="全部题目" aria-label="全部题目">📚</button>
+  <button class="ib" id="bSet" title="设置" aria-label="设置">⚙️</button>
+</div></div>
+
+<div class="wrap" id="home">
+  <div class="goal"><div style="font-size:26px">🎯</div><div style="flex:1"><div style="font-weight:800">今日目标 <span id="gTxt"></span></div><div class="bar" style="margin-top:6px"><i id="gBar" style="width:0"></i></div></div></div>
+  <div class="hero">
+    <button class="btn" id="bGo">▶ 继续学习</button>
+    <button class="btn blue" id="bMock">🎤 模拟面试</button>
+  </div>
+  <div class="hero" style="margin-top:0">
+    <button class="btn ghost" id="bWeak">🔁 复习薄弱题</button>
+    <button class="btn ghost" id="bListen">🎧 连播听答案</button>
+  </div>
+  <div id="units"></div>
+  <div class="foot">进度只存在这台设备的浏览器里 · 英式发音用设备自带的英国英语语音（⚙️ 里可换）</div>
+</div>
+
+<div class="lesson" id="lesson">
+  <div class="lh"><button class="ib" id="lx" aria-label="退出">✕</button><div class="bar"><i id="lBar" style="width:0"></i></div><span class="stat fire" id="lCombo" style="min-width:44px;justify-content:flex-end"></span></div>
+  <div class="lb2"><div class="lbody" id="lBody"></div></div>
+  <div class="lfoot" id="lFoot"><div class="in"><div class="verdict" id="vd"></div><button class="btn" id="lBtn" disabled>检查</button></div></div>
+</div>
+
+<div class="sheet" id="sSet"><div class="pn">
+  <h3>设置</h3>
+  <div class="row"><label>英式语音</label><select id="voice"></select></div>
+  <div class="row"><label>语速</label><input type="range" id="rate" min="0.6" max="1.2" step="0.05"><span id="rateV" style="width:40px;text-align:right;font-weight:700"></span></div>
+  <div class="row"><label>每日目标</label><select id="goalSel"><option value="30">30 XP · 轻松</option><option value="60">60 XP · 正常</option><option value="100">100 XP · 认真</option><option value="160">160 XP · 冲刺</option></select></div>
+  <div class="row"><label>每课题数</label><select id="perSel"><option>4</option><option>5</option><option>6</option><option>8</option></select></div>
+  <div class="row"><label>界面</label><select id="themeSel"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></div>
+  <div class="row"><button class="btn ghost sm" id="tVoice">试听</button><span style="flex:1"></span><button class="btn red sm" id="reset">清空进度</button></div>
+  <div class="note" id="vNote"></div>
+  <div style="margin-top:14px"><button class="btn wide" id="sClose">好了</button></div>
+</div></div>
+
+<div class="sheet" id="sList"><div class="pn">
+  <h3>全部 <span id="nAll"></span> 题</h3>
+  <input type="search" id="q" placeholder="搜索英文 / 中文 / 题号">
+  <div id="qList"></div>
+  <div style="margin-top:14px"><button class="btn wide" id="lClose">关闭</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"topics": [{"name": "申请动机与学术准备", "qs": [{"id": "Q01", "q": "Could you introduce yourself and explain what connects your three projects?", "zh": "自我介绍、三段经历与加入 SilverEcho 的动机", "pages": "原稿 7、15、26–27、47 页", "status": "原稿整理", "a": "I’m Muyue Zhu. I studied cultural studies at HKBU and social policy at PolyU. I’m interested in who gets to tell a city’s story. At the Hong Kong Museum of Art, I studied how curators tell it. In Yueqing, I saw neighbours stay and talk in bookshops. I joined SilverEcho because I wanted to understand how everyday conversations become part of a place’s history.", "alts": ["How are your three cases connected?", "Why did you join SilverEcho?"], "tip": ""}, {"id": "Q02", "q": "Why take a second master’s at HKU, and why does your question belong in MCCC?", "zh": "为什么二硕、港大与 MCCC", "pages": "原稿 15、17–18 页", "status": "原稿整理", "a": "My first master’s taught me to ask who gets access to public resources. SilverEcho made me ask who decides which parts of a resident’s story make it into print. Professor Travis Kong’s work showed me how participants can help shape research. HKU’s methods course and group Capstone would let me compare edited passages with what residents themselves want to say.", "alts": ["Why HKU? Why a second master’s?", "How did Professor Kong’s work influence your choice?"], "tip": ""}, {"id": "Q03", "q": "Would you still want to study MCCC without SilverEcho?", "zh": "拿掉 SilverEcho 是否仍然申请", "pages": "原稿 17 页", "status": "原稿整理", "a": "Yes. I was already interested in whose stories get told about a city. At the Hong Kong Museum of Art, I studied how curators presented Hong Kong. In Yueqing, I saw how bookshops gave neighbours a place to meet. At MCCC, I’d like to interview residents and compare what they remember about a neighbourhood with what an exhibition shows.", "alts": ["如果没有 AI 项目，动机在哪里"], "tip": ""}, {"id": "Q04", "q": "What makes you ready to move from practical media work into theoretical research?", "zh": "从媒体实践转向研究的依据", "pages": "原稿 17–18 页", "status": "原稿整理", "a": "In my museum paper, I used Lefebvre to study how a display tells the city’s story. At SilverEcho, even adding one emotion label could change how a reader saw the narrator. That’s why I want to study editing as a social process. To answer my question, I need residents’ accounts of what an edit changes for them.", "alts": ["What prepared you to move from media practice into research?", "Why media and urban sociology rather than AI product design?"], "tip": ""}, {"id": "Q05", "q": "How has your training prepared you for postgraduate research in sociology?", "zh": "培养研究能力的课程、学术写作与跨学科课堂贡献", "pages": "原稿 5、16、32、47 页", "status": "原稿整理", "a": "Cultural studies taught me to build an argument from evidence. In my museum paper, I tested my reading of Lefebvre against the order of the exhibits. At PolyU, I wrote a policy research proposal, compared policies and learned basic analysis in Stata. I’d bring a policy question into a media seminar: who can actually use the cultural resources a city provides?", "alts": ["Which courses gave you research skills?", "How did you learn to read theory and write an argument?", "What would social policy add to the classroom?"], "tip": ""}, {"id": "Q06", "q": "What could we not learn about the way you think from reading your CV?", "zh": "简历之外的思考习惯", "pages": "原稿 18 页", "status": "原稿整理", "a": "I like to ask what I missed in my first reading. In a government interview about So Uk Estate, a resident recalled neighbours sharing fridge space. I first thought of trust. Reading it again, I noticed he also mentioned the cost of a fridge. I’d want to hear which part of that memory mattered most to him.", "alts": ["举例说明你会怎样质疑自己的第一反应"], "tip": ""}, {"id": "Q07", "q": "How would you prepare for a seminar if two readings reached opposite conclusions?", "zh": "文献结论相反时怎么办", "pages": "原稿 31 页", "status": "原稿整理", "a": "I’d check what each author actually studied. One might be describing a district through official cultural events, while another spoke to residents who rarely attend them. I’d bring that difference to the seminar before deciding whether their conclusions really conflict.", "alts": ["材料、对象、研究口径如何比较"], "tip": ""}, {"id": "Q08", "q": "Which compulsory course would change the way you ask questions?", "zh": "哪门必修课改变研究做法", "pages": "原稿 18–19、36–37 页", "status": "原稿整理", "a": "I’d choose the research methods course. At SilverEcho, I helped annotate what narrators said. I’d now examine each answer alongside the question that prompted it. In one portfolio example, a woman recalls going to a factory at seventeen. Asking “Were you nervous?” introduces a feeling she never mentioned. I’d ask, “What do you remember most about that journey?”", "alts": ["How would you follow up on the factory journey or the quilt without suggesting an emotion?"], "tip": "如果只问怎样追问，从 “What do you remember most about that journey?” 起答。"}, {"id": "Q09", "q": "Where would you like this degree to take you?", "zh": "职业规划、毕业后的第一份工作与一年后可展示的成果", "pages": "原稿 19、32 页", "status": "原稿整理", "a": "I’d like to start in public programmes at a museum or community cultural centre. A small study of residents’ memories would give me something concrete to take into that work. For a neighbourhood exhibition, I’d interview residents, check transcripts against recordings, and ask each person to review how they’re quoted. Eventually, I’d like to lead projects like that.", "alts": ["What work do you hope to do?", "What piece of work would make the degree worthwhile?"], "tip": ""}]}, {"name": "毕业项目与政策作业", "qs": [{"id": "Q10", "q": "How should we understand the GPA difference and the mark for your final project?", "zh": "两次 GPA 的差距与硕士毕业项目成绩", "pages": "原稿 16 页", "status": "待本人补充", "a": "My results at PolyU were less consistent. At HKBU, I earned an A minus in both parts of my honours project. At PolyU, I earned an A minus in policy research methods and a C on my final project. At MCCC, I’d pilot one interview early and get feedback on my analysis while there’s still time to revise it.", "alts": ["Why was the final project graded C?", "What would you do differently?"], "tip": "若追问 C 的具体原因，需核实评语，可以说 “I’d need to check the feedback to explain that mark accurately.”"}, {"id": "Q11", "q": "What was your undergraduate honours project about?", "zh": "本科毕业小说与冬夜做工的场景", "pages": "原稿 16（只提成绩） 页", "status": "对话补充", "a": "My honours project was a novel about a young woman growing up in northeast China who eventually moves south. In one winter scene, some men are playing mahjong while the women are still working. I wanted readers to notice whose working day had ended through the scene itself.", "alts": [], "tip": "题材和场景来自朱同学此前的回忆；触发南下的具体冲突尚未确认。"}, {"id": "Q12", "q": "What did you investigate in your master’s project, and which place had the smaller gap?", "zh": "硕士研究的四组对象与结论", "pages": "原稿 16–17 页", "status": "待本人补充", "a": "I compared mothers of children under three with women who had no children, first in Hong Kong and then in Quebec. I wanted to understand how childcare policy shaped access to paid work, including how much earnings a family kept after taxes and childcare fees. I’d need to check my paper before saying which place had the smaller gap.", "alts": ["毕业论文研究了什么", "So which place had the smaller gap?"], "tip": "四组包括两地各自的无子女女性和育有三岁以下孩子的母亲。确切指标及结论须回原表核对。"}, {"id": "Q13", "q": "What did your Mulan paper argue, and how did you connect it to policy?", "zh": "《花木兰》的性别刻板印象与女性就业政策", "pages": "原稿 1 页", "status": "原稿整理", "a": "My paper looked at how the 1998 film presents gender. Mulan succeeds in an army that expects soldiers to be men, then declines an official post and goes home. That led me to a policy question I also explored through Saudi efforts to widen women’s employment. Once an institution opens its doors, what choices do women actually have inside it?", "alts": ["Why did you question whether Mulan challenged gender stereotypes?", "What comparison did you draw with Saudi employment policy?"], "tip": ""}, {"id": "Q14", "q": "What was your argument about minimum wages in Bangladesh’s garment industry?", "zh": "孟加拉国成衣业最低工资课程论文用了什么分析视角", "pages": "原稿 1–2 页", "status": "原稿整理", "a": "My paper asked why a wage floor could be difficult to enforce. I looked at the bargaining power of overseas buyers, the pressures on factory owners and workers’ ability to organise. My argument was that the wage written into a rule tells us little on its own about who has the power to enforce it.", "alts": ["结构性分析如何解释政策执行", "供应链与工人议价能力"], "tip": ""}, {"id": "Q15", "q": "What was the issue in the Yueqing cross-border e-commerce training proposal?", "zh": "乐清跨境电商人才调研关注什么，提出了什么建议", "pages": "原稿 4 页", "status": "原稿整理", "a": "The proposal identified a gap between classroom training and the communication skills local firms needed. It suggested joint training by vocational schools and employers, with work placements during the holidays. Local government could help with equipment, transport and accommodation. To judge the proposal, I’d want to know what students and employers experienced during a placement.", "alts": ["校企合作能回应哪项需求？", "政府可如何支持职业培养？"], "tip": ""}, {"id": "Q16", "q": "What did you work on in social assistance research?", "zh": "社会救助调研的题目、材料和结论", "pages": "原稿 4 页", "status": "待本人补充", "a": "I helped with research on social assistance. I’d need to check the original brief before I could tell you its precise question, the evidence we used or what we concluded.", "alts": [], "tip": "CV 能确认参与社会救助调研。原稿只有待定题头，面试前可补题目、用过的一项材料和一个发现。"}]}, {"name": "香港艺术馆与乐清书店", "qs": [{"id": "Q17", "q": "Why open your statement with Chu Hing-wah’s work, and how else might someone read it?", "zh": "朱兴华作品、香港生活与另一种观众解读", "pages": "原稿 20、41 页", "status": "原稿整理", "a": "I remember looking at Chu Hing-wah’s Hong Kong Hong Kong at the Hong Kong Museum of Art. I noticed the skyline first. It was the Hong Kong I knew from films. Then I noticed the tiny figures below. By then, the Hong Kong I knew best was down at street level. It made me wonder whose lives a skyline leaves out.", "alts": ["How did living in Hong Kong change a familiar image for you?", "What else might a visitor notice?"], "tip": "若问另一种读法，可接 “Someone familiar with Cantonese opera might see the buildings as a stage set and the figures as the main characters.”"}, {"id": "Q18", "q": "How did Exploring the City and Lefebvre shape your museum research?", "zh": "最有帮助的本科课程与列斐伏尔的空间生产", "pages": "原稿 2–3、16、19–21 页", "status": "原稿整理", "a": "Exploring the City taught me to ask how a space tells a story. Lefebvre helped me look at how the museum was planned, how people could use it and what meanings it might hold for them. I looked at the route through the exhibits and how curators brought local, Chinese and international work together. The debate over the Louis Vuitton show also interested me.", "alts": ["Which undergraduate course prepared you best?", "Which theory connects media, culture and the city?", "Who shapes a public gallery?"], "tip": "三个术语是 spatial practice、representations of space、representational spaces。Louis Vuitton 展览于 2009 年实际举办，争议不能写成取消展览。"}, {"id": "Q19", "q": "Which curatorial choice did you analyse, and what can your evidence support?", "zh": "展陈研究的证据边界与可改进处", "pages": "原稿 21–22、24 页", "status": "原稿整理", "a": "I analysed the order of the exhibits. I felt the route through them invited a nostalgic reading of Hong Kong. I didn’t systematically observe visitors, so someone who felt no nostalgia would give me a different reading to investigate. If I started again, I’d ask visitors, “Which display stayed with you, and why?” and see what came up in their own words.", "alts": ["Did you observe visitors, analyse the display, or do both?", "If a visitor felt no nostalgia, what would that do to your argument?", "Can a layout invite a reading without determining it?", "Which part would you do differently?"], "tip": ""}, {"id": "Q20", "q": "How can the same physical space take on different meanings?", "zh": "美术馆规则、书店店主和青少年怎样改变空间意义", "pages": "原稿 22–23 页", "status": "原稿整理", "a": "A gallery that lets visitors sit and talk can become a meeting place even if the floor plan stays the same. I’d ask what a change in photography rules does to where people stop. A bookshop offers another example. A table can be a place to sell books for its owner and a place to meet friends for a teenager.", "alts": ["Could seating or photography rules change a gallery?", "How could a shop owner and a teenager experience the same table?"], "tip": ""}, {"id": "Q21", "q": "What did you personally observe in Yueqing, and how was your work used?", "zh": "乐清走访中亲眼见到什么、个人贡献与提案去向", "pages": "原稿 5、24–26 页", "status": "待本人补充", "a": "I helped with local policy research and visited bookshops. Some were mainly places to buy books. In others, neighbours stayed to chat. That made me ask who feels welcome to stay. I can describe those visits. I’d need to check the final documents before naming a separate report or saying that any particular recommendation was adopted.", "alts": ["What made you think a bookshop was a social space?", "Can you trace how the proposal was used?", "Was there a separate urban–rural infrastructure report?"], "tip": ""}, {"id": "Q22", "q": "How would you test whether bookshops broaden participation, and who might your visits have missed?", "zh": "场馆数量、停留原因、走访抽样与盲点", "pages": "原稿 25–26、41 页", "status": "待本人补充", "a": "Counting venues tells me what is available. On a visit I can see who stays and whether people talk, but someone may have come for a seat or to get out of the rain. I’d visit at different times, ask people why they came, and speak to residents who rarely go. I’d check my field notes before claiming a particular sampling method.", "alts": ["Could people have stayed for the seats or the weather?", "How did you select shops?", "Who did your observations leave out?"], "tip": ""}, {"id": "Q23", "q": "How might public reading spaces help sustain collective memory, and whom might they miss?", "zh": "乐清公共阅读空间怎样影响集体记忆？政策可怎样改进", "pages": "原稿 3–4 页", "status": "原稿整理", "a": "A place where neighbours meet regularly gives local stories a chance to circulate. In Yueqing, I’d ask who can actually get to a reading room and who finds the digital services hard to use. Mobile libraries for outlying villages and simpler interfaces are two ideas I’d explore with residents before judging their value.", "alts": ["政府建设书苑能否促进集体记忆？", "城乡阅读服务和数字门槛如何改善？"], "tip": ""}, {"id": "Q24", "q": "How have your degrees shaped what you mean by a creative city?", "zh": "我的创意城市定义", "pages": "原稿 17 页", "status": "原稿整理", "a": "At HKBU, studying the Hong Kong Museum of Art taught me to ask how a city tells its story. Social policy at PolyU made me ask who gets to take part. To me, a creative city gives residents opportunities to shape what happens in its cultural spaces. A reader who can suggest or host a reading is one example.", "alts": ["过去经历如何影响对 creative city 的理解"], "tip": ""}]}, {"name": "SilverEcho 产品职责与测试", "qs": [{"id": "Q25", "q": "Who started SilverEcho, what does it do, and what did you personally contribute?", "zh": "机构委托、项目名称和个人贡献", "pages": "原稿 7–9、26、32–33 页", "status": "原稿整理", "a": "UNITAR Shenzhen commissioned SilverEcho, and the research institute where I interned led it. The name evokes older people’s voices being heard again. The idea was to use conversational AI to help them turn spoken memories into memoirs. As a product management intern, I gathered feedback, wrote requirements, tested the prototype and helped annotate stories.", "alts": ["What exactly did you initiate?", "Your PS and portfolio describe different roles. How do they fit together?", "Tell us about one internship."], "tip": ""}, {"id": "Q26", "q": "What user need did the early research identify, and why try a conversational tool?", "zh": "前期调研发现什么代际沟通和使用门槛", "pages": "原稿 7–8 页", "status": "原稿整理", "a": "Being in the same room doesn’t always give generations something to talk about. A spoken memory can give a family a starting point, but opening an app and working through menus can add friction. That gave us a reason to explore a conversational tool and test whether older adults could use it comfortably.", "alts": ["已有解决办法有什么局限？", "为什么探索语音产品？", "长者对 AI 的接受度如何判断？"], "tip": ""}, {"id": "Q27", "q": "Why is SilverEcho an example of AI for Good, and which SDGs relate to its aims?", "zh": "AI for Good、相关可持续发展目标与可核实的成效", "pages": "原稿 5–8、27 页", "status": "原稿整理", "a": "The need is for older adults to tell stories at their own pace and decide what to pass on. That links to inclusion under SDG 10 and cultural heritage under SDG 11. Wellbeing under SDG 3 is a further aim. I’d test whether narrators recognise their own voice in a draft. Showing a health benefit would require separate evidence.", "alts": ["Which SDGs does this address?", "How would you know if the technology actually helps?"], "tip": "原稿列 3.4、10.2、10.3、11.4。面试时按目标关联来讲，尤其区分健康福祉的目标与已测量的效果。"}, {"id": "Q28", "q": "Which decisions were yours as a product management intern?", "zh": "你能决定什么，什么需要研究人员或工程师确认", "pages": "原稿 33 页", "status": "原稿整理", "a": "I could prioritise user needs and write requirements, such as letting narrators skip a topic or pause a recording. I’d take interview wording and annotation rules to the researchers, and ask the engineers to check what the device could reliably do. My job was to make the requirement clear enough for both teams to test.", "alts": ["产品经理的职责边界", "研究方法与工程实现分别由谁确认"], "tip": ""}, {"id": "Q29", "q": "What had you personally tested by the end of the placement, and what claims can you support?", "zh": "实习结束前亲测的原型、后续设计与成效边界", "pages": "原稿 33、35 页", "status": "原稿整理", "a": "By October 2026, I’d tested an early conversational prototype, documented interruptions and helped collect questionnaire feedback. The ability to review a memoir and choose who sees it was a design priority. I can speak about what I observed in those tests. Showing longer-term effects on wellbeing would take a separate study with follow-up and an appropriate comparison.", "alts": ["Which features did you personally see?", "Which claims still need a participant study?"], "tip": ""}, {"id": "Q30", "q": "What is an AI agent, and how does one conversation turn work in SilverEcho?", "zh": "什么是 AI 智能体？小拾怎样完成一轮对话", "pages": "原稿 5–6、12–13 页", "status": "原稿整理", "a": "An agent uses information from an interaction to choose its next step. In the SilverEcho design, speech is transcribed and the speaker identified. Recent conversation and relevant memories help generate a short spoken reply. A possible new memory is flagged for human checking before it can be used in the memoir.", "alts": ["智能体的工作流程", "怎样区分长者与访客", "系统怎样调用已有记忆"], "tip": "原稿举例：结合近期对话和五条相关回忆生成简短回应；“约四秒”描述回应时间，不能当作适合长者的最佳停顿阈值。"}, {"id": "Q31", "q": "How did you test the system, and what could the questionnaire tell you?", "zh": "可用性测试、问卷、叙事标注与各自的证据边界", "pages": "原稿 6、9–10、28、40 页", "status": "原稿整理", "a": "I documented what happened in prototype tests, and our questionnaire asked two things: was the device easy to use, and could people tell the story in their own way? I also helped annotate time, place, people and emotion. To check whether editing changed someone’s meaning, I’d go back to the passage and ask the narrator. The questionnaire alone can’t show that.", "alts": ["How did you separate observation from interpretation?", "What could the questionnaire never show on its own?"], "tip": ""}, {"id": "Q32", "q": "Tell us about one interaction you tested and the improvement you proposed.", "zh": "AI 抢话、改动建议和复测标准", "pages": "原稿 11、28–29、34、41 页", "status": "原稿整理", "a": "I noticed the AI sometimes treated a pause as the end of an answer and moved on while the narrator still had more to say. I recorded what happened and suggested a longer wait, with more attention to how people signal they’ve finished. I’d retest it by tracking interruptions and asking narrators whether the timing felt natural.", "alts": ["What did you record before suggesting a change?", "How would you decide whether a longer wait works?"], "tip": "测试表分开记观察、解释、用户反馈、建议和复测。等待时长和改动效果均须以实际测试为准。"}, {"id": "Q33", "q": "Apart from interruptions, what problems did the prototype bring to light?", "zh": "除抢话之外，原型测试还发现了什么", "pages": "原稿 11 页", "status": "原稿整理", "a": "The prototype sometimes treated a reference to ‘the morning’ as if it meant today. It could also repeat a question the speaker had already answered. I’d check the surrounding conversation before assigning a date and test whether the next prompt actually takes the speaker’s previous answer into account.", "alts": ["相对日期识别", "重复追问和对话上下文"], "tip": ""}, {"id": "Q34", "q": "How would you turn a user need into a testable requirement and defend it if it were costly?", "zh": "暂停或跳题的验收标准与工程优先级", "pages": "原稿 34–35 页", "status": "原稿整理", "a": "If someone skips a topic, the next prompt should move on. If they pause a recording, both the recording and the questions should stop. I’d test those separately. If the fix were costly, I’d look at how often it fails and what someone risks disclosing when it does. I’d ask the engineer for the simplest reliable way to stop recording.", "alts": ["What would count as meeting a requirement?", "What evidence would justify asking an engineer to keep working on it?"], "tip": ""}, {"id": "Q35", "q": "How would you choose a survey measure, and where would qualitative coding help?", "zh": "量表、五点量尺和质性编码各用来回答什么问题", "pages": "原稿 14 页", "status": "补写", "a": "I’d choose a measure after defining the question. A five-point item could ask how easy it was to hear the device. To understand why a sentence no longer sounds like its narrator, I’d examine the transcript and the narrator’s explanation. Using codes alone would not establish that I had conducted a grounded theory study.", "alts": ["怎样选择量表？", "五点量尺能测什么？", "扎根理论和一般标注如何区分？"], "tip": ""}]}, {"name": "口述访谈 标注 审阅与隐私", "qs": [{"id": "Q36", "q": "How would you train volunteers to take an interview through to an approved memoir?", "zh": "志愿者培训、访谈角色与核稿全流程", "pages": "原稿 6、9–14、28 页", "status": "原稿整理", "a": "I helped prepare volunteers to explain the project and ask for consent. I’d have them ask separately about recording and AI drafting. The volunteer leads the interview and gives the narrator time to finish. Afterwards, I’d check each passage against the original words, read the draft back and ask, “Does this sound like you?” The narrator can change it and choose who reads it.", "alts": ["How does the interview-to-memoir process work?", "What part did volunteers play?"], "tip": ""}, {"id": "Q37", "q": "How would you interpret a pause and coach a volunteer to respond?", "zh": "怎样区分停顿原因，志愿者如何应对沉默", "pages": "原稿 34、38 页", "status": "原稿整理", "a": "I’d check available device logs for a technical fault and ask the volunteer whether they paused the session. If the narrator simply falls silent, I’d give them time. A volunteer could then ask, “Would you like a moment, or would you prefer to move on?” I’d record their answer and leave the reason for the silence open.", "alts": ["设备异常、志愿者操作还是长者想一想", "推荐信所说的培训中如何处理沉默"], "tip": ""}, {"id": "Q38", "q": "How can one added sentence change a memoir, and how would you prevent that?", "zh": "补写情绪、模糊时间与缺失地点怎样处理", "pages": "原稿 6、10、13、15、28、35–36、41 页", "status": "原稿整理", "a": "In my portfolio example, a seventeen-year-old remembers carrying a quilt to a factory. Adding “I was frightened” would make readers see fear she never expressed. She recalls the seventies, so I’d keep the decade approximate, leave the location and emotion unspecified, and check each addition against her words. If someone else supplies a detail, I’d identify who said it.", "alts": ["Why leave an emotion blank?", "Why keep the date approximate?", "How do you prevent invented details?"], "tip": "四种标记为明确、约数、待核对、未提及。若问 Ricoeur，表述为阅读给自己的启发：“The idea of a trace reminds me to keep the source of each detail visible.”"}, {"id": "Q39", "q": "How would you introduce the factory passage in your portfolio to an audience?", "zh": "如何说明作品集工厂段落的材料性质", "pages": "原稿 37–38 页", "status": "原稿整理", "a": "I’d introduce it as an illustrative passage from my portfolio. It shows how we handle an approximate date and an unmentioned emotion. A reader should be able to tell an example from a participant’s own words. For an interview quotation, I’d identify the source, any edits and the permission to use it.", "alts": ["作品集节选是不是受访长者引语", "如何区分示例、引语与编辑文字"], "tip": "作品集第 7 页标为 illustrative excerpt。不要把示范段落或假设的 AI 改句说成实测逐字引语。"}, {"id": "Q40", "q": "How would you resolve a coding disagreement and make the group’s decisions consistent?", "zh": "情绪标注分歧与三人小组如何界定“个人声音丢失”", "pages": "原稿 37、45 页", "status": "原稿整理", "a": "We’d code the same short passage independently and point to the words behind each judgement. If one person hears sadness and another doesn’t, we’d record the disagreement and check whether the narrator expressed it. We’d define distinct changes, such as adding an emotion or deleting a dialect word, revise the guide and try it on a fresh passage.", "alts": ["What if two annotators read sadness differently?", "How would all three students test what “loss of voice” means?"], "tip": ""}, {"id": "Q41", "q": "Who has editorial power when a volunteer asks the questions, AI drafts the story and a family chooses a photo?", "zh": "志愿者、AI 和家人如何共同影响编辑决定", "pages": "原稿 6、43 页", "status": "补写", "a": "Each choice changes what an audience sees. A volunteer sets the direction with a question, the AI selects wording, and a family photo can suggest an interpretation. I’d make those contributions visible and ask the narrator to review the combined result. They should decide which version of their own account can be shared and with whom.", "alts": [], "tip": ""}, {"id": "Q42", "q": "Why can a pseudonym still leave someone identifiable, and how does narrator review help?", "zh": "化名、间接识别、审稿与保持隐私的选择", "pages": "原稿 13–14、38、44 页", "status": "原稿整理", "a": "In Kong’s study, some participants reading their drafts worried that people who knew them could recognise details such as a hometown or an occupation. For a memoir, I’d read the whole passage with its narrator and ask which combinations of details to generalise or leave out. Choosing to stay private is itself a way of deciding how your story travels.", "alts": ["How could an account identify someone after their name is removed?", "What does remaining private tell you about agency?"], "tip": ""}, {"id": "Q43", "q": "What if someone consents to family use only, or later asks for a passage to be removed?", "zh": "分层授权、撤回、家属与讲述者的意愿冲突", "pages": "原稿 6、13–15、39、45 页", "status": "原稿整理", "a": "For a public exhibition I’d ask for separate permission for the exact words or image and explain who could see it. If the narrator wants a sensitive passage removed while we’re still drafting, I’d stop using it, remove the quotation and revisit any conclusions that rely on it. I’d follow the withdrawal arrangements we agreed with them. A family member cannot authorise publication on their behalf.", "alts": ["Does family approval allow public display?", "What if the family wants to keep the passage?", "What if the group report has already been drafted?"], "tip": ""}, {"id": "Q44", "q": "What if two people disagree about a memory? What could a museum put on the wall?", "zh": "本人核准的含义、家属异议与冲突记忆的策展", "pages": "原稿 24、39 页", "status": "原稿整理", "a": "A narrator’s approval tells me the draft reflects their recollection. Someone else may remember the event differently. With permission, I’d display the accounts side by side, attribute each one and give enough context to understand it. If the disagreement concerns a date, I’d check available records. If it concerns what an event meant, I’d let visitors see both interpretations.", "alts": ["Does approval establish historical accuracy?", "How would you exhibit conflicting memories?"], "tip": ""}, {"id": "Q45", "q": "How would you handle dialect, misheard words or a switch between languages?", "zh": "当前语言覆盖、方言误听及粤普英切换", "pages": "原稿 14、40、45 页", "status": "原稿整理", "a": "The prototype in my notes uses Mandarin. For an interview, I’d invite people to use the language that feels natural and mark any switch. If the device misheard a word, I’d replay the recording with permission and ask how the narrator wanted it written. I’d keep the original alongside any translation and leave unresolved words marked as uncertain.", "alts": ["Who decides the wording if the agent mishears a dialect word?", "How would you choose a language for a multilingual interview?"], "tip": ""}]}, {"name": "集体记忆 口述史与参与式研究", "qs": [{"id": "Q46", "q": "What does one person’s memory of So Uk Estate tell us, and what more would you need?", "zh": "共享冰箱和电视的出处、哈布瓦赫与一段回忆的社区价值", "pages": "原稿 7、27–28、30、40、43 页", "status": "原稿整理", "a": "In a 2013 Hong Kong government news interview, Chan Sing-tong recalled neighbours sharing fridge space and watching television at his home. Both trust and the cost of appliances come through. Halbwachs helped me see how relationships shape what people remember. In SilverEcho, I’d ask who else was there, then compare accounts from the same place to hear what residents remember differently.", "alts": ["Who conducted the interview?", "How did it influence SilverEcho?", "Can one account establish collective memory?", "Why can conflicting memories both matter?"], "tip": "苏屋邨回忆来自公开报道。信任与当年的经济条件都能从同一位居民的讲述读出。"}, {"id": "Q47", "q": "How might the government feature frame that public-housing memory?", "zh": "政府报道的出发点怎样影响记忆的呈现", "pages": "原稿 40 页", "status": "补写", "a": "The feature looks back on public housing development. A memory of neighbours sharing a fridge fits a story about hardship, mutual help and change. I’d ask which experiences the article gives space to and compare it with residents’ own accounts. The published interview gives me access to one account through an editor’s choices.", "alts": ["报道目的如何影响选材", "怎样比较官方叙事和居民叙事"], "tip": ""}, {"id": "Q48", "q": "How might AI editing change the social frame of an individual memory?", "zh": "AI 编辑改变了回忆的哪层含义", "pages": "原稿 18、29–30 页", "status": "原稿整理", "a": "Consider the published So Uk Estate account. A title like “Kind Neighbours” would highlight mutual help. A title about the cost of a fridge would point readers towards household finances. Both draw on the same account. In a memoir project, I’d keep the original passage and ask the narrator which emphasis they want readers to take away.", "alts": ["How can the title or framing of a story change the picture readers form of a community?"], "tip": ""}, {"id": "Q49", "q": "How would you select material for a community exhibition or memoir?", "zh": "普通日常为何值得保留，理论怎样改变策展选择", "pages": "原稿 13–14、31–32 页", "status": "原稿整理", "a": "Halbwachs would lead me to look for relationships in everyday memories. A meal in a doorway or a neighbour making room in a fridge can tell us who spent time together. I’d ask what the detail means to the narrator before choosing a passage, and let them review the wording and context before it goes on a wall.", "alts": ["How do you decide which memories have value?", "How would studying theory affect a professional decision?"], "tip": ""}, {"id": "Q50", "q": "What does a spatial perspective add when a housing estate is demolished and a digital archive survives?", "zh": "仅保存数字记忆会失去什么空间经验", "pages": "原稿 43、46 页", "status": "补写", "a": "An archive can preserve a resident’s voice, a kitchen photograph or a remembered route. The estate’s layout also shaped who crossed paths, could hear a neighbour, or could easily share food. Lefebvre helps me ask how those encounters depended on the space. The archive preserves traces of them, while the daily opportunities to meet have changed.", "alts": ["What would a reading based only on collective memory miss?", "What survives demolition, and what disappears?"], "tip": ""}, {"id": "Q51", "q": "When did participants begin to shape Kong’s project, and why does the self-help group matter for PAR?", "zh": "江绍祺的访谈如何转为参与式行动研究", "pages": "原稿 15、44 页", "status": "补写", "a": "At the regular gatherings, the men chose topics they wanted to discuss and brought objects with stories attached. Later, they worked on how their accounts would appear, and some formed a self-help group. That last step matters because participants acted together on priorities they had identified through the research.", "alts": ["What made participation go beyond giving interviews?"], "tip": ""}, {"id": "Q52", "q": "Where does the analogy between Kong’s participants and SilverEcho narrators break down?", "zh": "江绍祺研究与 SilverEcho 的类比在哪里停止", "pages": "原稿 44 页", "status": "补写", "a": "Kong worked with older gay men whose decisions about visibility took place under particular pressures around sexuality, stigma and family life. Some chose collective action. SilverEcho users may simply want a memoir for relatives. I can borrow the question of who controls publication while letting people define what they want from the project.", "alts": [], "tip": ""}, {"id": "Q53", "q": "How would you use McAdams’s life-story interview with someone who remembers routines?", "zh": "半结构式访谈、生命章节、平凡日常与未来", "pages": "原稿 11–12、44 页", "status": "补写", "a": "Life chapters let the narrator decide how the years fit together before we explore one scene. If “turning point” feels too dramatic, I’d ask, “What did an ordinary working day look like then?” Asking what they hope for next can show which parts of that earlier life still matter to them now.", "alts": ["Why start with chapters?", "What if there is no turning point?", "Why ask about hopes?"], "tip": ""}, {"id": "Q54", "q": "How would you combine McAdams’s life stories with Kong’s attention to who controls the research?", "zh": "怎么结合 McAdams 和 Kong，并避免 AI 照本宣科", "pages": "原稿 44 页", "status": "补写", "a": "I’d offer a life-chapter prompt and let the narrator choose a scene, change direction or skip the question. A fixed script can miss an everyday detail the speaker cares about. Following Kong, I’d also let narrators review the draft, suggest a different focus and choose who can see it.", "alts": ["What does a fixed sequence of AI prompts cost?"], "tip": ""}]}, {"name": "Capstone 研究设计", "qs": [{"id": "Q55", "q": "What is the smallest Capstone your group could carry out, and what would it explain?", "zh": "研究问题、三人分工、分析单位与城市文化意义", "pages": "原稿 14、18–19、29、44–45、47 页", "status": "原稿整理", "a": "I’d propose one place that several older residents know. Our unit would be a short passage about that place. We’d compare what each resident said, what the AI wrote and what the resident approved, then ask, “What, if anything, would you change, and why?” The three of us could share interviewing, comparing drafts and coding how edits change the neighbourhood that readers see.", "alts": ["How would you develop portfolio page ten?", "What makes this urban culture research?", "Would you analyse a person, passage or edit?"], "tip": ""}, {"id": "Q56", "q": "How would you recruit if a community partner mainly introduced confident storytellers?", "zh": "合作机构只推荐爱讲故事的人怎么办", "pages": "原稿 45 页", "status": "补写", "a": "I’d invite people through more than one route, such as a residents’ group and an open invitation. I’d offer a short conversation, a spoken response or a separate appointment. People could decline privately. I’d describe whose experiences our recruitment reached and which groups remained underrepresented.", "alts": [], "tip": ""}, {"id": "Q57", "q": "How would you make draft review accessible, and what does acceptance without edits tell you?", "zh": "长者读不惯长稿如何审核，零修改意味着什么", "pages": "原稿 45 页", "status": "补写", "a": "I’d offer a short passage, read it aloud and pause so the narrator can keep, change or remove it. No edits might mean agreement, tiredness or hesitation about disagreeing. I’d ask which part sounds most like them and why. The opportunity to refuse or revise tells me more than an edit count alone.", "alts": ["Does counting corrections measure control?", "How would you handle a participant uncomfortable with long transcripts?"], "tip": ""}, {"id": "Q58", "q": "How would you distinguish AI editing from ordinary human editing?", "zh": "怎样区分 AI 编辑与一般人工编辑的影响", "pages": "原稿 45 页", "status": "补写", "a": "I’d give a human editor and the AI the same short passage and brief. I’d present both drafts in varied order without naming the editor at first. Then I’d ask the narrator what each version changes and why they prefer particular wording. I’d report the patterns as findings from that comparison.", "alts": [], "tip": ""}, {"id": "Q59", "q": "If you lost access to participants, what public material could you use and how would your question change?", "zh": "招募不成功可用什么公开材料", "pages": "原稿 45 页", "status": "补写", "a": "I could compare published oral histories with public captions or edited versions of the same passages, where both versions are available. I’d then ask which details public editors foreground or omit in accounts of a neighbourhood. Without access to narrators, I could analyse the texts but could not establish their preferences.", "alts": [], "tip": ""}, {"id": "Q60", "q": "What would weaken your expectation about AI editing, and how would you report mixed findings?", "zh": "什么发现会推翻假设？结果混杂怎么写", "pages": "原稿 45–46 页", "status": "补写", "a": "My expectation would weaken if AI drafts often kept local expressions and residents removed them because they wanted distant relatives to understand. I’d show examples in both directions, including cases where the speaker’s reason was unclear. I’d describe what varied by passage or audience and explain what the sample could support.", "alts": ["What if AI sometimes preserves local detail?", "How would you write an inconclusive report?"], "tip": ""}, {"id": "Q61", "q": "How would you manage the conflict between evaluating SilverEcho and having helped design it?", "zh": "怎样处理自己是产品设计参与者的立场", "pages": "原稿 45 页", "status": "补写", "a": "I’d tell participants and my group about my role. Another group member could lead interviews about the product so participants have room to criticise it. I’d write down my expectations before coding and ask teammates to challenge interpretations that favour a design choice I suggested.", "alts": [], "tip": ""}, {"id": "Q62", "q": "What if your group disagrees about writing for researchers or residents?", "zh": "组内对研究报告受众意见不同怎么办", "pages": "原稿 47 页", "status": "补写", "a": "I’d ask which audience each part serves. The academic report needs methods, evidence and limitations. Residents may prefer a short illustrated summary or a listening session. We could share the same findings in both formats and ask residents to review any extract intended for public circulation.", "alts": [], "tip": ""}]}, {"name": "媒体实习与编辑判断", "qs": [{"id": "Q63", "q": "What did you do at Happeriod, and how would you check a sensitive edit?", "zh": "月经主题展览、采访摄制和保留讲话语气", "pages": "原稿 40–41 页", "status": "待本人补充", "a": "I helped film and edit interviews at Happeriod. If a shorter cut made someone sound certain, I’d replay the question and the whole answer. Words such as “I think” can matter. I’d keep the qualification or choose a shorter quote that still gives the speaker’s meaning.", "alts": ["What would you listen for if a cut made someone sound more certain?"], "tip": "拍摄、剪辑是 CV 已确认的职责。如追问具体片段，补一个本人记得的剪辑决定。"}, {"id": "Q64", "q": "How would you identify a change in menstrual advertising and find out how viewers received it?", "zh": "月经广告的呈现与受众反应怎样分别研究", "pages": "原稿 41、47–48 页", "status": "原稿整理", "a": "At Happeriod I reviewed menstrual advertising. I’d compare campaigns across several years, looking at wording, images and whose experiences appear. A repeated shift from euphemisms to direct language would support a claim about representation. To learn how audiences read that change, I’d show people the same ads and ask what stood out to them.", "alts": ["What could Happeriod’s campaign material tell you?", "What would count as evidence that portrayals had changed?"], "tip": ""}, {"id": "Q65", "q": "Who was the international department’s mascot designed for?", "zh": "学校吉祥物的原定受众是谁", "pages": "原稿 41 页", "status": "待本人补充", "a": "I designed the mascot for the school’s international department. I’d need to check the original brief before identifying its primary audience. To explain the design properly, I’d connect one choice of shape, colour or expression to the audience we expected to see it.", "alts": [], "tip": "补上本人能确认的目标受众、一处设计细节，以及这处细节怎样回应受众。"}, {"id": "Q66", "q": "What did you show parents on WeChat, and how would you check whether students recognised their own experience?", "zh": "一篇家长推文如何取舍，学生认可吗", "pages": "原稿 40–41 页", "status": "待本人补充", "a": "I managed posts about student learning and school activities for parents. I’d want the original post in front of me to explain a specific cut accurately. To check its portrayal, I’d show it to the students involved and ask which detail felt true to their day and what they would add or change.", "alts": ["What did you include or leave out in a post for parents?", "How would you check whether students recognised themselves in it?"], "tip": "可用真实推文回答：写给谁、选了哪张图或引语、删了什么、学生怎样看。"}, {"id": "Q67", "q": "When does a magazine edit begin to sound like the editor, and what would you do if a student objected?", "zh": "杂志改到什么程度会盖过作者", "pages": "原稿 41 页", "status": "补写", "a": "I reviewed submissions and suggested revisions. I’d flag a sentence if I couldn’t follow the point, then ask the writer what they meant. An edit crosses a line if it changes how certain they sound or replaces a distinctive phrase. I’d read both versions with them and let them suggest wording that still sounds like them.", "alts": ["How did you decide when to suggest a revision at This and That Magazine?", "How would you handle a smoother edit that sounds less like the writer?"], "tip": ""}, {"id": "Q68", "q": "How would you investigate whose voices are lost between submission and publication?", "zh": "怎样研究学生杂志从投稿到刊登时流失的声音", "pages": "原稿 42 页", "status": "补写", "a": "With permission, I’d compare a set of submissions, editorial notes and final pieces, including submissions that were declined. I’d look for repeated changes to tone, dialect or topic and ask writers and editors about a few examples. That could reveal whose work faced pressure to change and where that pressure entered.", "alts": [], "tip": ""}, {"id": "Q69", "q": "Can you connect one less obvious item on your CV to urban culture?", "zh": "简历上哪段经历与城市文化有间接联系", "pages": "原稿 41 页", "status": "补写", "a": "At Praxis I helped prepare event materials and supported registration. That made me think about who an invitation reaches, what it assumes people already know and how easily someone can take part. In a cultural project, I’d ask first-time visitors about those first steps before drawing conclusions about access.", "alts": [], "tip": ""}]}, {"name": "城市文化与开放案例", "qs": [{"id": "Q70", "q": "Can free admission and bilingual labels still leave some visitors out? How would you test your explanation?", "zh": "文化资本、双语展签与可能推翻解释的证据", "pages": "原稿 23、43、46 页", "status": "原稿整理", "a": "Bourdieu’s idea of cultural capital helps explain why a label in two languages can still assume too much. Someone who grew up visiting galleries may recognise a reference that a newcomer misses. I’d ask first-time visitors to explain a label in their own words. If they understood it easily but mentioned work hours or a lack of seating, I’d revise my explanation.", "alts": ["Can people experience the same free exhibition differently?", "What case would change your explanation of exclusion?"], "tip": ""}, {"id": "Q71", "q": "Whose definition of success matters for an arts district or a major concert?", "zh": "艺术区和演唱会用谁的标准衡量成功", "pages": "原稿 42、46 页", "status": "原稿整理", "a": "I’d ask residents, artists, nearby traders and organisers what changed for them. For an arts district, I’d look at studio rents and whether local artists can still work there. For a concert, I’d compare nearby takings, paid work for local crews, and residents’ experience of crowding. Those benefits and costs can fall on different people.", "alts": ["How could you assess a concert’s benefit beyond ticket sales?", "Who benefits from city branding?"], "tip": ""}, {"id": "Q72", "q": "Who gets counted as a creative worker, and whose absence would you look for at a neighbourhood festival?", "zh": "哪些文化劳动者或音乐节参与者会被忽略", "pages": "原稿 42–43、46 页", "status": "原稿整理", "a": "Programmes often list performers and sponsors. I’d also look for local organisers, craftspeople, unpaid volunteers and older residents who pass on neighbourhood knowledge. I’d compare who lives or works nearby with who is invited to perform, gets paid or has a vote in programming, then ask missing groups what kept them out.", "alts": [], "tip": ""}, {"id": "Q73", "q": "How would you tell gentrification from popularity, and could conservation contribute to displacement?", "zh": "热度、外观保护与绅士化如何区分", "pages": "原稿 43、46 页", "status": "补写", "a": "A busier street is a clue. I’d compare rents, leases and changes in who lives or runs shops there over time, and ask people who left why they moved. A restored façade could attract investment while higher rents displace established traders. I’d check that mechanism against local evidence before calling it gentrification.", "alts": ["Could saving a street’s appearance push out its long-term users?"], "tip": ""}, {"id": "Q74", "q": "How would you investigate a photogenic street where traders say sales have fallen?", "zh": "拍照人流增加，店家销售却下降，如何研究", "pages": "原稿 46 页", "status": "补写", "a": "I’d compare footfall, purchases and opening hours over similar days before and after the change, allowing for seasonal patterns. I’d speak with several traders, visitors and people who used to shop there. Visitors may stop for photos while regular customers avoid the crowds. Those explanations need different evidence.", "alts": [], "tip": ""}, {"id": "Q75", "q": "Would you fund one flagship exhibition or five community projects?", "zh": "旗舰展览与五个社区项目如何分配经费", "pages": "原稿 46 页", "status": "补写", "a": "I’d start with the aim. If the priority is reaching residents who rarely take part, I’d favour the smaller projects if there are local partners who can sustain them. I’d compare costs, access and who makes programming decisions. A flagship could make a stronger case if it reaches those residents and supports lasting local work.", "alts": [], "tip": ""}, {"id": "Q76", "q": "Does recommending the same clip create shared culture, and can a platform produce both variety and uniformity?", "zh": "同一条文化短视频、共同参照与青年文化的多样或趋同", "pages": "原稿 31、43、46 页", "status": "补写", "a": "A platform can introduce young viewers to a local tradition they’ve never seen. If one format draws attention, creators may copy its music or pacing. The same clip can also mean different things to local residents and first-time viewers. I’d compare what gets recommended with what people make, share and say about it.", "alts": ["Do thousands of views imply shared meaning?", "How could youth culture become more varied and more uniform at once?"], "tip": ""}, {"id": "Q77", "q": "How would you distinguish localisation from translating a global campaign into Cantonese?", "zh": "怎么判断一则全球宣传做了在地化", "pages": "原稿 43 页", "status": "补写", "a": "I’d compare who appears, which places and jokes are used, and whether local people shaped the story. A Cantonese voice-over can leave the original assumptions intact. I’d show both versions to local viewers and ask what feels familiar, what feels imported and which details explain that reaction.", "alts": [], "tip": ""}, {"id": "Q78", "q": "How might a visitor and a long-term resident read the same Hong Kong film scene differently?", "zh": "访客与居民如何不同解读同一香港电影镜头", "pages": "原稿 46 页", "status": "待本人补充", "a": "In Echoes of the Rainbow, the family’s shoemaking shop is one possible example. A visitor might focus on the look of an old Hong Kong street. A resident familiar with family-run shops might notice how work and family life share the same room. I’d treat both as possible readings and ask viewers what caught their eye.", "alts": [], "tip": "这是备选电影《岁月神偷》。朱同学若未看过该片，就换成熟悉的一幕，再分别说访客和本地居民可能留意什么。"}, {"id": "Q79", "q": "What recent Hong Kong cultural story raises a research question for you?", "zh": "近期哪条香港文化新闻值得追问", "pages": "原稿 46 页", "status": "补写", "a": "One example is Cantonese Opera Day at the Hong Kong Cultural Centre on 29 November 2026. Families could try performing short scenes together. I’d like to know whether a first experience like that leads to a second visit. I’d ask newcomers what they remember and follow up a few weeks later.", "alts": [], "tip": ""}]}], "closing": "In a Capstone that involves a community partner, have you seen participants change the question the students originally wanted to ask? I’d love to hear what the group did next."};
+// ---------- 数据 ----------
+const QS = []; DATA.topics.forEach((t, ti) => t.qs.forEach(q => { q.t = ti; QS.push(q); }));
+const BYID = Object.fromEntries(QS.map(q => [q.id, q]));
+const UCOL = [['#58cc02','#46a302'],['#1cb0f6','#1899d6'],['#ce82ff','#a568cc'],['#ff9600','#d97f00'],['#ff4b4b','#ea2b2b'],['#2b70c9','#1f5aa6'],['#00cd9c','#00a57d'],['#ff86d0','#d966ad'],['#8e5cff','#6f3fe0']];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// ---------- 存档（每台设备自己的浏览器里）----------
+const KEY = 'mccc-drill-v1';
+let S = { lv: {}, xp: 0, day: '', dayXp: 0, streak: 0, last: '', goal: 60, per: 5, voice: '', rate: 0.92, theme: '', seen: {} };
+try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o) S = Object.assign(S, o); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+function rollDay() {
+  const t = today(); if (S.day === t) return;
+  const y = new Date(Date.now() - 864e5); const ys = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
+  if (S.last !== ys && S.last !== t) S.streak = S.last ? 0 : S.streak;
+  S.day = t; S.dayXp = 0; save();
+}
+function addXp(n) {
+  rollDay(); S.xp += n; S.dayXp += n;
+  if (S.last !== S.day) { S.streak = (S.last ? S.streak : 0) + 1; S.last = S.day; }
+  save(); paintTop();
+}
+const lv = (id) => S.lv[id] || 0;   // 0 没学 … 5 能完整背
+if (S.theme) document.documentElement.dataset.theme = S.theme;
+// ---------- 文本工具 ----------
+const norm = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”"]/g, '').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const NUM = { '0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', '11': 'eleven', '12': 'twelve', '13': 'thirteen', '17': 'seventeen', '29': 'twenty-nine' };
+const toks = (s) => norm(s).split(' ').filter(Boolean).map((w) => NUM[w] || w).flatMap((w) => w.split('-'));
+const sents = (s) => s.match(/[^.?!]+[.?!]+["”’]?|[^.?!]+$/g).map((x) => x.trim()).filter(Boolean);
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// 逐词对齐（最长公共子序列）：标出答案里哪些词说到了
+function align(ref, hyp) {
+  const R = toks(ref), H = toks(hyp), n = R.length, m = H.length;
+  const D = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) D[i][j] = R[i] === H[j] ? D[i + 1][j + 1] + 1 : Math.max(D[i + 1][j], D[i][j + 1]);
+  const hit = new Array(n).fill(false); let i = 0, j = 0;
+  while (i < n && j < m) { if (R[i] === H[j]) { hit[i] = true; i++; j++; } else if (D[i + 1][j] >= D[i][j + 1]) i++; else j++; }
+  return { score: n ? D[0][0] / n : 0, hit };
+}
+// 原文按词切开（保留标点），给高亮 / 对齐用
+function wordSpans(s) { const out = []; s.replace(/(\S+)(\s*)/g, (m, w, sp) => { out.push({ w, sp }); return m; }); return out; }
+function diffHtml(ref, hyp) {
+  const { hit, score } = align(ref, hyp); let k = 0;
+  const html = wordSpans(ref).map(({ w, sp }) => { const t = toks(w); const ok = t.length ? t.every(() => hit[k++]) : true; return `<span class="${ok ? 'm' : 'x'}">${esc(w)}</span>${sp}`; }).join('');
+  return { html, score };
+}
+// ---------- 英式朗读 ----------
+const synth = window.speechSynthesis; let VOICES = [];
+const PREF = [/sonia/i, /libby/i, /maisie/i, /ryan/i, /thomas/i, /google uk english female/i, /google uk english male/i, /serena/i, /kate/i, /daniel/i, /martha/i, /arthur/i, /hazel/i, /george/i, /susan/i];
+function loadVoices() {
+  if (!synth) return;
+  const all = synth.getVoices();
+  VOICES = all.filter((v) => /en[-_]GB/i.test(v.lang));
+  const sel = $('#voice'); sel.innerHTML = '';
+  if (!VOICES.length) { sel.innerHTML = '<option value="">（这台设备没有英国英语语音）</option>'; }
+  const ranked = VOICES.slice().sort((a, b) => score(b) - score(a));
+  function score(v) { const i = PREF.findIndex((r) => r.test(v.name)); return (i < 0 ? 0 : 100 - i) + (/natural|online|premium|enhanced/i.test(v.name) ? 50 : 0); }
+  ranked.forEach((v) => { const o = document.createElement('option'); o.value = v.name; o.textContent = v.name.replace(/Microsoft |Online |\(Natural\)/g, '').trim(); sel.appendChild(o); });
+  if (!S.voice || !VOICES.some((v) => v.name === S.voice)) S.voice = ranked[0] ? ranked[0].name : '';
+  sel.value = S.voice;
+  $('#vNote').innerHTML = VOICES.length ? `找到 ${VOICES.length} 个英国英语语音。Edge 浏览器里的 <b>Sonia / Libby / Ryan（Natural）</b> 最自然；iPhone 可在 设置 › 辅助功能 › 朗读内容 › 声音 › 英语（英国）下载增强版。` : '这台设备没有英国英语语音：电脑请用 Edge 浏览器打开；iPhone 在 设置 › 辅助功能 › 朗读内容 › 声音 里下载「英语（英国）」。';
+}
+if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+let speakSeq = 0;
+function speak(text, { el = null, rate = null, onend = null } = {}) {
+  if (!synth) { toast('这个浏览器不能朗读'); return; }
+  synth.cancel(); const my = ++speakSeq;
+  const u = new SpeechSynthesisUtterance(text);
+  const v = VOICES.find((x) => x.name === S.voice); if (v) u.voice = v;
+  u.lang = 'en-GB'; u.rate = rate || S.rate;
+  let spans = null, offs = [];
+  if (el) { spans = [...el.querySelectorAll('.w')]; let p = 0; spans.forEach((s) => { const i = text.indexOf(s.dataset.w, p); offs.push(i < 0 ? p : i); p = (i < 0 ? p : i) + s.dataset.w.length; }); }
+  u.onboundary = (e) => { if (!spans || e.name === 'sentence') return; let k = 0; while (k + 1 < offs.length && offs[k + 1] <= e.charIndex) k++; spans.forEach((s, i) => s.classList.toggle('hl', i === k)); };
+  u.onend = u.onerror = () => { if (spans) spans.forEach((s) => s.classList.remove('hl')); if (my === speakSeq && onend) onend(); };
+  synth.speak(u);
+}
+const stopSpeak = () => { speakSeq++; if (synth) synth.cancel(); };
+const spanText = (s) => wordSpans(s).map(({ w, sp }) => `<span class="w" data-w="${esc(w)}">${esc(w)}</span>${sp}`).join('');
+// ---------- 音效 ----------
+let AC = null;
+function beep(ok) {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime;
+    const notes = ok ? [[880, 0], [1320, 0.09]] : [[220, 0], [180, 0.12]];
+    notes.forEach(([f, d]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = ok ? 'triangle' : 'sawtooth'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(ok ? 0.18 : 0.08, t + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.22); o.connect(g).connect(AC.destination); o.start(t + d); o.stop(t + d + 0.25); });
+  } catch (e) {}
+}
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 1600); }
+// ---------- 语音识别（背诵）----------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function listen(onText, onStop) {
+  const r = new SR(); r.lang = 'en-GB'; r.interimResults = true; r.continuous = true; let fin = '';
+  r.onresult = (e) => { let inter = ''; for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) fin += e.results[i][0].transcript + ' '; else inter += e.results[i][0].transcript; } onText(fin + inter); };
+  r.onerror = (e) => { if (e.error === 'not-allowed') toast('需要允许麦克风'); else if (e.error === 'network') toast('语音识别连不上（可改用打字或自评）'); };
+  r.onend = () => onStop(fin.trim());
+  r.start(); return r;
+}
+// ---------- 首页 ----------
+function paintTop() { rollDay(); $('#xp').textContent = S.xp; $('#streak').textContent = S.streak; $('#gTxt').textContent = `${Math.min(S.dayXp, S.goal)} / ${S.goal} XP`; $('#gBar').style.width = Math.min(100, S.dayXp / S.goal * 100) + '%'; }
+function paintHome() {
+  paintTop();
+  const box = $('#units'); box.innerHTML = '';
+  DATA.topics.forEach((t, ti) => {
+    const [c, cd] = UCOL[ti % UCOL.length];
+    const m = t.qs.filter((q) => lv(q.id) >= 4).length;
+    const u = document.createElement('div'); u.className = 'unit'; u.style.background = c; u.style.boxShadow = `0 4px 0 ${cd}`;
+    u.innerHTML = `<div><small>第 ${ti + 1} 单元 · ${t.qs[0].id}–${t.qs[t.qs.length - 1].id}</small><h2>${esc(t.name)}</h2></div><span class="mini">${m}/${t.qs.length} ★</span>`;
+    box.appendChild(u);
+    const path = document.createElement('div'); path.className = 'path';
+    t.qs.forEach((q, i) => {
+      const L = lv(q.id), x = Math.round(Math.sin(i * 0.9) * 70);
+      const b = document.createElement('button'); b.className = 'node' + (L >= 4 ? ' done' : '');
+      b.style.transform = `translateX(${x}px)`;
+      b.style.background = L ? c : 'var(--line)'; b.style.boxShadow = `0 6px 0 ${L ? cd : 'var(--line)'}`; b.style.color = L ? '#fff' : 'var(--mute)';
+      const pct = L / 5 * 100;
+      b.innerHTML = `<span class="ring" style="background:conic-gradient(${c} ${pct}%, transparent 0);-webkit-mask:radial-gradient(circle,transparent 39px,#000 40px);mask:radial-gradient(circle,transparent 39px,#000 40px)"></span><span class="lb">${q.id.slice(1)}</span>`;
+      b.title = q.q; b.onclick = () => startLesson([q], { single: true });
+      path.appendChild(b);
+    });
+    box.appendChild(path);
+  });
+}
+// ---------- 出题 ----------
+// 按熟练度选题型：0 听读 → 1 排句子 → 2 填空 → 3 首字母提示背 → 4/5 只听问题背
+function stepFor(q) { const L = lv(q.id); return ['learn', 'order', 'cloze', 'hint', 'recall', 'recall'][L]; }
+function pickLesson(pool) {
+  const per = +S.per;
+  const scored = pool.map((q) => ({ q, k: lv(q.id) * 10 + (S.seen[q.id] ? (Date.now() - S.seen[q.id] < 36e5 ? 5 : 0) : -3) + Math.random() * 3 }));
+  scored.sort((a, b) => a.k - b.k);
+  return scored.slice(0, per).map((x) => x.q);
+}
+function nextUnitPool() {
+  for (const t of DATA.topics) { if (t.qs.some((q) => lv(q.id) < 4)) return t.qs; }
+  return QS;
+}
+// ---------- 课 ----------
+let LS = null;
+function startLesson(qs, opt = {}) {
+  stopSpeak();
+  const steps = [];
+  qs.forEach((q) => {
+    const s = opt.mock ? 'mock' : stepFor(q);
+    steps.push({ q, s });
+    if (opt.single && s === 'learn') steps.push({ q, s: 'order' });
+  });
+  LS = { steps: opt.mock ? steps : shuffle(steps), i: 0, right: 0, combo: 0, xp: 0, mock: !!opt.mock, t0: Date.now() };
+  $('#lesson').classList.add('on'); document.body.style.overflow = 'hidden';
+  renderStep();
+}
+function endLesson(show = true) {
+  stopSpeak(); if (REC) { try { REC.stop(); } catch (e) {} REC = null; }
+  if (!show || !LS) { $('#lesson').classList.remove('on'); document.body.style.overflow = ''; LS = null; paintHome(); return; }
+  const n = LS.steps.length, acc = Math.round(LS.right / n * 100), mins = Math.max(1, Math.round((Date.now() - LS.t0) / 60000));
+  $('#lCombo').textContent = ''; $('#lBar').style.width = '100%';
+  $('#lBody').innerHTML = `<div class="done"><div class="big">${acc >= 80 ? '🏆' : acc >= 50 ? '💪' : '📖'}</div><h2>${acc >= 80 ? '太棒了！' : acc >= 50 ? '不错，继续！' : '多听几遍就熟了'}</h2><div class="tri"><div><b>经验</b><span>⚡ ${LS.xp}</span></div><div><b>正确率</b><span>🎯 ${acc}%</span></div><div><b>用时</b><span>⏱ ${mins} 分</span></div></div></div>`;
+  setFoot('', '', '继续', () => endLesson(false), true);
+}
+let REC = null;
+function setFoot(cls, verdict, label, fn, enabled = true, extra = '') {
+  const f = $('#lFoot'); f.className = 'lfoot' + (cls ? ' ' + cls : '');
+  $('#vd').innerHTML = verdict + extra; const b = $('#lBtn'); b.textContent = label; b.disabled = !enabled; b.onclick = fn;
+  b.className = 'btn' + (cls === 'bad' ? ' red' : '');
+}
+function grade(ok, partial = false, msg = '') {
+  const st = LS.steps[LS.i], id = st.q.id;
+  S.seen[id] = Date.now();
+  if (ok) { LS.right++; LS.combo++; const g = 10 + Math.min(LS.combo - 1, 5) * 2; LS.xp += g; addXp(g); S.lv[id] = Math.min(5, lv(id) + 1); }
+  else if (partial) { LS.right += 0.5; LS.combo = 0; LS.xp += 4; addXp(4); }
+  else { LS.combo = 0; S.lv[id] = Math.max(0, lv(id) - 1); }
+  save(); beep(ok || partial);
+  $('#lCombo').textContent = LS.combo >= 2 ? '🔥' + LS.combo : '';
+  const words = ok ? ['答得好！', '完美！', '很棒！', '漂亮！'] : partial ? ['差一点！'] : ['再练一次'];
+  setFoot(ok ? 'ok' : (partial ? 'ok' : 'bad'), words[Math.floor(Math.random() * words.length)], '继续', nextStep, true, msg ? `<small>${msg}</small>` : '');
+}
+function nextStep() { stopSpeak(); LS.i++; if (LS.i >= LS.steps.length) return endLesson(true); renderStep(); }
+function head(q, kind, sub, opts = {}) {
+  const t = DATA.topics[q.t];
+  const showQ = opts.hideQ ? `<span style="color:var(--mute)">点 🔊 听问题</span>` : esc(q.q);
+  return `<div class="kind">${kind}</div><div class="kz">${sub}</div>
+  <div class="qcard"><button class="spk" data-say="q" aria-label="朗读问题">🔊</button><button class="spk slow" data-say="qs" aria-label="慢速">🐢</button><div class="bubble"><div style="font-size:12px;color:var(--mute);font-weight:700">${q.id} · ${esc(t.name)}</div>${showQ}${opts.zh === false ? '' : `<div style="font-size:13px;color:var(--mute);font-weight:600;margin-top:2px">${esc(q.zh)}</div>`}</div></div>`;
+}
+function wireSay(q) { document.querySelectorAll('[data-say]').forEach((b) => { b.onclick = () => { const k = b.dataset.say; if (k === 'q') speak(q.q); else if (k === 'qs') speak(q.q, { rate: 0.7 }); else if (k === 'a') speak(q.a, { el: $('#ansBox') }); else if (k === 'as') speak(q.a, { el: $('#ansBox'), rate: 0.72 }); }; }); }
+function metaHtml(q) {
+  const chips = [`<span class="chip">${esc(q.pages)}</span>`];
+  if (q.status) chips.push(`<span class="chip${/待本人/.test(q.status) ? ' warn' : ''}">${esc(q.status)}${/待本人/.test(q.status) ? ' · 面试前核实' : ''}</span>`);
+  let h = `<div class="meta">${chips.join('')}</div>`;
+  if (q.tip) h += `<div class="note"><b>口答提示</b>　${esc(q.tip)}</div>`;
+  if (q.alts.length) h += `<div class="alts"><div style="border:0;font-weight:800;color:var(--mute);font-size:13px">考官也可能这样问</div>${q.alts.map((a, i) => `<div>${/[a-z]{3}/i.test(a) ? `<button class="btn ghost sm" data-alt="${i}">🔊</button>` : '<span style="width:44px"></span>'}<span>${esc(a)}</span></div>`).join('')}</div>`;
+  return h;
+}
+function wireAlts(q) { document.querySelectorAll('[data-alt]').forEach((b) => b.onclick = () => speak(q.alts[+b.dataset.alt])); }
+function renderStep() {
+  const st = LS.steps[LS.i], q = st.q;
+  $('#lBar').style.width = (LS.i / LS.steps.length * 100) + '%';
+  const B = $('#lBody'); B.scrollTop = 0; $('.lb2').scrollTop = 0;
+  ({ learn: stLearn, order: stOrder, cloze: stCloze, hint: stHint, recall: stRecall, mock: stMock })[st.s](q, B);
+}
+// 1) 听读：完整答案，逐词高亮朗读
+function stLearn(q, B) {
+  B.innerHTML = head(q, '新题 · 听一遍，跟着读', '先听问题，再听答案；可以放慢跟读') +
+    `<div style="display:flex;gap:10px;margin:4px 0 10px"><button class="btn blue sm" data-say="a">🔊 听答案</button><button class="btn ghost sm" data-say="as">🐢 慢速</button></div>
+    <div class="ans" id="ansBox">${spanText(q.a)}</div>` + metaHtml(q);
+  wireSay(q); wireAlts(q); setTimeout(() => speak(q.q, { onend: () => setTimeout(() => speak(q.a, { el: $('#ansBox') }), 350) }), 250);
+  setFoot('', '', '我读完了', () => grade(true), true);
+}
+// 2) 排句子
+function stOrder(q, B) {
+  const ss = sents(q.a); if (ss.length < 3) return stCloze(q, B);
+  let order = shuffle(ss.map((s, i) => i)); if (order.every((v, i) => v === i)) order = order.reverse();
+  B.innerHTML = head(q, '把答案的句子排好顺序', '按你回答时的顺序点句子') + `<div class="slots" id="slots"></div><div class="pool" id="pool"></div>`;
+  wireSay(q);
+  const picked = [];
+  const pool = $('#pool'), slots = $('#slots');
+  order.forEach((si) => { const b = document.createElement('button'); b.className = 'tile'; b.textContent = ss[si]; b.onclick = () => { if (b.classList.contains('used')) return; b.classList.add('used'); picked.push({ si, b }); draw(); speak(ss[si], { rate: S.rate * 1.05 }); }; pool.appendChild(b); });
+  function draw() {
+    slots.innerHTML = ''; picked.forEach((p, k) => { const t = document.createElement('button'); t.className = 'tile'; t.textContent = p.si + 1 && ss[p.si]; t.onclick = () => { picked.splice(k, 1); p.b.classList.remove('used'); draw(); }; slots.appendChild(t); });
+    setFoot('', '', '检查', check, picked.length === ss.length);
+  }
+  function check() {
+    const ok = picked.every((p, k) => p.si === k);
+    [...slots.children].forEach((t, k) => { t.classList.add(picked[k].si === k ? 'right' : 'wrong'); t.onclick = null; });
+    grade(ok, false, ok ? '' : '正确顺序：' + esc(ss.map((s) => s.split(' ').slice(0, 3).join(' ') + '…').join(' → ')));
+    if (!ok) setTimeout(() => speak(q.a), 300);
+  }
+  draw();
+}
+// 3) 填空：挖掉关键词，从词块里选
+const STOP = new Set('i me my a an the and or but to of in on at for with as by is was be are were it its that this those these there their they them he she his her we our you your would could should can will what which who whom how why when where if then than so do does did not no from into about been have has had just also such may might one each any some more most very i’d i’m i’ve it’s don’t can’t'.split(' '));
+function stCloze(q, B) {
+  const ws = wordSpans(q.a);
+  const cand = ws.map((x, i) => ({ i, k: norm(x.w) })).filter((x) => x.k.length > 3 && !STOP.has(x.k) && !/^\d+$/.test(x.k));
+  const want = Math.min(cand.length, Math.max(4, Math.round(ws.length / 9)) + (lv(q.id) >= 2 ? 2 : 0));
+  const gaps = shuffle(cand).slice(0, want).map((x) => x.i).sort((a, b) => a - b);
+  const gset = new Set(gaps), fill = {};
+  B.innerHTML = head(q, '填空', '点空格，再点下面的词；点已填的词可以撤回') + `<div class="cloze" id="cz"></div><div class="words" id="wb"></div>`;
+  wireSay(q);
+  let cur = gaps[0];
+  const strip = (w) => w.replace(/^[“"‘(]+|[,.;:!?”"’)]+$/g, '');
+  const bank = shuffle(gaps.map((g) => strip(ws[g].w)));
+  function draw() {
+    $('#cz').innerHTML = ws.map((x, i) => gset.has(i) ? `<span class="gap${i === cur ? ' cur' : ''}" data-g="${i}">${fill[i] != null ? esc(bank[fill[i]]) : '&nbsp;'}</span>${esc(x.w.slice(strip(x.w).length + x.w.indexOf(strip(x.w))))}${x.sp}` : esc(x.w) + x.sp).join('');
+    $('#cz').querySelectorAll('.gap').forEach((g) => g.onclick = () => { const i = +g.dataset.g; if (fill[i] != null) { delete fill[i]; } cur = i; draw(); });
+    const used = new Set(Object.values(fill));
+    $('#wb').innerHTML = bank.map((w, k) => `<button class="tile${used.has(k) ? ' used' : ''}" data-k="${k}">${esc(w)}</button>`).join('');
+    $('#wb').querySelectorAll('.tile').forEach((t) => t.onclick = () => { const k = +t.dataset.k; if (cur == null) return; fill[cur] = k; cur = gaps.find((g) => fill[g] == null); draw(); });
+    setFoot('', '', '检查', check, gaps.every((g) => fill[g] != null));
+  }
+  function check() {
+    let bad = 0;
+    $('#cz').querySelectorAll('.gap').forEach((g) => { const i = +g.dataset.g; const ok = norm(bank[fill[i]]) === norm(strip(ws[i].w)); if (!ok) { bad++; g.innerHTML = `<s>${esc(bank[fill[i]])}</s> ${esc(strip(ws[i].w))}`; } g.classList.add(ok ? 'ok' : 'no'); g.onclick = null; });
+    $('#wb').innerHTML = '';
+    grade(bad === 0, bad === 1, bad ? `错了 ${bad} 个，红色是正确答案` : '');
+  }
+  draw();
+}
+// 4) 首字母提示背诵 / 5) 只听问题背：麦克风识别打分；不支持就打字或自评
+function stHint(q, B) { reciteStep(q, B, true); }
+function stRecall(q, B) { reciteStep(q, B, false); }
+function reciteStep(q, B, withHint) {
+  const hint = wordSpans(q.a).map(({ w, sp }) => { const m = w.match(/^([^A-Za-z0-9]*)([A-Za-z0-9])(.*)$/); return m ? `${esc(m[1])}<span class="w">${esc(m[2])}</span>${esc(m[3].replace(/[A-Za-z0-9’']/g, '_'))}${sp}` : esc(w) + sp; }).join('');
+  B.innerHTML = head(q, withHint ? '看首字母，背出来' : '只听问题，完整背出来', withHint ? '每个词只给第一个字母' : '像真的面试一样，听完直接回答', { hideQ: !withHint, zh: withHint }) +
+    (withHint ? `<div class="hint">${hint}</div>` : '') +
+    (SR ? `<button class="mic" id="mic" aria-label="开始背">🎤</button><div class="heard" id="heard">点麦克风开始背，说完再点一次</div>` : `<textarea id="typed" placeholder="这个浏览器不能语音识别：把答案打出来，或直接看答案自评"></textarea>`) +
+    `<div style="text-align:center;margin-top:6px"><button class="btn ghost sm" id="peek">👀 看答案自评</button></div><div id="res"></div>`;
+  wireSay(q);
+  if (!withHint) setTimeout(() => speak(q.q), 300);
+  let said = '';
+  const finish = (txt) => {
+    said = txt || said; if (!said.trim()) { toast('没听到内容'); return; }
+    const { html, score } = diffHtml(q.a, said); const pct = Math.round(score * 100);
+    $('#res').innerHTML = `<div class="score" style="color:${pct >= 80 ? 'var(--g)' : pct >= 55 ? 'var(--y)' : 'var(--r)'}">${pct}%</div><div class="ans diff">${html}</div><div style="margin-top:8px"><button class="btn blue sm" data-say="a">🔊 听标准答案</button></div><div class="ans" id="ansBox" style="display:none">${spanText(q.a)}</div>`;
+    wireSay(q);
+    grade(pct >= 80, pct >= 55 && pct < 80, pct >= 80 ? '' : '红色波浪线是漏掉或说错的词');
+  };
+  if (SR) {
+    const mic = $('#mic');
+    mic.onclick = () => {
+      if (REC) { REC.stop(); return; }
+      stopSpeak(); mic.classList.add('on'); $('#heard').textContent = '在听…';
+      REC = listen((t) => { $('#heard').textContent = t; }, (t) => { mic.classList.remove('on'); REC = null; finish(t || $('#heard').textContent.replace('在听…', '')); });
+    };
+    setFoot('', '', '检查', () => { if (REC) REC.stop(); else finish($('#heard').textContent.replace(/^点麦克风.*|在听…/, '')); }, true);
+  } else {
+    setFoot('', '', '检查', () => finish($('#typed').value), true);
+  }
+  $('#peek').onclick = () => {
+    if (REC) { try { REC.abort(); } catch (e) {} REC = null; }
+    $('#res').innerHTML = `<div style="display:flex;gap:10px;margin:10px 0"><button class="btn blue sm" data-say="a">🔊 听答案</button></div><div class="ans" id="ansBox">${spanText(q.a)}</div><div class="selfg"><button class="btn red" data-sg="0">😵 忘了</button><button class="btn" style="background:var(--y);box-shadow:0 4px 0 var(--yd)" data-sg="1">🤔 模糊</button><button class="btn" data-sg="2">😎 记得</button></div>`;
+    wireSay(q); setFoot('', '', '检查', null, false);
+    document.querySelectorAll('[data-sg]').forEach((b) => b.onclick = () => { const g = +b.dataset.sg; $('.selfg').remove(); grade(g === 2, g === 1); });
+  };
+}
+// 模拟面试：随机抽题，随机用同类问法，90 秒作答
+function stMock(q, B) {
+  const en = [q.q, ...q.alts.filter((a) => /[a-z]{3}/i.test(a) && !/[一-鿿]/.test(a))];
+  const ask = en[Math.floor(Math.random() * en.length)];
+  B.innerHTML = `<div class="kind">模拟面试 · 第 ${LS.i + 1} 题</div><div class="kz">考官会用英式口音提问（有时换个问法）。听完直接回答，90 秒</div>
+    <div class="qcard"><button class="spk" id="again" aria-label="再听一遍">🔊</button><div class="bubble"><span style="color:var(--mute)" id="qtxt">（先听，想看再点）</span></div></div>
+    <div class="timer" id="tm">90</div>
+    ${SR ? `<button class="mic" id="mic" aria-label="作答">🎤</button><div class="heard" id="heard">点麦克风作答</div>` : '<div class="heard">这个浏览器不能录音识别：对着空气回答，时间到后看答案自评</div>'}
+    <div id="res"></div>`;
+  $('#again').onclick = () => speak(ask);
+  $('#qtxt').onclick = () => { $('#qtxt').textContent = ask; $('#qtxt').style.color = ''; };
+  setTimeout(() => speak(ask), 300);
+  let left = 90, said = '';
+  const tick = setInterval(() => { if (!LS || LS.steps[LS.i].q !== q) return clearInterval(tick); left--; const e = $('#tm'); if (e) e.textContent = left; if (left <= 0) { clearInterval(tick); stop(); } }, 1000);
+  const stop = () => { clearInterval(tick); if (REC) { REC.stop(); return; } reveal(); };
+  const reveal = () => {
+    stopSpeak();
+    const d = said ? diffHtml(q.a, said) : null;
+    $('#qtxt').textContent = ask; $('#qtxt').style.color = '';
+    $('#res').innerHTML = (d ? `<div class="score">${Math.round(d.score * 100)}%</div><div class="ans diff">${d.html}</div>` : `<div class="ans" id="ansBox">${spanText(q.a)}</div>`) +
+      `<div style="margin-top:8px;font-size:13px;color:var(--mute)">${esc(q.id)} · ${esc(q.zh)}</div><div class="selfg"><button class="btn red" data-sg="0">😵 没答好</button><button class="btn" style="background:var(--y);box-shadow:0 4px 0 var(--yd)" data-sg="1">🤔 还行</button><button class="btn" data-sg="2">😎 答好了</button></div>`;
+    document.querySelectorAll('[data-sg]').forEach((b) => b.onclick = () => { const g = +b.dataset.sg; $('.selfg').remove(); grade(g === 2, g === 1); });
+    setFoot('', '', '看答案', null, false);
+  };
+  if (SR) {
+    const mic = $('#mic');
+    mic.onclick = () => { if (REC) { REC.stop(); return; } stopSpeak(); mic.classList.add('on'); $('#heard').textContent = '在听…'; REC = listen((t) => { $('#heard').textContent = t; said = t; }, (t) => { mic.classList.remove('on'); REC = null; said = t || said; clearInterval(tick); reveal(); }); };
+  }
+  setFoot('', '', '答完了', stop, true);
+}
+// ---------- 首页按钮 ----------
+$('#bGo').onclick = () => startLesson(pickLesson(nextUnitPool()));
+$('#bWeak').onclick = () => { const w = QS.filter((q) => S.seen[q.id] && lv(q.id) < 4); if (!w.length) return toast('还没有薄弱题，先学几课'); startLesson(pickLesson(w)); };
+$('#bMock').onclick = () => { const pool = QS.filter((q) => lv(q.id) >= 2); const src = pool.length >= 5 ? pool : QS; startLesson(shuffle(src).slice(0, 6), { mock: true }); };
+$('#bListen').onclick = () => {
+  if (playAll.on) { playAll.on = false; stopSpeak(); $('#bListen').textContent = '🎧 连播听答案'; return; }
+  const t = DATA.topics.find((t) => t.qs.some((q) => lv(q.id) < 4)) || DATA.topics[0];
+  playAll.on = true; $('#bListen').textContent = '⏹ 停止连播'; playAll(t.qs, 0);
+};
+function playAll(list, i) { if (!playAll.on || i >= list.length) { playAll.on = false; $('#bListen').textContent = '🎧 连播听答案'; return; } const q = list[i]; toast(q.id + ' ' + q.zh); speak(q.q, { onend: () => setTimeout(() => speak(q.a, { onend: () => setTimeout(() => playAll(list, i + 1), 1200) }), 500) }); }
+$('#lx').onclick = () => { if (confirm('退出这一课？进度会保留已答的部分。')) endLesson(false); };
+// ---------- 设置 / 列表 ----------
+$('#bSet').onclick = () => { $('#rate').value = S.rate; $('#rateV').textContent = (+S.rate).toFixed(2); $('#goalSel').value = S.goal; $('#perSel').value = S.per; $('#themeSel').value = S.theme; loadVoices(); $('#sSet').classList.add('on'); };
+$('#sClose').onclick = () => { $('#sSet').classList.remove('on'); paintHome(); };
+$('#voice').onchange = (e) => { S.voice = e.target.value; save(); speak('Good morning. Could you introduce yourself?'); };
+$('#rate').oninput = (e) => { S.rate = +e.target.value; $('#rateV').textContent = S.rate.toFixed(2); save(); };
+$('#goalSel').onchange = (e) => { S.goal = +e.target.value; save(); };
+$('#perSel').onchange = (e) => { S.per = +e.target.value; save(); };
+$('#themeSel').onchange = (e) => { S.theme = e.target.value; save(); if (S.theme) document.documentElement.dataset.theme = S.theme; else delete document.documentElement.dataset.theme; };
+$('#tVoice').onclick = () => speak('Why take a second master’s at HKU, and why does your question belong in MCCC?');
+$('#reset').onclick = () => { if (confirm('清空全部进度？')) { S.lv = {}; S.xp = 0; S.dayXp = 0; S.streak = 0; S.seen = {}; save(); paintHome(); toast('已清空'); } };
+$('#bList').onclick = () => { $('#sList').classList.add('on'); drawList(); };
+$('#lClose').onclick = () => { stopSpeak(); $('#sList').classList.remove('on'); };
+$('#q').oninput = drawList;
+function drawList() {
+  const k = $('#q').value.trim().toLowerCase();
+  const list = QS.filter((q) => !k || (q.id + q.q + q.zh + q.a + q.alts.join(' ')).toLowerCase().includes(k));
+  $('#nAll').textContent = QS.length;
+  $('#qList').innerHTML = list.map((q) => `<div class="qi" data-id="${q.id}"><b>${q.id}</b> <span class="lv">${[1, 2, 3, 4, 5].map((n) => `<i class="${lv(q.id) >= n ? 'f' : ''}"></i>`).join('')}</span><div style="font-weight:700">${esc(q.q)}</div><div class="z">${esc(q.zh)}${/待本人/.test(q.status) ? ' · <span style="color:#a06b00">待本人补充</span>' : ''}</div></div>`).join('') +
+    (DATA.closing && !k ? `<div class="qi" id="closing"><b>结尾反问</b><div style="font-weight:700">${esc(DATA.closing)}</div><div class="z">面试结束前可以问考官（点一下听）</div></div>` : '');
+  $('#qList').querySelectorAll('.qi[data-id]').forEach((e) => e.onclick = () => { $('#sList').classList.remove('on'); startLesson([BYID[e.dataset.id]], { single: true }); });
+  const c = $('#closing'); if (c) c.onclick = () => speak(DATA.closing);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) { playAll.on = false; stopSpeak(); } });
+paintHome();
+</script>
+</body>
+</html>
