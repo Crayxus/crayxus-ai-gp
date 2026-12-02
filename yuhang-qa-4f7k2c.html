@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>余杭答辩 ABC 对照</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work, minimal: a comparison sheet for a team meeting
+   IDEA three answer sheets side by side; same topic = same colour so agreement shows at a glance
+   PICTURE the topic strip: which of six topics each version covers
+   COLOUR white / near-black, six muted topic hues as small markers only
+   TYPE system sans (no web fonts: must load inside China and WeChat)
+   LAYOUT title + strip + view switch, then three columns (simple) or six topic rows x three columns (full); stack below 900px */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#16181a;--mut:#62676d;--line:#e6e7e9;--soft:#f6f7f8;--t1:#3559e0;--t2:#e0703a;--t3:#1f9d74;--t4:#b0399a;--t5:#c79a12;--t6:#5b6b7c;--red:#c62828}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111312;--ink:#ecedee;--mut:#a3a8ad;--line:#2a2d30;--soft:#1a1d1f;--red:#ff7a6e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111312;--ink:#ecedee;--mut:#a3a8ad;--line:#2a2d30;--soft:#1a1d1f;--red:#ff7a6e}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI","Noto Sans SC",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,44px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1360px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(26px,3.6vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+.lede{color:var(--mut);margin:0 0 20px;max-width:52em}
+.strip{display:grid;grid-template-columns:7em repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+.strip>div{padding:9px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px}
+.strip .h{background:var(--soft);font-weight:600}
+.strip .v{font-weight:800;font-size:15px}
+.strip .yes::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.strip .no::before{content:"—";color:var(--mut)}
+.strip>div:nth-last-child(-n+7){border-bottom:0}
+.agree{margin:12px 0 0;font-size:14px;color:var(--mut)}
+.agree b{color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:22px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{font-weight:600;font-size:15px;font-family:inherit;border:0;border-radius:9px;padding:9px 16px;min-height:42px;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.more:focus-visible{outline:3px solid var(--t1);outline-offset:2px}
+.hint{font-size:13px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.col{border:1px solid var(--line);border-radius:16px;padding:20px 20px 8px}
+.ch{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:4px}
+.ch b{font-weight:800;font-size:32px;line-height:1}
+.ch span{font-size:13px;color:var(--mut)}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.qt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+.qt h3{font-weight:600;font-size:16px;line-height:1.45;margin:0}
+.pct{font-weight:800;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);margin:6px 0}
+.tag::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.q ul,.cell ul,.cell ol{margin:0;padding-left:1.15em;font-size:14px}
+.q li,.cell li{margin-bottom:2px}
+.more{font-weight:600;font-size:13px;font-family:inherit;color:var(--t1);background:none;border:0;padding:6px 0 0;cursor:pointer;min-height:32px}
+.topic{border:1px solid var(--line);border-radius:16px;margin-bottom:20px;overflow:hidden;scroll-margin-top:16px}
+.th{display:flex;align-items:center;gap:10px;padding:14px 20px;background:var(--soft);border-bottom:1px solid var(--line)}
+.th::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c);flex:none}
+.th h2{font-size:19px;font-weight:800;margin:0}
+.th span{font-size:13px;color:var(--mut);margin-left:auto;text-align:right}
+.trow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cell{padding:16px 20px 18px;border-right:1px solid var(--line)}
+.cell:last-child{border-right:0}
+.cl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.cl b{font-weight:800;font-size:20px}
+.cl span{font-size:13px;color:var(--mut);text-align:right}
+.cq{font-weight:600;margin:0 0 10px;line-height:1.5}
+.lab{font-size:12px;font-weight:700;color:var(--mut);margin:12px 0 4px}
+.cell p{margin:0;font-size:14px}
+.red{color:var(--red);font-size:14px}
+.none{color:var(--mut);font-size:14px;font-style:normal}
+.note{font-size:13px;color:var(--mut);margin:16px 0 0}
+@media(max-width:900px){.cols,.trow{grid-template-columns:minmax(0,1fr)}.cell{border-right:0;border-bottom:1px solid var(--line)}.cell:last-child{border-bottom:0}}
+@media(max-width:640px){.strip{grid-template-columns:3.2em repeat(6,minmax(0,1fr));font-size:12px}.strip>div{padding:7px 4px;justify-content:center;text-align:center;flex-direction:column;gap:3px}.strip .h{font-size:11px;line-height:1.2}.th{flex-wrap:wrap}.th span{margin-left:0;text-align:left;width:100%}}
+</style>
+</head>
+<body>
+<section class="band" style="padding-bottom:12px"><div class="wrap">
+  <h1>余杭双创答辩：三版 Top 5 对照</h1>
+  <p class="lede">同一主题用同一种颜色标出。「三栏简版」看每版的 5 道题，「按问题看完整答法」把三版对同一个问题的答法并排放。</p>
+  <div class="strip" id="strip"></div>
+  <p class="agree"><b>三版都押中：</b>技术壁垒、客户与付费、团队与持股、余杭落地。A、B 另押资金与财务，B、C 单列知识产权归属。</p>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="视图">
+      <button id="bSimple" aria-pressed="true">三栏简版</button>
+      <button id="bFull" aria-pressed="false">按问题看完整答法</button>
+    </div>
+    <span class="hint">简版里每题下方的「完整答法」也能直接跳过去</span>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:12px"><div class="wrap">
+  <div class="cols" id="simple"></div>
+  <div id="full" hidden></div>
+  <p class="note">A、B 的百分比是「这类问题会被问到」的估计；C 是按 3.5 分钟提问环节逐题模拟的概率，口径更细，所以数字偏低。三版都是估计，不是官方统计。</p>
+</div></section>
+
+<script>
+{
+const TOP = {
+ tech:['技术壁垒','--t1'], cust:['客户与付费','--t2'], team:['团队与持股','--t3'],
+ land:['余杭落地','--t4'], fin:['资金与财务','--t5'], ip:['知识产权','--t6']
+};
+const ORDER = ['tech','cust','team','land','fin','ip'];
+/* 每版每题：q 问题、p 概率、s 简版要点、d 完整答法（[标题, 文本 | 列表, 类型]） */
+const V = {
+ A:{sub:'通用训练版', items:{
+  tech:{q:'核心技术壁垒是什么？比竞争对手强在哪？',p:'85%',s:['一个核心壁垒 + 一个量化指标 + 一份证据','别只说「国内领先」'],
+   d:[['评委可能追问',['别人为什么做不出来？','核心专利是自主研发还是外部授权？','与主流方案相比，具体指标提升多少？']],['回答准备标准','用「一个核心壁垒 + 一个可量化指标 + 一份证据」回答。准备专利、测试报告、对比数据或客户验证。避免只说「国内领先」。'],['推荐结构','我们的核心差异是……；经……测试，指标达到……；这项优势通过……证据验证。']]},
+  cust:{q:'目标客户是谁？需求真实吗，为什么愿意付费？',p:'80%',s:['客户画像、场景、痛点、付费理由','拿真实订单、试点或合作材料'],
+   d:[['评委可能追问',['有没有真实订单、试点或合作意向？','客户现在用什么替代方案？','市场规模的计算依据是什么？']],['回答准备标准','明确客户画像、应用场景、痛点、付费逻辑。优先提供真实订单、试点结果、客户访谈或可核实的合作材料。'],['推荐结构','我们的首要客户是……；他们目前面临……问题；已有……验证；付费理由是……。']]},
+  fin:{q:'现在什么阶段？1–3 年收入目标怎么实现？',p:'75%',s:['当前基线 → 年度目标 → 里程碑','数字和申报书、任务书一致'],
+   d:[['评委可能追问',['当前收入、订单和产品验证情况如何？','未来三年的营收目标怎么计算？','如果客户拓展不及预期，如何调整？']],['回答准备标准','准备当前基线、年度目标、关键里程碑及数字计算依据。确保与申报书、答辩 PPT 和后续任务书中的指标一致。'],['推荐结构','目前已完成……；下一阶段通过……实现……；目标依据是……；主要风险及预案是……。']]},
+  team:{q:'团队为什么能做成？各负责什么？',p:'70%',s:['人、职责、已完成成果一一对应','少列头衔，多讲做成了什么'],
+   d:[['评委可能追问',['核心技术由谁掌握？','团队过去有哪些相关成果？','关键岗位缺失或研发延期怎么办？']],['回答准备标准','把「人—职责—已完成成果」对应起来。突出团队已经完成的产品、技术、客户或交付成果，不要只罗列学历和头衔。'],['推荐结构','技术由……负责，已完成……；市场由……负责，已验证……；下一阶段由……牵头推进……。']]},
+  land:{q:'为什么选余杭？资金、场地、人员怎么落实？',p:'70%',s:['时间表、预算来源、责任人','讲产业资源，不只谈补贴'],
+   d:[['评委可能追问',['注册、办公场地和团队到位计划是什么？','未来三年投入多少资金、招聘多少人？','如果未获得全部政策支持，项目还能否推进？']],['回答准备标准','提供落地时间表、预算来源、人员安排和责任人。说明余杭的产业资源如何具体帮助项目发展，不要只谈补贴。'],['推荐结构','选择余杭是因为……；计划在……前完成……；投入由……支持；即使政策支持低于预期，也将通过……推进。']]},
+  ip:{none:'没有单列，放在技术壁垒的追问里：「核心专利是自主研发还是外部授权？」'}
+ }},
+ B:{sub:'评分表版', items:{
+  tech:{q:'核心技术和壁垒？专利、软著归谁？',p:'90%',s:['一句定位 + 量化对比','IP：授权 N、申请 M，全在公司名下','红线：说「没有竞品」'],
+   d:[['对应分值','技术水平 · 20 分 · 必问'],['为什么问','权重最高的可验证项。评委多为技术、产业和投资背景，听不出壁垒就会压分。'],['30 秒答法',['一句话定位：我们做 X，核心是 Y。','量化对比：比现有方案快 / 省 / 准多少。','IP 权属：已授权 N 项、申请 M 项，全在公司名下。','壁垒与追赶周期：数据 + 工艺 + 客户认证，后来者至少 12 个月。'],'ol'],['扣分红线','说「没有竞品」；专利挂在学校或前东家名下；只有形容词，没有数字。','red']]},
+  team:{q:'几人全职？你持股多少？核心成员做过什么？',p:'85%',s:['持股 X%（≥15%），N 人中 M 人全职','股权结构一句话讲清','红线：核心成员兼职'],
+   d:[['对应分值','申请人及团队 · 20 分 · 必问'],['为什么问','持股 ≥15% 是硬条件，全职比例决定执行力。专家在核验你是不是「真创业」。'],['30 秒答法',['我持股 X%（≥15%），团队 N 人，其中 M 人已全职。','核心成员履历与分工：技术、产品、市场各是谁。','股权结构一句话说清：创始人、团队池、投资人。','缺口与补齐时间：今年 X 月前补上 XX 岗位。'],'ol'],['扣分红线','股权答不清；核心成员兼职；创始人不全职却说不清原因。','red']]},
+  land:{q:'为什么落在余杭？何时注册？三年营收、税收、就业？',p:'80%',s:['注册时间在 2 年窗口内','场地已签 / 在谈','三年 A→B→C，别拍脑袋'],
+   d:[['对应分值','可行性 + 政策加分 · 必问'],['为什么问','政策目的是招引落地。落地时间表既是加分项，也是后续验收项。'],['30 秒答法',['注册 / 迁入时间：X 年 X 月，在 2 年窗口内。','场地：已签 / 在谈，面积与位置。','三年目标：营收 A→B→C，税收和就业各多少。','产业匹配：对接了本地哪些平台、客户或高校。'],'ol'],['扣分红线','只为拿补贴而来；数字拍脑袋；没有明确落地时间表。','red']]},
+  cust:{q:'客户是谁？多少真实订单、收入？怎么获客？',p:'70%',s:['谁付钱 + 客单价','N 家付费 / 试点、复购率','红线：用「行业 × 1%」算市场'],
+   d:[['对应分值','市场前景 · 15 分 + 管理及资金 · 常问'],['为什么问','验证市场不是 PPT 上的市场。有付费数据，市场前景分基本就稳了。'],['30 秒答法',['客户画像 + 客单价，一句话说清谁付钱。','验证数据：N 家付费 / 试点，复购率多少。','获客渠道与 CAC，哪个渠道最有效。','收入结构与毛利率，为什么能守住。'],'ol'],['扣分红线','只有意向没有付费；用「行业规模 × 1%」算市场；算不出获客成本。','red']]},
+  fin:{q:'申请多少？自筹多少？钱怎么花？预测依据？',p:'60%',s:['申请 X + 自筹 Y','研发 / 市场 / 人员占比','18 个月可验收里程碑'],
+   d:[['对应分值','管理及资金 · 20 分 · 可能'],['为什么问','20 分的大项，且最容易问穿。预算和里程碑对不上，专家会一路追。'],['30 秒答法',['申请 X 万 + 自筹 Y 万，自筹比例说清。','用途：研发 / 市场 / 人员各占多少。','18 个月里程碑，每个都可验收。','预测依据：订单转化率、试点数据，给三档。'],'ol'],['扣分红线','全要补贴、没有自筹；预算与里程碑脱节；预测没有假设。','red']]},
+  ip:{none:'没有单列，合在第 1 题：「IP 权属：已授权 N 项、申请 M 项，全在公司名下」；红线：「把高校、前东家的专利说成公司资产」。'}
+ }},
+ C:{sub:'本项目模拟版', items:{
+  cust:{q:'有没有付费客户、合同、订单？',p:'46%',s:['不回避：内测中，80 个案例已真机验证','点名在谈的实验室项目和时间点','有意向书就带纸质版'],
+   d:[['为什么会问','讲稿说「首个实验室在洽谈、下一步样板校付费验证」，等于还没有收入。'],['答法（约 40 秒）',['不回避：平台内测中，80 个案例已在真实设备上验证。','点名在谈的实验室项目（报价约 50 万）和时间点。','样板校计划：几所、何时签、谁对接。','有意向书 / 合作备忘录就带纸质版。']],['模拟数据','整场被问到 46%，前两问就被问到 29%。']]},
+  tech:{q:'和直接用大模型写代码有什么区别？是不是套壳？',p:'44%',s:['大模型只写代码，我们做到设备跑起来','识别板卡、烧录、仿真、真机回传','点出已申请的发明专利'],
+   d:[['为什么会问','讲稿核心卖点是「自然语言 → 代码 → 真机」，技术评委第一反应是套壳。'],['答法（约 40 秒）',['大模型只写代码；我们做最后一公里：识别开发板、工具链、烧录、仿真预演、真机数据回传。','点出已申请的发明专利（教学响应驱动的增量技能生成）。','收尾：没有真机案例库和闭环，模型写的代码跑不起来。']],['模拟数据','整场被问到 44%，前两问就被问到 28%。']]},
+  ip:{q:'几件专利、授权没有？知识产权归属哪个主体？',p:'36%',s:['报数：申请、授权、软著','归属与授权方式答辩前统一口径'],
+   d:[['为什么会问','讲稿完全没提专利 / 软著，而人才项目要求核心自主知识产权。'],['答法（约 40 秒）',['报数：发明专利申请几件、授权几件、软著几件。','知识产权归属，以及授权给余杭公司的方式，答辩前统一口径，别现场临时说。']],['模拟数据','整场被问到 36%，前两问就被问到 22%。']]},
+  team:{q:'主申请人是谁？是否全职、持股 ≥15%？',p:'30%',s:['姓名 + 持股 + 全职，一句话','兼任专家讲清是顾问'],
+   d:[['为什么会问','人才项目硬门槛；团队里有兼任教授。'],['答法（约 40 秒）',['一句话：姓名 + 持股比例 + 全职状态。','核心团队几人全职在余杭、社保在哪。','兼任专家讲清是顾问或产业合作。']],['模拟数据','整场被问到 30%，前两问就被问到 18%。']]},
+  land:{q:'怎么在余杭落地？三年营收、税收、就业指标？',p:'26%',s:['场地、人数、营收、税收','和任务书一致，别夸大'],
+   d:[['为什么会问','讲稿是投资人版，没有一句余杭落地。'],['答法（约 40 秒）',['场地：五常 / 未来科技城，面积。','三年人数、营收、税收、研发投入，和任务书一致，别夸大。','补贴用途：研发和样板校交付。']],['模拟数据','整场被问到 26%，前两问就被问到 15%。']]},
+  fin:{none:'没进前 5：「三年营收怎么算、估值依据」模拟概率 16%，「1,000 万怎么花」12%。建议把估值页删掉，换成余杭落地页。'}
+ }}
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L = ['A','B','C'];
+const $ = id => document.getElementById(id);
+
+let s = '<div class="h">版本</div>' + ORDER.map(k => `<div class="h">${TOP[k][0]}</div>`).join('');
+L.forEach(l => { s += `<div class="v">${l}</div>` + ORDER.map(k => V[l].items[k].q ? `<div class="yes" style="--c:var(${TOP[k][1]})" title="${TOP[k][0]}"></div>` : '<div class="no"></div>').join(''); });
+$('strip').innerHTML = s;
+
+$('simple').innerHTML = L.map(l => {
+  const its = Object.entries(V[l].items).filter(([,v]) => v.q);
+  return `<div class="col"><div class="ch"><b>${l}</b><span>${V[l].sub}</span></div>` + its.map(([k,v]) =>
+    `<div class="q"><div class="qt"><h3>${esc(v.q)}</h3><span class="pct">${v.p}</span></div><span class="tag" style="--c:var(${TOP[k][1]})">${TOP[k][0]}</span><ul>${v.s.map(x => `<li>${esc(x)}</li>`).join('')}</ul><button class="more" data-go="${k}">完整答法 →</button></div>`).join('') + '</div>';
+}).join('');
+
+const block = ([t, body, kind]) => {
+  if (Array.isArray(body)) { const tag = kind === 'ol' ? 'ol' : 'ul'; return `<div class="lab">${t}</div><${tag}>${body.map(x => `<li>${esc(x)}</li>`).join('')}</${tag}>`; }
+  return `<div class="lab">${t}</div><p class="${kind === 'red' ? 'red' : ''}">${esc(body)}</p>`;
+};
+$('full').innerHTML = ORDER.map(k => {
+  const n = L.filter(l => V[l].items[k].q).length;
+  return `<div class="topic" id="t-${k}" style="--c:var(${TOP[k][1]})"><div class="th"><h2>${TOP[k][0]}</h2><span>${n === 3 ? '三版都列入前 5' : n + ' 版列入前 5'}</span></div><div class="trow">` +
+    L.map(l => { const v = V[l].items[k];
+      return `<div class="cell"><div class="cl"><b>${l}</b><span>${V[l].sub}${v.p ? ' · ' + v.p : ''}</span></div>` +
+        (v.q ? `<p class="cq">「${esc(v.q)}」</p>` + v.d.map(block).join('') : `<p class="none">${esc(v.none)}</p>`) + '</div>';
+    }).join('') + '</div></div>';
+}).join('');
+
+function view(full, go) {
+  $('simple').hidden = full; $('full').hidden = !full;
+  $('bSimple').setAttribute('aria-pressed', !full); $('bFull').setAttribute('aria-pressed', full);
+  if (go) { const el = $('t-' + go); if (el) el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+  try { history.replaceState(null, '', full ? '#full' : '#simple'); } catch (e) {}
+}
+$('bSimple').onclick = () => view(false);
+$('bFull').onclick = () => view(true);
+$('simple').addEventListener('click', e => { const b = e.target.closest('.more'); if (b) view(true, b.dataset.go); });
+if (location.hash === '#full') view(true);
+}
+</script>
+</body>
+</html>
