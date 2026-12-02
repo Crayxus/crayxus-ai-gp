@@ -471,7 +471,7 @@ function pickMock(o) {
 function mockOpen(B) {
   B.innerHTML = `<div class="kind">模拟面试</div><div class="kz">${LS.steps.length - 1} 道题 · 每题 ${LS.secs} 秒 · ${LS.alt ? '考官会换问法' : '按原题提问'}</div>
     <div class="qcard"><button class="spk" id="again" aria-label="再听">🔊</button><div class="bubble"><div style="font-size:12px;color:var(--mute);font-weight:700">考官</div>${esc(MOCK_OPEN)}</div></div>
-    <div class="note"><b>怎么练</b>　考官问完开始计时；点 🎤 直接用英文回答，说完再点一次（或点「答完了」）。答完看参考答案，给自己打分。</div>`;
+    <div class="note"><b>怎么练</b>　考官问完开始计时；点 🎤 用英文回答（再点一下是暂停）；答完随时点底部「答完了」，不用等时间走完。答完看参考答案，给自己打分。</div>`;
   $('#again').onclick = () => speak(MOCK_OPEN);
   setTimeout(() => speak(MOCK_OPEN), 300);
   setFoot('', '', '准备好了', () => { stopSpeak(); renderStep(); }, true);
@@ -498,7 +498,15 @@ function mockStep(q, B) {
   $('#again').onclick = () => speak(ask, { onend: start });
   setTimeout(() => speak(ask, { onend: start }), 300);
   const fb = setTimeout(start, 20000);
-  const finish = () => { if (over) return; if (REC) { REC.stop(); return; } over = true; clearInterval(tick); clearTimeout(fb); reveal(); };
+  // 「答完了」随时可点：正在录就先停麦，最多等 0.9 秒拿最后一段识别结果，等不到也直接出结果（手机上 stop 后经常迟迟不回调）
+  let shown = false, base = '';
+  const show = () => { if (shown) return; shown = true; reveal(); };
+  const finish = () => {
+    if (over) return; over = true; clearInterval(tick); clearTimeout(fb);
+    if (!REC) return show();
+    const r = REC; try { r.stop(); } catch (e) {}
+    setTimeout(() => { if (REC === r) { try { r.abort(); } catch (e) {} REC = null; } const m = $('#mic'); if (m) m.classList.remove('on'); show(); }, 900);
+  };
   const reveal = () => {
     stopSpeak(); showQ();
     ['#mic', '#heard'].forEach((k) => { const e = $(k); if (e) e.style.display = 'none'; });
@@ -517,10 +525,15 @@ function mockStep(q, B) {
   };
   if (SR) {
     const mic = $('#mic');
+    // 🎤 = 开始 / 暂停（停顿想一想不会直接出结果，再点接着说）；「答完了」才结束这题
     mic.onclick = () => {
-      if (REC) { REC.stop(); return; }
-      stopSpeak(); start(); mic.classList.add('on'); $('#heard').textContent = '在听…';
-      REC = listen((t) => { $('#heard').textContent = t; said = t; }, (t) => { mic.classList.remove('on'); REC = null; said = t || said; finish(); });
+      if (over) return;
+      if (REC) { try { REC.stop(); } catch (e) {} return; }
+      stopSpeak(); start(); mic.classList.add('on'); base = said.trim() ? said.trim() + ' ' : ''; $('#heard').textContent = base + '在听…';
+      const r = REC = listen((t) => { said = base + t; $('#heard').textContent = said; }, (t) => {
+        if (REC === r) REC = null; mic.classList.remove('on'); if (t) said = base + t;
+        if (over) show(); else $('#heard').textContent = (said.trim() ? said.trim() + ' ' : '') + '（暂停了：点 🎤 接着说，或点「答完了」）';
+      });
     };
   }
   setFoot('', '', '答完了', finish, true);
