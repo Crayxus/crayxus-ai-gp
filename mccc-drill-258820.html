@@ -452,7 +452,7 @@ function reciteStep(q, B) {
   const hint = wordSpans(q.a).map(({ w, sp }) => { const m = w.match(/^([^A-Za-z0-9]*)([A-Za-z0-9])(.*)$/); return m ? `${esc(m[1])}<span class="w">${esc(m[2])}</span>${esc(m[3].replace(/[A-Za-z0-9’']/g, '_'))}${sp}` : esc(w) + sp; }).join('');
   B.innerHTML = head(q, '背诵', '听问题，对着麦克风背出来；需要的话打开首字母提示') +
     `<div style="text-align:center;margin:4px 0 8px"><button class="btn ghost sm" id="hintT">${withHint ? '隐藏首字母提示' : '显示首字母提示'}</button></div><div class="hint" id="hintBox" style="display:${withHint ? '' : 'none'}">${hint}</div>` +
-    (SR ? `<button class="mic" id="mic" aria-label="开始背">🎤</button><div class="heard" id="heard">点麦克风开始背，说完再点一次</div>` : `<textarea id="typed" placeholder="这个浏览器不能语音识别：把答案打出来，或直接看答案自评"></textarea>`) +
+    (SR ? `<button class="mic" id="mic" aria-label="开始背">🎤</button><div class="heard" id="heard">点 🎤 开始背，背完点 ⏹ 结束（或点底部「检查」）</div>` : `<textarea id="typed" placeholder="这个浏览器不能语音识别：把答案打出来，或直接看答案自评"></textarea>`) +
     `<div style="text-align:center;margin-top:6px"><button class="btn ghost sm" id="peek">👀 看答案自评</button></div><div id="res"></div>`;
   wireSay(q);
   setTimeout(() => speak(q.q), 300);
@@ -469,13 +469,22 @@ function reciteStep(q, B) {
     grade(pct >= 80, pct >= 55 && pct < 80, pct >= 80 ? '' : '点「显示答案」看哪些词漏了（红色波浪线）');
   };
   if (SR) {
-    const mic = $('#mic');
-    mic.onclick = () => {
-      if (REC) { REC.stop(); return; }
-      stopSpeak(); mic.classList.add('on'); $('#heard').textContent = '在听…';
-      REC = listen((t) => { $('#heard').textContent = t; }, (t) => { mic.classList.remove('on'); REC = null; finish(t || $('#heard').textContent.replace('在听…', '')); });
+    const mic = $('#mic'); let heardTxt = '';
+    // 录音中按钮变 ⏹：点 ⏹ 或底部「检查」都能结束；手机上 stop 常不回调，0.9 秒后直接用已识别的内容打分
+    const micOff = () => { mic.classList.remove('on'); mic.textContent = '🎤'; };
+    const finishOnce = (t) => { if ($('#res .score')) return; finish(t); };
+    const endRec = () => {
+      if (!REC) return finishOnce(heardTxt);
+      const r = REC; try { r.stop(); } catch (e) {}
+      $('#heard').textContent = (heardTxt || '') + '（结束中…）';
+      setTimeout(() => { if (REC === r) { try { r.abort(); } catch (e) {} REC = null; micOff(); finishOnce(heardTxt); } }, 900);
     };
-    setFoot('', '', '检查', () => { if (REC) REC.stop(); else finish($('#heard').textContent.replace(/^点麦克风.*|在听…/, '')); }, true);
+    mic.onclick = () => {
+      if (REC) return endRec();
+      stopSpeak(); mic.classList.add('on'); mic.textContent = '⏹'; heardTxt = ''; $('#heard').textContent = '在听…背完点 ⏹ 结束';
+      const r = REC = listen((t) => { heardTxt = t; $('#heard').textContent = t; }, (t) => { if (REC === r) REC = null; micOff(); finishOnce(t || heardTxt); });
+    };
+    setFoot('', '', '检查', endRec, true);
   } else {
     setFoot('', '', '检查', () => finish($('#typed').value), true);
   }
@@ -558,13 +567,14 @@ function mockStep(q, B) {
   if (SR) {
     const mic = $('#mic');
     // 🎤 = 开始 / 暂停（停顿想一想不会直接出结果，再点接着说）；「答完了」才结束这题
+    const paused = () => { mic.classList.remove('on'); mic.textContent = '🎤'; if (!over) $('#heard').textContent = (said.trim() ? said.trim() + ' ' : '') + '（暂停了：点 🎤 接着说；答完点底部「答完了」）'; };
     mic.onclick = () => {
       if (over) return;
-      if (REC) { try { REC.stop(); } catch (e) {} return; }
-      stopSpeak(); start(); mic.classList.add('on'); base = said.trim() ? said.trim() + ' ' : ''; $('#heard').textContent = base + '在听…';
+      if (REC) { const r = REC; try { r.stop(); } catch (e) {} setTimeout(() => { if (REC === r) { try { r.abort(); } catch (e) {} REC = null; paused(); } }, 900); return; }
+      stopSpeak(); start(); mic.classList.add('on'); mic.textContent = '⏸'; base = said.trim() ? said.trim() + ' ' : ''; $('#heard').textContent = base + '在听…（答完点底部「答完了」）';
       const r = REC = listen((t) => { said = base + t; $('#heard').textContent = said; }, (t) => {
-        if (REC === r) REC = null; mic.classList.remove('on'); if (t) said = base + t;
-        if (over) show(); else $('#heard').textContent = (said.trim() ? said.trim() + ' ' : '') + '（暂停了：点 🎤 接着说，或点「答完了」）';
+        if (REC === r) REC = null; if (t) said = base + t;
+        if (over) { mic.classList.remove('on'); show(); } else paused();
       });
     };
   }
