@@ -30,7 +30,7 @@ h1{font-size:clamp(56px,8vw,104px);line-height:1;margin:14px 0 6px;font-weight:9
 .lead{font-size:17px;line-height:1.8;color:#4A3F36;margin:0 0 28px;max-width:30em}
 .btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 26px;border-radius:18px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:17px}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.hero-img{border-radius:32px;overflow:hidden;box-shadow:0 30px 80px rgba(80,60,40,.16)}
+.hero-img{border-radius:32px;overflow:hidden;background:#E9E0D3 url(data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACwBQCdASogABIAPu1mqk2ppaQiMAgBMB2JYwC7L0iroBZ9732j4OJE6KYGVkskQxRtxtlciwAA/t8+16B0WTWghdGGCo2HAC2q6q+Udkf983Y8FAjPZOd1X1l4j2N4n4JwsOaSmPxFGVojxmTrOELaA2ogjn1QSR8zTOckTLESuFYiyw1B5C7CVrz+yzSOHsGW0524rxZhsy9EanlDf+MrYECLMlnh0BpQVao61e2vVGPxIcC60efTOgQ8AAAA) center/cover;box-shadow:0 30px 80px rgba(80,60,40,.16)}
 .hero-img img{width:100%;aspect-ratio:16/9;object-fit:cover}
 section.block{padding:72px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(30px,3.4vw,44px);margin:0 0 6px;font-weight:900}
@@ -38,7 +38,7 @@ h2{font-size:clamp(30px,3.4vw,44px);margin:0 0 6px;font-weight:900}
 .device{position:relative;margin:0 auto;max-width:1104px;background:#FBF8F3;border-radius:56px;padding:64px 40px 40px;box-shadow:0 2px 0 #fff inset,0 40px 90px rgba(80,60,40,.18),0 0 0 1px #EDE5DA}
 .device .cam{position:absolute;top:22px;left:50%;transform:translateX(-50%);display:flex;gap:44px}
 .device .cam i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 60% 40%,#5a5550 0 18%,#151210 22% 100%);box-shadow:0 0 0 4px #EFE8DE}
-.stage{position:relative;width:100%;aspect-ratio:1024/600;border-radius:14px;overflow:hidden;background:#000}
+.stage{position:relative;width:100%;aspect-ratio:1024/600;border-radius:14px;overflow:hidden;background:#2A2420 url(data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAQBQCdASogABIAPu1qrVCppaQiqAqpMB2JQBdmarig2++5BPu/7tONUV6jH/q43E4AAP70R2ct9zNzOI4mRDgKmRrBAwAsRUw4y0MH+GVWrry6/e2uGgKGAFHqx3Q01eQ9Gi4RDVZBlJjWwOK6f5GTs21isG5vUJuoXqEXHOAau8peQFaJFKDN9IhmgTjnXkwykQ4Y/RVE/Qvi0OvH9C4lYhnAtkxSDoFeKAgA) center/cover}
 .stage-in{position:absolute;left:0;top:0;width:1024px;height:600px;transform-origin:0 0}
 .scr{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .45s ease}
 .scr.on{opacity:1;pointer-events:auto}
@@ -82,7 +82,7 @@ footer{padding:40px 0 56px;color:var(--sub);font-size:13px;line-height:1.8;borde
 <p class="lead">放在喂食器旁边的一块 7 寸屏和一对摄像头。它认得家里的每只猫狗，开饭前陪它玩一会，玩够了再出粮；每天自动挑照片、剪猫片，还会盯着它的眼睛、步态和胃口，有变化就提醒你，看病时把几天里的样子剪成病例片带给兽医。</p>
 <a class="btn" href="#demo">试试屏幕 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a>
 </div>
-<div class="hero-img"><img src="https://crayxus.com.au/peeka-assets/combo_home.jpg" alt="瞄瞄屏放在白色喂食器旁，橘猫在看屏幕" fetchpriority="high"></div>
+<div class="hero-img"><img src="https://crayxus.com.au/peeka-assets/combo_home.webp" alt="瞄瞄屏放在白色喂食器旁，橘猫在看屏幕" fetchpriority="high"></div>
 </header>
 </div>
 
@@ -93,7 +93,7 @@ footer{padding:40px 0 56px;color:var(--sub);font-size:13px;line-height:1.8;borde
 <div class="cam" aria-hidden="true"><i></i><i></i></div>
 <div class="stage" id="stage"><div class="stage-in" id="stageIn">
 <section class="scr on" data-screen="Main" aria-label="Main"><div style="width: 1024px; height: 600px; position: relative; overflow: hidden; font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif, system-ui, sans-serif; color: #FFFFFF; background: #2A2420">
-<img src="https://crayxus.com.au/peeka-assets/home.jpg" alt="橘猫和柯基在阳光地板上打盹" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<img src="https://crayxus.com.au/peeka-assets/home.webp" alt="橘猫和柯基在阳光地板上打盹" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,16,12,0.45) 0%, rgba(20,16,12,0) 32%, rgba(20,16,12,0) 55%, rgba(20,16,12,0.62) 100%)"></div>
 
 <div style="position: absolute; top: 28px; left: 36px; right: 36px; display: flex; justify-content: space-between; align-items: flex-start">
@@ -130,7 +130,7 @@ footer{padding:40px 0 56px;color:var(--sub);font-size:13px;line-height:1.8;borde
 </div></section>
 <section class="scr" data-screen="Arrive" aria-label="Arrive"><div style="width: 1024px; height: 600px; display: flex; background: #F7F2EA; color: #2A2420; font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif, system-ui, sans-serif; overflow: hidden">
 <div style="position: relative; flex: 0 0 600px; height: 600px; overflow: hidden">
-<img src="https://crayxus.com.au/peeka-assets/arrive.jpg" alt="英短蓝猫凑近摄像头" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
+<img data-src="https://crayxus.com.au/peeka-assets/arrive.webp" alt="英短蓝猫凑近摄像头" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
 <div style="position: absolute; left: 96px; top: 60px; width: 390px; height: 470px; border: 3px solid var(--accent); border-radius: 36px"></div>
 <div style="position: absolute; left: 96px; top: 18px; display: flex; align-items: center; gap: 8px; background: var(--accent); color: #2A2420; padding: 6px 14px; border-radius: 999px; font-size: 15px; font-weight: 700">团团 · 认出来了</div>
 <div style="position: absolute; left: 20px; bottom: 20px; display: flex; align-items: center; gap: 8px; background: rgba(20,16,12,0.6); color: #FFFFFF; padding: 7px 14px; border-radius: 999px; font-size: 14px">
@@ -163,7 +163,7 @@ footer{padding:40px 0 56px;color:var(--sub);font-size:13px;line-height:1.8;borde
 </div>
 </div></section>
 <section class="scr" data-screen="Play" aria-label="Play"><div style="width: 1024px; height: 600px; position: relative; overflow: hidden; background: #2A2420; color: #FFFFFF; font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif, system-ui, sans-serif">
-<img src="https://crayxus.com.au/peeka-assets/play.jpg" alt="橘猫腾空扑向逗猫杆上的羽毛" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
+<img data-src="https://crayxus.com.au/peeka-assets/play.webp" alt="橘猫腾空扑向逗猫杆上的羽毛" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
 <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,16,12,0.55) 0%, rgba(20,16,12,0.15) 38%, rgba(20,16,12,0) 55%), linear-gradient(0deg, rgba(20,16,12,0.5) 0%, rgba(20,16,12,0) 30%)"></div>
 
 <div style="position: absolute; top: 24px; right: 32px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-shadow: 0 2px 12px rgba(0,0,0,0.45)">
@@ -193,7 +193,7 @@ footer{padding:40px 0 56px;color:var(--sub);font-size:13px;line-height:1.8;borde
 </div></section>
 <section class="scr" data-screen="Meal" aria-label="Meal"><div style="width: 1024px; height: 600px; display: flex; background: #F7F2EA; color: #2A2420; font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif, system-ui, sans-serif; overflow: hidden">
 <div style="position: relative; flex: 0 0 540px; height: 600px; overflow: hidden">
-<img src="https://crayxus.com.au/peeka-assets/meal.jpg" alt="三花猫低头在不锈钢碗里吃饭" style="width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%">
+<img data-src="https://crayxus.com.au/peeka-assets/meal.webp" alt="三花猫低头在不锈钢碗里吃饭" style="width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%">
 <div style="position: absolute; left: 20px; bottom: 20px; display: flex; align-items: center; gap: 8px; background: rgba(20,16,12,0.6); color: #FFFFFF; padding: 7px 14px; border-radius: 999px; font-size: 14px">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
 正在播放：主人说的「开饭啦」
@@ -229,7 +229,7 @@ footer{padding:40px 0 56px;color:var(--sub);font-size:13px;line-height:1.8;borde
 </div></section>
 <section class="scr" data-screen="Diary" aria-label="Diary"><div style="width: 1024px; height: 600px; box-sizing: border-box; padding: 24px; display: flex; gap: 24px; background: #F7F2EA; color: #2A2420; font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif, system-ui, sans-serif; overflow: hidden">
 <div style="position: relative; flex: 0 0 560px; border-radius: 28px; overflow: hidden; background: #2A2420">
-<img src="https://crayxus.com.au/peeka-assets/diary.jpg" alt="狸花猫在阳光窗台上打盹" style="width: 100%; height: 100%; object-fit: cover">
+<img data-src="https://crayxus.com.au/peeka-assets/diary.webp" alt="狸花猫在阳光窗台上打盹" style="width: 100%; height: 100%; object-fit: cover">
 <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,16,12,0.7) 0%, rgba(20,16,12,0) 50%)"></div>
 <div style="position: absolute; left: 28px; right: 28px; bottom: 26px; color: #FFFFFF; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 4px">
@@ -262,7 +262,7 @@ footer{padding:40px 0 56px;color:var(--sub);font-size:13px;line-height:1.8;borde
 </div></section>
 <section class="scr" data-screen="Health" aria-label="Health"><div style="width: 1024px; height: 600px; display: flex; background: #F7F2EA; color: #2A2420; font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif, system-ui, sans-serif; overflow: hidden">
 <div style="position: relative; flex: 0 0 560px; height: 600px; overflow: hidden">
-<img src="https://crayxus.com.au/peeka-assets/health.jpg" alt="橘白猫正面，一只眼睛微微眯起" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
+<img data-src="https://crayxus.com.au/peeka-assets/health.webp" alt="橘白猫正面，一只眼睛微微眯起" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
 <div style="position: absolute; left: 250px; top: 24px; width: 300px; height: 300px; border: 2px dashed rgba(255,255,255,0.85); border-radius: 40px"></div>
 <div style="position: absolute; left: 442px; top: 156px; width: 58px; height: 44px; border: 3px solid var(--accent); border-radius: 50%"></div>
 <div style="position: absolute; display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; left: 360px; top: 214px; background: var(--accent); color: #2A2420">左眼 · 眯眼</div>
@@ -288,7 +288,7 @@ footer{padding:40px 0 56px;color:var(--sub);font-size:13px;line-height:1.8;borde
 <button type="button" aria-label="播放病例片" style="flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--accent); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#2A2420"></path></svg></button>
 <div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 700">病例片已剪好</span><span style="font-size: 12px; color: #6B5F55">近 3 天 · 32 秒 · 5 段</span></div>
 <div style="flex: 1 1 auto; display: flex; gap: 5px; height: 44px; min-width: 0">
-<div style="flex: 1 1 0; border-radius: 10px; background: url(https://crayxus.com.au/peeka-assets/health.jpg) 60% 30% / cover"></div><div style="flex: 1 1 0; border-radius: 10px; background: url(https://crayxus.com.au/peeka-assets/play.jpg) 50% 40% / cover"></div><div style="flex: 1 1 0; border-radius: 10px; background: url(https://crayxus.com.au/peeka-assets/walk.jpg) 40% 50% / cover"></div><div style="flex: 1 1 0; border-radius: 10px; background: url(https://crayxus.com.au/peeka-assets/walk.jpg) 45% 80% / cover"></div>
+<div style="flex: 1 1 0; border-radius: 10px; background-position: ; background-size: cover; background-color: #E9E0D3" data-bg=""></div><div style="flex: 1 1 0; border-radius: 10px; background-position: ; background-size: cover; background-color: #E9E0D3" data-bg=""></div><div style="flex: 1 1 0; border-radius: 10px; background-position: ; background-size: cover; background-color: #E9E0D3" data-bg=""></div><div style="flex: 1 1 0; border-radius: 10px; background-position: ; background-size: cover; background-color: #E9E0D3" data-bg=""></div>
 </div>
 </div>
 <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
@@ -310,7 +310,7 @@ footer{padding:40px 0 56px;color:var(--sub);font-size:13px;line-height:1.8;borde
 <h2>健康观察</h2>
 <p class="h2en">Health · 和别人不一样的三件事</p>
 <div class="duo" style="margin-bottom:36px">
-<img src="https://crayxus.com.au/peeka-assets/health.jpg" alt="橘白猫正面，一只眼睛微微眯起" loading="lazy">
+<img src="https://crayxus.com.au/peeka-assets/health.webp" alt="橘白猫正面，一只眼睛微微眯起" loading="lazy">
 <div class="pts">
 <div><b>01 · 玩就是体检</b><p>逗猫杆每天出同一道「体能题」：跳多高、反应多快、落地稳不稳。关节和精神状态的变化，往往先出现在玩的时候。</p></div>
 <div><b>02 · 饭点正脸</b><p>每顿饭它的脸都在同一个位置、同一个距离。瞄瞄参考兽医常用的猫疼痛表情量表（耳朵、眼睛、口鼻、胡须、头部姿态），逐日和它自己比。</p></div>
@@ -324,14 +324,14 @@ footer{padding:40px 0 56px;color:var(--sub);font-size:13px;line-height:1.8;borde
 <h2>怎么用</h2>
 <p class="h2en">How it works</p>
 <div class="trio">
-<div class="card"><img src="https://crayxus.com.au/peeka-assets/play.jpg" alt="橘猫跳起来扑羽毛" loading="lazy"><div><h3>先玩</h3><p class="cen">Play first</p><p>摄像头认出是谁来了，屏幕先邀请它玩一会。扑了几次、抓到几次、最高跳多高，都会记下来。</p></div></div>
-<div class="card"><img src="https://crayxus.com.au/peeka-assets/meal.jpg" alt="三花猫在不锈钢碗里吃饭" loading="lazy"><div><h3>再吃</h3><p class="cen">Then eat</p><p>玩够了再出粮，按每只的份量来。吃了几顿、每顿吃多久，和平时比有没有变化，一眼就能看到。</p></div></div>
-<div class="card"><img src="https://crayxus.com.au/peeka-assets/diary.jpg" alt="狸花猫在窗台打盹" loading="lazy"><div><h3>被看见</h3><p class="cen">Be seen</p><p>每天自动挑出好看的照片，剪成一段配乐猫片，再配一篇用它口吻写的日记，可以一键发给家人。</p></div></div>
+<div class="card"><img src="https://crayxus.com.au/peeka-assets/play.webp" alt="橘猫跳起来扑羽毛" loading="lazy"><div><h3>先玩</h3><p class="cen">Play first</p><p>摄像头认出是谁来了，屏幕先邀请它玩一会。扑了几次、抓到几次、最高跳多高，都会记下来。</p></div></div>
+<div class="card"><img src="https://crayxus.com.au/peeka-assets/meal.webp" alt="三花猫在不锈钢碗里吃饭" loading="lazy"><div><h3>再吃</h3><p class="cen">Then eat</p><p>玩够了再出粮，按每只的份量来。吃了几顿、每顿吃多久，和平时比有没有变化，一眼就能看到。</p></div></div>
+<div class="card"><img src="https://crayxus.com.au/peeka-assets/diary.webp" alt="狸花猫在窗台打盹" loading="lazy"><div><h3>被看见</h3><p class="cen">Be seen</p><p>每天自动挑出好看的照片，剪成一段配乐猫片，再配一篇用它口吻写的日记，可以一键发给家人。</p></div></div>
 </div>
 </div></section>
 
 <section class="block" id="spec"><div class="wrap duo">
-<img src="https://crayxus.com.au/peeka-assets/combo_studio.jpg" alt="瞄瞄屏和白色喂食器并排的产品图" loading="lazy">
+<img src="https://crayxus.com.au/peeka-assets/combo_studio.webp" alt="瞄瞄屏和白色喂食器并排的产品图" loading="lazy">
 <div>
 <h2>参数</h2>
 <p class="h2en">First prototype</p>
@@ -355,7 +355,13 @@ footer{padding:40px 0 56px;color:var(--sub);font-size:13px;line-height:1.8;borde
   function fit(){ inner.style.transform='scale('+(stage.clientWidth/1024)+')'; }
   window.addEventListener('resize',fit); fit();
   var order=['Main', 'Arrive', 'Play', 'Meal', 'Diary', 'Health'], cur=0, timer=null, touched=false;
+  function hyd(root){
+    root.querySelectorAll('img[data-src]').forEach(function(i){ i.src=i.dataset.src; i.removeAttribute('data-src'); });
+    root.querySelectorAll('[data-bg]').forEach(function(e){ e.style.backgroundImage='url('+e.dataset.bg+')'; e.removeAttribute('data-bg'); });
+  }
+  window.addEventListener('load',function(){ setTimeout(function(){ hyd(document); },300); });
   function show(name){
+    var sc=document.querySelector('.scr[data-screen="'+name+'"]'); if(sc) hyd(sc);
     var i=order.indexOf(name); if(i<0) return; cur=i;
     document.querySelectorAll('.scr').forEach(function(s){ s.classList.toggle('on', s.dataset.screen===name); });
     document.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-pressed', t.dataset.go===name?'true':'false'); });
