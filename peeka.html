@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>瞄瞄 Peeka · 产品演示 | Crayxus</title>
+<meta name="description" content="瞄瞄 Peeka：放在喂食器旁的 7 寸屏和一对摄像头。先玩，再吃，每天一段猫片。概念产品演示。">
+<meta property="og:title" content="瞄瞄 Peeka · 先玩，再吃，被看见">
+<meta property="og:description" content="放在喂食器旁的 7 寸屏和一对摄像头。概念产品演示。">
+<meta property="og:image" content="https://crayxus.com.au/peeka-assets/combo_home.jpg?v=1">
+<meta property="og:url" content="https://crayxus.com.au/peeka.html">
+<style>
+:root{--ink:#2A2420;--sub:#6B5F55;--line:#E4DBCF;--paper:#F7F2EA;--accent:#F2A65A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+nav{display:flex;justify-content:space-between;align-items:center;height:68px}
+nav .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;text-decoration:none}
+nav .links{display:flex;gap:22px;font-size:15px} nav .links a{text-decoration:none;color:var(--sub)} nav .links a:hover{color:var(--ink)}
+.eyes{display:inline-flex;gap:6px} .eyes i{width:16px;height:16px;border-radius:50%;background:var(--ink);position:relative} .eyes i:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;right:3px;top:3px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding:40px 0 72px}
+.kicker{font-size:14px;letter-spacing:3px;color:var(--sub)}
+h1{font-size:clamp(56px,8vw,104px);line-height:1;margin:14px 0 6px;font-weight:900;letter-spacing:4px}
+.en{font-family:'SF Pro Rounded', 'Nunito', 'Segoe UI', -apple-system, system-ui, sans-serif;font-weight:900;font-size:clamp(32px,4.4vw,56px);line-height:1}
+.slogan{font-size:clamp(22px,2.4vw,30px);font-weight:700;margin:28px 0 8px}
+.slogan-en{color:var(--sub);font-size:17px;margin:0 0 22px}
+.lead{font-size:17px;line-height:1.8;color:#4A3F36;margin:0 0 28px;max-width:30em}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 26px;border-radius:18px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:17px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.hero-img{border-radius:32px;overflow:hidden;box-shadow:0 30px 80px rgba(80,60,40,.16)}
+.hero-img img{width:100%;aspect-ratio:16/9;object-fit:cover}
+section.block{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,3.4vw,44px);margin:0 0 6px;font-weight:900}
+.h2en{color:var(--sub);font-size:16px;margin:0 0 32px}
+.device{position:relative;margin:0 auto;max-width:1104px;background:#FBF8F3;border-radius:56px;padding:64px 40px 40px;box-shadow:0 2px 0 #fff inset,0 40px 90px rgba(80,60,40,.18),0 0 0 1px #EDE5DA}
+.device .cam{position:absolute;top:22px;left:50%;transform:translateX(-50%);display:flex;gap:44px}
+.device .cam i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 60% 40%,#5a5550 0 18%,#151210 22% 100%);box-shadow:0 0 0 4px #EFE8DE}
+.stage{position:relative;width:100%;aspect-ratio:1024/600;border-radius:14px;overflow:hidden;background:#000}
+.stage-in{position:absolute;left:0;top:0;width:1024px;height:600px;transform-origin:0 0}
+.scr{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.scr.on{opacity:1;pointer-events:auto}
+.scr button,.scr a{-webkit-tap-highlight-color:transparent}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 8px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:112px;padding:10px 16px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.tab b{font-size:16px} .tab span{font-size:12px;color:var(--sub)}
+.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff} .tab[aria-pressed="true"] span{color:#E9E0D3}
+.note{text-align:center;color:var(--sub);font-size:14px;margin:6px 0 0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{background:#fff;border-radius:28px;overflow:hidden}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card div{padding:22px 24px 26px}
+.card h3{margin:0 0 2px;font-size:26px} .card .cen{color:var(--sub);font-size:14px;margin:0 0 10px}
+.card p{margin:0;line-height:1.75;color:#4A3F36}
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center}
+.duo img{border-radius:28px;width:100%;aspect-ratio:16/9;object-fit:cover}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:14px 22px;font-size:16px}
+dt{color:var(--sub)} dd{margin:0;font-weight:600}
+footer{padding:40px 0 56px;color:var(--sub);font-size:13px;line-height:1.8;border-top:1px solid var(--line)}
+@media (max-width:860px){
+ .hero,.duo{grid-template-columns:minmax(0,1fr)} .trio{grid-template-columns:minmax(0,1fr)}
+ .device{border-radius:30px;padding:40px 14px 14px} .device .cam{top:13px;gap:28px} .device .cam i{width:12px;height:12px;box-shadow:0 0 0 3px #EFE8DE}
+ nav .links{display:none} .tab{min-width:0;flex:1 1 30%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="#top"><span class="eyes" aria-hidden="true"><i></i><i></i></span>瞄瞄 Peeka</a>
+<div class="links"><a href="#demo">屏幕演示</a><a href="#how">怎么用</a><a href="#spec">参数</a><a href="https://crayxus.com.au/">Crayxus</a></div></nav>
+
+<header class="hero" id="top">
+<div>
+<div class="kicker">CRAYXUS · 产品概念演示</div>
+<h1>瞄瞄</h1>
+<div class="en">Peeka</div>
+<p class="slogan">先玩，再吃，被看见。</p>
+<p class="slogan-en">Play first. Then eat. Be seen.</p>
+<p class="lead">放在喂食器旁边的一块 7 寸屏和一对摄像头。它认得家里的每只猫狗，开饭前陪它玩一会，玩够了再出粮；每天把它的精彩瞬间剪成一段猫片，不在家也能看到它今天过得怎么样。</p>
+<a class="btn" href="#demo">试试屏幕 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a>
+</div>
+<div class="hero-img"><img src="https://crayxus.com.au/peeka-assets/combo_home.jpg" alt="瞄瞄屏放在白色喂食器旁，橘猫在看屏幕" fetchpriority="high"></div>
+</header>
+</div>
+
+<section class="block" id="demo"><div class="wrap">
+<h2>屏幕演示</h2>
+<p class="h2en">Live screen demo · 1024 × 600，和真机 7 寸屏是同一套界面，可以直接点</p>
+<div class="device">
+<div class="cam" aria-hidden="true"><i></i><i></i></div>
+<div class="stage" id="stage"><div class="stage-in" id="stageIn">
+<section class="scr on" data-screen="Main" aria-label="Main"><div style="width: 1024px; height: 600px; position: relative; overflow: hidden; font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif, system-ui, sans-serif; color: #FFFFFF; background: #2A2420">
+<img src="https://crayxus.com.au/peeka-assets/home.jpg" alt="橘猫和柯基在阳光地板上打盹" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,16,12,0.45) 0%, rgba(20,16,12,0) 32%, rgba(20,16,12,0) 55%, rgba(20,16,12,0.62) 100%)"></div>
+
+<div style="position: absolute; top: 28px; left: 36px; right: 36px; display: flex; justify-content: space-between; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-family: 'SF Pro Rounded', 'Nunito', 'Segoe UI', -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 64px; line-height: 1; letter-spacing: -1px" data-clock>14:32</div>
+<div style="font-size: 18px; font-weight: 500; opacity: 0.92" data-date>12 月 5 日 周六 · 晴 18°</div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); padding: 10px 16px; border-radius: 999px; font-size: 16px; font-weight: 500">
+<svg width="34" height="14" viewBox="0 0 34 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="#FFFFFF"></circle><circle cx="27" cy="7" r="6" fill="#FFFFFF"></circle><circle cx="8.5" cy="7" r="2.6" fill="#2A2420"></circle><circle cx="28.5" cy="7" r="2.6" fill="#2A2420"></circle></svg>
+<span>瞄瞄在陪着家里</span>
+</div>
+</div>
+
+<div style="position: absolute; left: 24px; right: 24px; bottom: 24px; display: flex; gap: 14px; align-items: stretch">
+<div style="flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; background: rgba(250,246,240,0.94); color: #2A2420; border-radius: 22px; padding: 16px 8px">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 0 18px; border-right: 1px solid #E4DBCF">
+<span style="font-size: 14px; color: #6B5F55">今天来吃了</span>
+<span style="font-family: 'SF Pro Rounded', 'Nunito', 'Segoe UI', -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.1">3 <span style="font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 16px; font-weight: 500">次</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 0 18px; border-right: 1px solid #E4DBCF">
+<span style="font-size: 14px; color: #6B5F55">一起玩了</span>
+<span style="font-family: 'SF Pro Rounded', 'Nunito', 'Segoe UI', -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.1">12 <span style="font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 16px; font-weight: 500">分钟</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 0 18px">
+<span style="font-size: 14px; color: #6B5F55">余粮还够</span>
+<span style="font-family: 'SF Pro Rounded', 'Nunito', 'Segoe UI', -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.1">6 <span style="font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 16px; font-weight: 500">天</span></span>
+</div>
+</div>
+<a href="#s-Diary" data-go="Diary" style="flex: 0 0 236px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0 22px; border-radius: 22px; background: var(--accent); color: #2A2420; text-decoration: none">
+<span style="font-size: 14px; font-weight: 500">今日猫片已生成</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 700">看看今天的它
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A2420" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+</div>
+</div></section>
+<section class="scr" data-screen="Arrive" aria-label="Arrive"><div style="width: 1024px; height: 600px; display: flex; background: #F7F2EA; color: #2A2420; font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif, system-ui, sans-serif; overflow: hidden">
+<div style="position: relative; flex: 0 0 600px; height: 600px; overflow: hidden">
+<img src="https://crayxus.com.au/peeka-assets/arrive.jpg" alt="英短蓝猫凑近摄像头" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
+<div style="position: absolute; left: 96px; top: 60px; width: 390px; height: 470px; border: 3px solid var(--accent); border-radius: 36px"></div>
+<div style="position: absolute; left: 96px; top: 18px; display: flex; align-items: center; gap: 8px; background: var(--accent); color: #2A2420; padding: 6px 14px; border-radius: 999px; font-size: 15px; font-weight: 700">团团 · 认出来了</div>
+<div style="position: absolute; left: 20px; bottom: 20px; display: flex; align-items: center; gap: 8px; background: rgba(20,16,12,0.6); color: #FFFFFF; padding: 7px 14px; border-radius: 999px; font-size: 14px">
+<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="#FF6B5A"></circle></svg>
+实时画面 · 正在录今天的片段
+</div>
+</div>
+
+<div style="flex: 1 1 auto; box-sizing: border-box; padding: 44px 40px 36px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 16px; color: #6B5F55">下午 2:32 · 今天第 3 次来</span>
+<h1 style="margin: 0; font-size: 52px; font-weight: 900; line-height: 1.15">团团来啦</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A3F36">上次吃完过了 4 小时。先陪它玩一会儿，玩够了再开饭吧。</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<a href="#s-Play" data-go="Play" style="display: flex; align-items: center; justify-content: space-between; height: 84px; padding: 0 26px; border-radius: 24px; background: #2A2420; color: #FFFFFF; text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 26px; font-weight: 700">先玩一会</span><span style="font-size: 14px; opacity: 0.8">逗猫杆 · 约 3 分钟</span></span>
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c4-1 7-4 9-8s5-7 7-8"></path><path d="M20 4l-1 4"></path><path d="M20 4l-4 1"></path></svg>
+</a>
+<a href="#s-Meal" data-go="Meal" style="display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 26px; border-radius: 24px; background: #FFFFFF; border: 2px solid #E4DBCF; color: #2A2420; text-decoration: none">
+<span style="font-size: 22px; font-weight: 700">直接开饭</span>
+<span style="font-size: 15px; color: #6B5F55">今天还剩 2 份</span>
+</a>
+<button type="button" style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 6px; border: 0; background: transparent; font: inherit; font-size: 17px; color: #4A3F36; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A3F36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"></rect><path d="M16 10l5-3v10l-5-3"></path></svg>
+告诉主人团团来了
+</button>
+</div>
+</div>
+</div></section>
+<section class="scr" data-screen="Play" aria-label="Play"><div style="width: 1024px; height: 600px; position: relative; overflow: hidden; background: #2A2420; color: #FFFFFF; font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif, system-ui, sans-serif">
+<img src="https://crayxus.com.au/peeka-assets/play.jpg" alt="橘猫腾空扑向逗猫杆上的羽毛" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,16,12,0.55) 0%, rgba(20,16,12,0.15) 38%, rgba(20,16,12,0) 55%), linear-gradient(0deg, rgba(20,16,12,0.5) 0%, rgba(20,16,12,0) 30%)"></div>
+
+<div style="position: absolute; top: 24px; right: 32px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-shadow: 0 2px 12px rgba(0,0,0,0.45)">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="#FF6B5A"></circle></svg>逗猫中 · 羽毛 · 中速</span>
+<span style="font-family: 'SF Pro Rounded', 'Nunito', 'Segoe UI', -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 60px; line-height: 1">01:48</span>
+</div>
+
+<div style="position: absolute; top: 196px; left: 24px; width: 270px; box-sizing: border-box; padding: 20px 22px; border-radius: 24px; background: rgba(250,246,240,0.95); color: #2A2420; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 15px; color: #6B5F55">这一局</span>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px">扑了</span><span style="font-family: 'SF Pro Rounded', 'Nunito', 'Segoe UI', -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 34px">6 <span style="font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 15px; font-weight: 500">次</span></span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px">抓到了</span><span style="font-family: 'SF Pro Rounded', 'Nunito', 'Segoe UI', -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 34px">4 <span style="font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 15px; font-weight: 500">次</span></span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px">最高一跳</span><span style="font-family: 'SF Pro Rounded', 'Nunito', 'Segoe UI', -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 34px">≈32 <span style="font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 15px; font-weight: 500">cm</span></span></div>
+<div style="height: 1px; background: #E4DBCF"></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.45">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A2420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"></path></svg>
+<span>2 个精彩瞬间已存进今日猫片</span>
+</div>
+</div>
+
+<div style="position: absolute; left: 24px; right: 24px; bottom: 24px; display: flex; gap: 12px; align-items: stretch">
+<button type="button" style="height: 72px; padding: 0 24px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.5); background: rgba(20,16,12,0.45); color: #FFFFFF; font: inherit; font-size: 19px; font-weight: 500; cursor: pointer">慢一点</button>
+<button type="button" style="height: 72px; padding: 0 24px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.5); background: rgba(20,16,12,0.45); color: #FFFFFF; font: inherit; font-size: 19px; font-weight: 500; cursor: pointer">快一点</button>
+<button type="button" style="height: 72px; padding: 0 24px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.5); background: rgba(20,16,12,0.45); color: #FFFFFF; font: inherit; font-size: 19px; font-weight: 500; cursor: pointer">藏起来再出现</button>
+<a href="#s-Meal" data-go="Meal" style="margin-left: auto; display: flex; align-items: center; gap: 12px; height: 72px; padding: 0 30px; border-radius: 22px; background: var(--accent); color: #2A2420; text-decoration: none; font-size: 22px; font-weight: 700">玩够了，开饭
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A2420" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div></section>
+<section class="scr" data-screen="Meal" aria-label="Meal"><div style="width: 1024px; height: 600px; display: flex; background: #F7F2EA; color: #2A2420; font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif, system-ui, sans-serif; overflow: hidden">
+<div style="position: relative; flex: 0 0 540px; height: 600px; overflow: hidden">
+<img src="https://crayxus.com.au/peeka-assets/meal.jpg" alt="三花猫低头在不锈钢碗里吃饭" style="width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%">
+<div style="position: absolute; left: 20px; bottom: 20px; display: flex; align-items: center; gap: 8px; background: rgba(20,16,12,0.6); color: #FFFFFF; padding: 7px 14px; border-radius: 999px; font-size: 14px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
+正在播放：主人说的「开饭啦」
+</div>
+</div>
+
+<div style="flex: 1 1 auto; box-sizing: border-box; padding: 40px 40px 32px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 16px; color: #6B5F55">玩了 3 分钟，开饭</span>
+<h1 style="margin: 0; font-size: 46px; font-weight: 900; line-height: 1.15">花花，吃饭啦</h1>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; color: #6B5F55">这一顿出多少</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<button type="button" style="height: 76px; border-radius: 20px; border: 2px solid #E4DBCF; background: #FFFFFF; font: inherit; color: #2A2420; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-family: 'SF Pro Rounded', 'Nunito', 'Segoe UI', -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 28px; line-height: 1">1</span><span style="font-size: 13px; color: #6B5F55">份 · 约 10 g</span></button>
+<button type="button" aria-pressed="true" style="height: 76px; border-radius: 20px; border: 2px solid #2A2420; background: var(--accent); font: inherit; color: #2A2420; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-family: 'SF Pro Rounded', 'Nunito', 'Segoe UI', -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 28px; line-height: 1">2</span><span style="font-size: 13px">份 · 约 20 g</span></button>
+<button type="button" style="height: 76px; border-radius: 20px; border: 2px solid #E4DBCF; background: #FFFFFF; font: inherit; color: #2A2420; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-family: 'SF Pro Rounded', 'Nunito', 'Segoe UI', -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 28px; line-height: 1">3</span><span style="font-size: 13px; color: #6B5F55">份 · 约 30 g</span></button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span>今天已吃</span><span style="font-weight: 700">2 / 4 份</span></div>
+<div style="height: 12px; border-radius: 999px; background: #E9E0D3; overflow: hidden"><div style="width: 50%; height: 100%; border-radius: 999px; background: #2A2420"></div></div>
+<span style="font-size: 14px; color: #6B5F55">上一顿吃了 3 分钟，和平时差不多</span>
+</div>
+
+<button type="button" style="height: 80px; border-radius: 24px; border: 0; background: #2A2420; color: #FFFFFF; font: inherit; font-size: 26px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z"></path><path d="M8 7c0-1 1-2 1-3M12 7c0-1 1-2 1-3M16 7c0-1 1-2 1-3"></path></svg>
+出 2 份粮
+</button>
+</div>
+</div></section>
+<section class="scr" data-screen="Diary" aria-label="Diary"><div style="width: 1024px; height: 600px; box-sizing: border-box; padding: 24px; display: flex; gap: 24px; background: #F7F2EA; color: #2A2420; font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif, system-ui, sans-serif; overflow: hidden">
+<div style="position: relative; flex: 0 0 560px; border-radius: 28px; overflow: hidden; background: #2A2420">
+<img src="https://crayxus.com.au/peeka-assets/diary.jpg" alt="狸花猫在阳光窗台上打盹" style="width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,16,12,0.7) 0%, rgba(20,16,12,0) 50%)"></div>
+<div style="position: absolute; left: 28px; right: 28px; bottom: 26px; color: #FFFFFF; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 15px; opacity: 0.9">今日猫片 · 12 月 5 日</span>
+<span style="font-size: 30px; font-weight: 900; line-height: 1.2">晒太阳的一天</span>
+<span style="font-size: 14px; opacity: 0.9">58 秒 · 9 个瞬间</span>
+</div>
+<button type="button" aria-label="播放今日猫片" style="flex: 0 0 72px; width: 72px; height: 72px; border-radius: 50%; border: 0; background: var(--accent); cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#2A2420"></path></svg>
+</button>
+</div>
+</div>
+
+<div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div style="flex: 1 1 auto; background: #FFFFFF; border-radius: 28px; padding: 26px 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; color: #6B5F55">虎子的日记</span>
+<p style="margin: 0; font-family: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', serif; font-size: 19px; line-height: 1.85; color: #2A2420">今天早饭吃得有点慢，因为窗台的太阳太好了。下午那根羽毛又来了，我扑了 6 次，抓到 4 次，最高那一下我自己都吓一跳。晚饭前铲屎的在屏幕里跟我打了招呼，我假装没看见，其实偷偷看了好久。</p>
+<span style="font-size: 13px; color: #6B5F55">根据今天的画面和记录写的，猜猜它在想什么</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #6B5F55">来吃饭</span><span style="font-family: 'SF Pro Rounded', 'Nunito', 'Segoe UI', -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 26px">4 次</span></div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #6B5F55">一起玩</span><span style="font-family: 'SF Pro Rounded', 'Nunito', 'Segoe UI', -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 26px">12 分钟</span></div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #6B5F55">状态</span><span style="font-size: 16px; font-weight: 700; line-height: 2.1; white-space: nowrap">和平时一样</span></div>
+</div>
+<a href="#s-Main" data-go="Main" style="height: 60px; border-radius: 20px; background: #2A2420; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 19px; font-weight: 700">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>
+发到手机，分享给家人
+</a>
+</div>
+</div></section>
+</div></div>
+</div>
+<div class="tabs" role="group" aria-label="切换屏幕"><button type="button" class="tab" data-go="Main"><b>待机 · 相框</b><span>Home</span></button><button type="button" class="tab" data-go="Arrive"><b>它来啦</b><span>Arrival</span></button><button type="button" class="tab" data-go="Play"><b>先玩</b><span>Play</span></button><button type="button" class="tab" data-go="Meal"><b>再吃</b><span>Meal</span></button><button type="button" class="tab" data-go="Diary"><b>今日猫片</b><span>Daily film</span></button></div>
+<p class="note">不点的话每 7 秒自动换一屏 · 图片和数据为演示内容</p>
+</div></section>
+
+<section class="block" id="how"><div class="wrap">
+<h2>怎么用</h2>
+<p class="h2en">How it works</p>
+<div class="trio">
+<div class="card"><img src="https://crayxus.com.au/peeka-assets/play.jpg" alt="橘猫跳起来扑羽毛" loading="lazy"><div><h3>先玩</h3><p class="cen">Play first</p><p>摄像头认出是谁来了，屏幕先邀请它玩一会。扑了几次、抓到几次、最高跳多高，都会记下来。</p></div></div>
+<div class="card"><img src="https://crayxus.com.au/peeka-assets/meal.jpg" alt="三花猫在不锈钢碗里吃饭" loading="lazy"><div><h3>再吃</h3><p class="cen">Then eat</p><p>玩够了再出粮，按每只的份量来。吃了几顿、每顿吃多久，和平时比有没有变化，一眼就能看到。</p></div></div>
+<div class="card"><img src="https://crayxus.com.au/peeka-assets/diary.jpg" alt="狸花猫在窗台打盹" loading="lazy"><div><h3>被看见</h3><p class="cen">Be seen</p><p>每天自动挑出最好看的几个瞬间，剪成一段猫片，配一篇用它口吻写的日记，可以发给家人。</p></div></div>
+</div>
+</div></section>
+
+<section class="block" id="spec"><div class="wrap duo">
+<img src="https://crayxus.com.au/peeka-assets/combo_studio.jpg" alt="瞄瞄屏和白色喂食器并排的产品图" loading="lazy">
+<div>
+<h2>参数</h2>
+<p class="h2en">First prototype</p>
+<dl>
+<dt>屏幕</dt><dd>7 英寸触摸屏，1024 × 600</dd>
+<dt>摄像头</dt><dd>两颗，额头位置，像一对眼睛</dd>
+<dt>连接</dt><dd>Wi-Fi，接入现有智能喂食器</dd>
+<dt>识别</dt><dd>在家里的电脑上处理，画面默认留在家庭网络</dd>
+<dt>外壳</dt><dd>哑光暖白，大圆角，和喂食器放在一起不突兀</dd>
+<dt>状态</dt><dd>原型阶段，界面与图片为概念效果图</dd>
+</dl>
+</div>
+</div></section>
+
+<div class="wrap"><footer>瞄瞄 Peeka 为产品概念演示，页面图片为效果图，功能以实际产品为准。<br>© 2026 THE NEWBILITY PTY LTD · Crayxus</footer></div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage'), inner=document.getElementById('stageIn');
+  function fit(){ inner.style.transform='scale('+(stage.clientWidth/1024)+')'; }
+  window.addEventListener('resize',fit); fit();
+  var order=['Main', 'Arrive', 'Play', 'Meal', 'Diary'], cur=0, timer=null, touched=false;
+  function show(name){
+    var i=order.indexOf(name); if(i<0) return; cur=i;
+    document.querySelectorAll('.scr').forEach(function(s){ s.classList.toggle('on', s.dataset.screen===name); });
+    document.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-pressed', t.dataset.go===name?'true':'false'); });
+  }
+  function auto(){ clearInterval(timer); timer=setInterval(function(){ if(!touched) show(order[(cur+1)%order.length]); },7000); }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-go]'); if(!t) return;
+    e.preventDefault(); touched=true; show(t.dataset.go);
+    clearTimeout(window.__pk); window.__pk=setTimeout(function(){ touched=false; },20000);
+  });
+  var W=['日','一','二','三','四','五','六'];
+  function clock(){
+    var d=new Date(), h=d.getHours(), m=d.getMinutes();
+    document.querySelectorAll('[data-clock]').forEach(function(el){ el.textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m; });
+    document.querySelectorAll('[data-date]').forEach(function(el){ el.textContent=(d.getMonth()+1)+' 月 '+d.getDate()+' 日 周'+W[d.getDay()]; });
+  }
+  clock(); setInterval(clock,15000);
+  show('Main'); auto();
+})();
+</script>
+</body>
+</html>
