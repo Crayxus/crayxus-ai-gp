@@ -900,5 +900,27 @@
   "page": "daily-20261216-fumelier-smoke-seasoner.html",
   "og": "og-daily-20261216-fumelier-smoke-seasoner.jpg",
   "poster": "daily/20261216/fumelier-smoke-seasoner-poster.jpg"
+ },
+ {
+  "date": "2026-12-17",
+  "slug": "tidal-pulse",
+  "nameCn": "听澜",
+  "nameEn": "TidalPulse",
+  "category": "水下触觉通信装置",
+  "tagline": "把方向，写进皮肤",
+  "page": "daily-20261217-tidal-pulse.html",
+  "og": "og-daily-20261217-tidal-pulse.jpg",
+  "poster": "daily/20261217/tidal-pulse-poster.jpg"
+ },
+ {
+  "date": "2026-12-17",
+  "slug": "shadow-paw",
+  "nameCn": "弄影",
+  "nameEn": "ShadowPaw",
+  "category": "宠物光斑动态玩伴",
+  "tagline": "让光斑，学会逃跑",
+  "page": "daily-20261217-shadow-paw.html",
+  "og": "og-daily-20261217-shadow-paw.jpg",
+  "poster": "daily/20261217/shadow-paw-poster.jpg"
  }
 ]
