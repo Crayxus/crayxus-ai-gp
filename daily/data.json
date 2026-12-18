@@ -922,5 +922,27 @@
   "page": "daily-20261217-shadow-paw.html",
   "og": "og-daily-20261217-shadow-paw.jpg",
   "poster": "daily/20261217/shadow-paw-poster.jpg"
+ },
+ {
+  "date": "2026-12-18",
+  "slug": "cloud-roost",
+  "nameCn": "栖云",
+  "nameEn": "CloudPerch",
+  "category": "个人悬浮飞行平台",
+  "tagline": "把露台，停进云里",
+  "page": "daily-20261218-cloud-roost.html",
+  "og": "og-daily-20261218-cloud-roost.jpg",
+  "poster": "daily/20261218/cloud-roost-poster.jpg"
+ },
+ {
+  "date": "2026-12-18",
+  "slug": "flow-nest",
+  "nameCn": "枕流",
+  "nameEn": "FlowNest",
+  "category": "自适应休息舱",
+  "tagline": "让身体，被水流托住",
+  "page": "daily-20261218-flow-nest.html",
+  "og": "og-daily-20261218-flow-nest.jpg",
+  "poster": "daily/20261218/flow-nest-poster.jpg"
  }
 ]
