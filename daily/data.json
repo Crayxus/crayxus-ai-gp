@@ -944,5 +944,27 @@
   "page": "daily-20261218-flow-nest.html",
   "og": "og-daily-20261218-flow-nest.jpg",
   "poster": "daily/20261218/flow-nest-poster.jpg"
+ },
+ {
+  "date": "2026-12-19",
+  "slug": "scalelock-wearable-guard",
+  "nameCn": "逆鳞",
+  "nameEn": "ScaleLock",
+  "category": "可穿戴柔性护具",
+  "tagline": "摔倒瞬间，衣甲自锁",
+  "page": "daily-20261219-scalelock-wearable-guard.html",
+  "og": "og-daily-20261219-scalelock-wearable-guard.jpg",
+  "poster": "daily/20261219/scalelock-wearable-guard-poster.jpg"
+ },
+ {
+  "date": "2026-12-19",
+  "slug": "tingyun-aerostat-cabin",
+  "nameCn": "停云",
+  "nameEn": "Nimbus",
+  "category": "系留飞艇旅居舱",
+  "tagline": "把家，泊在云上",
+  "page": "daily-20261219-tingyun-aerostat-cabin.html",
+  "og": "og-daily-20261219-tingyun-aerostat-cabin.jpg",
+  "poster": "daily/20261219/tingyun-aerostat-cabin-poster.jpg"
  }
 ]
