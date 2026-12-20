@@ -966,5 +966,27 @@
   "page": "daily-20261219-tingyun-aerostat-cabin.html",
   "og": "og-daily-20261219-tingyun-aerostat-cabin.jpg",
   "poster": "daily/20261219/tingyun-aerostat-cabin-poster.jpg"
+ },
+ {
+  "date": "2026-12-20",
+  "slug": "sliver-warden",
+  "nameCn": "隙守",
+  "nameEn": "SliverWarden",
+  "category": "家居缝隙维护机器人",
+  "tagline": "把尘隙交给一道光",
+  "page": "daily-20261220-sliver-warden.html",
+  "og": "og-daily-20261220-sliver-warden.jpg",
+  "poster": "daily/20261220/sliver-warden-poster.jpg"
+ },
+ {
+  "date": "2026-12-20",
+  "slug": "pneuma-score",
+  "nameCn": "息谱",
+  "nameEn": "PneumaScore",
+  "category": "呼吸驱动电子吹奏乐器",
+  "tagline": "把呼吸吹成谱",
+  "page": "daily-20261220-pneuma-score.html",
+  "og": "og-daily-20261220-pneuma-score.jpg",
+  "poster": "daily/20261220/pneuma-score-poster.jpg"
  }
 ]
