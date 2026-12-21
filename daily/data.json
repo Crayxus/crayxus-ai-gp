@@ -988,5 +988,27 @@
   "page": "daily-20261220-pneuma-score.html",
   "og": "og-daily-20261220-pneuma-score.jpg",
   "poster": "daily/20261220/pneuma-score-poster.jpg"
+ },
+ {
+  "date": "2026-12-21",
+  "slug": "frosticle",
+  "nameCn": "霜晶",
+  "nameEn": "Frosticle",
+  "category": "户外集水与微光装置",
+  "tagline": "在沙漠里摘一颗露",
+  "page": "daily-20261221-frosticle.html",
+  "og": "og-daily-20261221-frosticle.jpg",
+  "poster": "daily/20261221/frosticle-poster.jpg"
+ },
+ {
+  "date": "2026-12-21",
+  "slug": "wave-scale",
+  "nameCn": "波鳞",
+  "nameEn": "WaveScale",
+  "category": "水中阻力训练泳衣",
+  "tagline": "把水穿成负重",
+  "page": "daily-20261221-wave-scale.html",
+  "og": "og-daily-20261221-wave-scale.jpg",
+  "poster": "daily/20261221/wave-scale-poster.jpg"
  }
 ]
