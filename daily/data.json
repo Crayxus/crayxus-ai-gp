@@ -1010,5 +1010,27 @@
   "page": "daily-20261221-wave-scale.html",
   "og": "og-daily-20261221-wave-scale.jpg",
   "poster": "daily/20261221/wave-scale-poster.jpg"
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "waystone-pendant",
+  "nameCn": "指极",
+  "nameEn": "Waystone",
+  "category": "随身指向终端",
+  "tagline": "所念之处，掌心有向",
+  "page": "daily-20261222-waystone-pendant.html",
+  "og": "og-daily-20261222-waystone-pendant.jpg",
+  "poster": "daily/20261222/waystone-pendant-poster.jpg"
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "helioleaf-canopy",
+  "nameCn": "摇光",
+  "nameEn": "Helioleaf",
+  "category": "城市公共设施",
+  "tagline": "让街道自己转动荫凉",
+  "page": "daily-20261222-helioleaf-canopy.html",
+  "og": "og-daily-20261222-helioleaf-canopy.jpg",
+  "poster": "daily/20261222/helioleaf-canopy-poster.jpg"
  }
 ]
