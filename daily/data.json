@@ -1032,5 +1032,27 @@
   "page": "daily-20261222-helioleaf-canopy.html",
   "og": "og-daily-20261222-helioleaf-canopy.jpg",
   "poster": "daily/20261222/helioleaf-canopy-poster.jpg"
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "savor-drops",
+  "nameCn": "味悬",
+  "nameEn": "SavorDrops",
+  "category": "声悬浮调味装置",
+  "tagline": "让调味，悬浮落盘",
+  "page": "daily-20261223-savor-drops.html",
+  "og": "og-daily-20261223-savor-drops.jpg",
+  "poster": "daily/20261223/savor-drops-poster.jpg"
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "tensiloom",
+  "nameCn": "织梁",
+  "nameEn": "Tensiloom",
+  "category": "结构力学教育装置",
+  "tagline": "软绳搭出承重桥",
+  "page": "daily-20261223-tensiloom.html",
+  "og": "og-daily-20261223-tensiloom.jpg",
+  "poster": "daily/20261223/tensiloom-poster.jpg"
  }
 ]
