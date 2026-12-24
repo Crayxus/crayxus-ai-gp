@@ -1054,5 +1054,27 @@
   "page": "daily-20261223-tensiloom.html",
   "og": "og-daily-20261223-tensiloom.jpg",
   "poster": "daily/20261223/tensiloom-poster.jpg"
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "eitoken-remote-pet-touch",
+  "nameCn": "遥抚",
+  "nameEn": "PawHug",
+  "category": "宠物远程触觉互动装备",
+  "tagline": "把抚摸，传回家",
+  "page": "daily-20261224-eitoken-remote-pet-touch.html",
+  "og": "og-daily-20261224-eitoken-remote-pet-touch.jpg",
+  "poster": "daily/20261224/eitoken-remote-pet-touch-poster.jpg"
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "eitoken-desk-arm",
+  "nameCn": "佐物",
+  "nameEn": "DeskArm",
+  "category": "桌面协作机械臂",
+  "tagline": "让桌面，多一只手",
+  "page": "daily-20261224-eitoken-desk-arm.html",
+  "og": "og-daily-20261224-eitoken-desk-arm.jpg",
+  "poster": "daily/20261224/eitoken-desk-arm-poster.jpg"
  }
 ]
