@@ -71,7 +71,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:20px}
 <header>
   <img class="hero" src="eitoken-dock-hero.jpg" alt="EI DOCK D7 调试供电底座">
   <div class="htxt">
-    <div class="eyebrow">EI TOKEN 配套硬件 · 设计方案 v2</div>
+    <div class="eyebrow">EiToken 配套硬件 · 设计方案 v2</div>
     <h1>EI DOCK D7　调试供电底座</h1>
     <p class="sub">一根线接电脑，七路独立供电，3.3V 到 24V 全覆盖，每一路的电流平台都看得见</p>
     <div class="tags">
@@ -90,8 +90,8 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:20px}
     <li>树莓派 5 要 <b>5V/5A</b>、Jetson Orin Nano 要 <b>19V</b>、工业步进驱动器要 <b>24V</b>——桌上摆一堆各不相同的适配器。</li>
     <li>市售 USB Hub <b>从电脑那个口取电</b>，再怎么分还是那 500mA。</li>
   </ul>
-  <div class="note"><b>定义：</b>数据走 Hub 直通电脑，供电完全独立，3.3V 到 24V 一台全包，每一路可测量、可开关、可被 EI TOKEN 读取和控制。</div>
-  <p>单做电源是红海。差异化不在供电，在于<b>它自己是一台 EI TOKEN 认得出的设备</b>——平台知道每个口挂了什么、吃多少电、哪一路过流。做电源的厂商做不了这件事，因为他们没有平台。</p>
+  <div class="note"><b>定义：</b>数据走 Hub 直通电脑，供电完全独立，3.3V 到 24V 一台全包，每一路可测量、可开关、可被 EiToken 读取和控制。</div>
+  <p>单做电源是红海。差异化不在供电，在于<b>它自己是一台 EiToken 认得出的设备</b>——平台知道每个口挂了什么、吃多少电、哪一路过流。做电源的厂商做不了这件事，因为他们没有平台。</p>
 </section>
 
 <section>
@@ -166,7 +166,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:20px}
   CH1-CH4         CH5        CH6        CH7
   USB-A ×4      USB-C PD   螺丝端子    DC 桶插
 
-   INA3221 ×3 ─ I2C ─► ESP32-S3 ─► USB CDC ─► EI TOKEN
+   INA3221 ×3 ─ I2C ─► ESP32-S3 ─► USB CDC ─► EiToken
                           ├─► 7× 使能 + 故障回读
                           ├─► OLED + 旋钮 + 14× LED
                           └─► NTC ×2 过温降载
@@ -213,7 +213,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:20px}
   <div class="bad"><b>红线：CH6 / CH7 绝不自动升压。</b>5V 的板子给 24V，一秒钟就废，而大多数设备不会告诉你它要多少伏。
   <ul style="margin:6px 0 0">
     <li>上电默认永远 <b>5.0V</b>，不记忆上次的高压档</li>
-    <li>切高压必须：旋钮<b>按下确认</b>，或 EI TOKEN 下发明确指令</li>
+    <li>切高压必须：旋钮<b>按下确认</b>，或 EiToken 下发明确指令</li>
     <li>高压档该路 LED <b>常亮黄色</b>，OLED 顶栏显示警示条</li>
     <li>调压<b>先断输出再改设定值再上电</b>，绝不带载调压</li>
     <li>上电先 5V 软启动再爬升，电流异常立即回落断开</li>
@@ -223,7 +223,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:20px}
 
 <section>
   <h2><span class="n">7</span>固件与平台协议</h2>
-  <p>主控选 ESP32-S3 不是因为最便宜（CH32V203 更便宜），而是因为 <b>EI TOKEN 已经完整支持它</b>：这台底座本身就是平台能一键烧录的设备，固件更新走平台；原生 USB CDC 免驱；VID 0x303A 一插上就被认出。</p>
+  <p>主控选 ESP32-S3 不是因为最便宜（CH32V203 更便宜），而是因为 <b>EiToken 已经完整支持它</b>：这台底座本身就是平台能一键烧录的设备，固件更新走平台；原生 USB CDC 免驱；VID 0x303A 一插上就被认出。</p>
   <pre><span class="c"># 握手</span>
 &gt; <span class="k">ID</span>
 &lt; <span class="s">EITDOCK v1 sn=D7A7F2C1 ch=7 vin=24.1 src=dc pmax=150</span>
@@ -297,7 +297,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:20px}
   </div>
 </section>
 
-<footer>EI TOKEN 配套硬件 · EI DOCK D7 · 内部讨论稿　｜　黄色标注处待定，成本以供应商报价为准</footer>
+<footer>EiToken 配套硬件 · EI DOCK D7 · 内部讨论稿　｜　黄色标注处待定，成本以供应商报价为准</footer>
 
 </div>
 </body>
