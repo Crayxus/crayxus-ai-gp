@@ -1076,5 +1076,27 @@
   "page": "daily-20261224-eitoken-desk-arm.html",
   "og": "og-daily-20261224-eitoken-desk-arm.jpg",
   "poster": "daily/20261224/eitoken-desk-arm-poster.jpg"
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "tide-rest",
+  "nameCn": "枕汐",
+  "nameEn": "RestTide",
+  "category": "呼吸节律陪护颈枕",
+  "tagline": "让呼吸，如潮汐起伏",
+  "page": "daily-20261225-tide-rest.html",
+  "og": "og-daily-20261225-tide-rest.jpg",
+  "poster": "daily/20261225/tide-rest-poster.jpg"
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "steed",
+  "nameCn": "奔霄",
+  "nameEn": "Steed",
+  "category": "四足骑乘载具",
+  "tagline": "跨上它，如行山野",
+  "page": "daily-20261225-steed.html",
+  "og": "og-daily-20261225-steed.jpg",
+  "poster": "daily/20261225/steed-poster.jpg"
  }
 ]
