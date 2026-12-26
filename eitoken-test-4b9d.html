@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EiToken 交付测试清单</title>
+<title>EIToken 交付测试清单</title>
 <style>
 :root{
   --bg:#F5F7FA;--sheet:#FFFFFF;--ink:#16202E;--mute:#66717F;--dim:#9AA3B2;--line:#DDE3EC;--line-soft:#EBEFF5;
@@ -70,7 +70,7 @@ td .note{width:100%;min-width:120px;border:1px solid var(--line);border-radius:7
 
 <div class="wrap">
 <header>
-  <div class="eyebrow">EiToken · 交付验收</div>
+  <div class="eyebrow">EIToken · 交付验收</div>
   <h1>交付测试清单 · 首批机构版</h1>
   <p class="sub">首批机构用 Arduino、ESP32、树莓派、地瓜 RDK，本轮只测这四类。给一位没参与开发的测试员用。从一台<b>全新安装的电脑</b>开始，按编号逐条做，每条填结果和备注。做完点「复制结果」发回来。P0 全过才能交付。</p>
 </header>
@@ -91,7 +91,7 @@ td .note{width:100%;min-width:120px;border:1px solid var(--line);border-radius:7
   <h2><span class="tag">0</span>准备</h2>
   <h3>测试环境（缺一样就在备注里写明）</h3>
   <div class="kv">
-    <span>电脑 A</span><div><b>全新 Windows 11</b>（新装系统或新账户，从没装过 Arduino IDE、驱动、EiToken）。Chrome 或 Edge 最新版。能上网。</div>
+    <span>电脑 A</span><div><b>全新 Windows 11</b>（新装系统或新账户，从没装过 Arduino IDE、驱动、EIToken）。Chrome 或 Edge 最新版。能上网。</div>
     <span>账号</span><div>A 节用自己的邮箱新注册（测注册流程）。其余各节用内部测试账号 <b>test1@eitoken.ai</b> / <b>test2@eitoken.ai</b>，密码都是 <b>123456</b>：额度无限，握手功能只对这两个账号开放。</div>
     <span>板子</span><div><b>本轮只测四类（首批机构用的）</b>：Arduino Uno、Arduino Nano（旧 bootloader 版）· ESP32 DevKit（CH340 或 CP2102）、ESP32-S3 DevKitC · 树莓派 4 或 5（烧好官方系统的 SD 卡）· 地瓜 RDK X5（烧好官方系统）· 一块 USB-TTL 小板（CH340，接树莓派调试口用）· 机构用的 Arduino 套件（mBot 或传感器套件，有就带上）</div>
     <span>元件</span><div>LED + 220Ω · 按键 · SG90 舵机 · DHT22 · 超声波 HC-SR04 · 0.96 寸 OLED · 杜邦线 · 面包板 · USB 摄像头（RDK / 树莓派视觉演示）</div>
@@ -256,7 +256,7 @@ paint();
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
 document.getElementById('btnClear').onclick=()=>{state={};save();rows.forEach(tr=>{tr.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);tr.querySelector('.note').value=''});testerEl.value='';paint();toast('已清空')};
 document.getElementById('btnCopy').onclick=async()=>{
-  const lines=[`EiToken 交付测试结果 · ${state.__tester||'（未填测试员）'} · ${new Date().toLocaleString('zh-CN')}`,
+  const lines=[`EIToken 交付测试结果 · ${state.__tester||'（未填测试员）'} · ${new Date().toLocaleString('zh-CN')}`,
     `通过 ${nOk.textContent} / 失败 ${nBad.textContent} / 跳过 ${nSkip.textContent} / P0 未过 ${nP0.textContent}`,''];
   S.forEach(sec=>{lines.push(`[${sec.id}] ${sec.nm}`);sec.t.forEach(([id,p])=>{const st=state[id]||{};lines.push(`  ${id} ${p} ${st.r==='ok'?'通过':st.r==='bad'?'失败':st.r==='skip'?'跳过':'未做'}${st.n?'  — '+st.n:''}`)});lines.push('')});
   const txt=lines.join('\n');
