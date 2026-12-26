@@ -1098,5 +1098,27 @@
   "page": "daily-20261225-steed.html",
   "og": "og-daily-20261225-steed.jpg",
   "poster": "daily/20261225/steed-poster.jpg"
+ },
+ {
+  "date": "2026-12-26",
+  "slug": "landisle",
+  "nameCn": "陆屿",
+  "nameEn": "Landisle",
+  "category": "移动生态岛屿舱",
+  "tagline": "把一座岛，开进荒原",
+  "page": "daily-20261226-landisle.html",
+  "og": "og-daily-20261226-landisle.jpg",
+  "poster": "daily/20261226/landisle-poster.jpg"
+ },
+ {
+  "date": "2026-12-26",
+  "slug": "pearlpod",
+  "nameCn": "鲛室",
+  "nameEn": "Pearlpod",
+  "category": "水下私享舱",
+  "tagline": "把书房，沉进海里",
+  "page": "daily-20261226-pearlpod.html",
+  "og": "og-daily-20261226-pearlpod.jpg",
+  "poster": "daily/20261226/pearlpod-poster.jpg"
  }
 ]
