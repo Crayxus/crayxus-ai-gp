@@ -1120,5 +1120,27 @@
   "page": "daily-20261226-pearlpod.html",
   "og": "og-daily-20261226-pearlpod.jpg",
   "poster": "daily/20261226/pearlpod-poster.jpg"
+ },
+ {
+  "date": "2026-12-28",
+  "slug": "flow-balance",
+  "nameCn": "流衡",
+  "nameEn": "FlowBalance",
+  "category": "动态惯性训练球",
+  "tagline": "让重心，流动起来",
+  "page": "daily-20261228-flow-balance.html",
+  "og": "og-daily-20261228-flow-balance.jpg",
+  "poster": "daily/20261228/flow-balance-poster.jpg"
+ },
+ {
+  "date": "2026-12-28",
+  "slug": "sonic-isle",
+  "nameCn": "音屿",
+  "nameEn": "Sonic Isle",
+  "category": "可穿戴定向声场装置",
+  "tagline": "把声音，圈成岛屿",
+  "page": "daily-20261228-sonic-isle.html",
+  "og": "og-daily-20261228-sonic-isle.jpg",
+  "poster": "daily/20261228/sonic-isle-poster.jpg"
  }
 ]
