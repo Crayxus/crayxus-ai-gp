@@ -1142,5 +1142,27 @@
   "page": "daily-20261228-sonic-isle.html",
   "og": "og-daily-20261228-sonic-isle.jpg",
   "poster": "daily/20261228/sonic-isle-poster.jpg"
+ },
+ {
+  "date": "2026-12-29",
+  "slug": "aerogill-biofilter",
+  "nameCn": "翕风",
+  "nameEn": "AEROGILL",
+  "category": "城市空气净化与微风装置",
+  "tagline": "风过，城市换一口气",
+  "page": "daily-20261229-aerogill-biofilter.html",
+  "og": "og-daily-20261229-aerogill-biofilter.jpg",
+  "poster": "daily/20261229/aerogill-biofilter-poster.jpg"
+ },
+ {
+  "date": "2026-12-29",
+  "slug": "silknest-fabric-robot",
+  "nameCn": "栖帛",
+  "nameEn": "SILKNEST",
+  "category": "家居织物护理机器人",
+  "tagline": "让每寸织物，学会自己呼吸",
+  "page": "daily-20261229-silknest-fabric-robot.html",
+  "og": "og-daily-20261229-silknest-fabric-robot.jpg",
+  "poster": "daily/20261229/silknest-fabric-robot-poster.jpg"
  }
 ]
