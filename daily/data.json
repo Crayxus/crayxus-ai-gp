@@ -1164,5 +1164,27 @@
   "page": "daily-20261229-silknest-fabric-robot.html",
   "og": "og-daily-20261229-silknest-fabric-robot.jpg",
   "poster": "daily/20261229/silknest-fabric-robot-poster.jpg"
+ },
+ {
+  "date": "2026-12-30",
+  "slug": "moyun-cloud-maker",
+  "nameCn": "摹云",
+  "nameEn": "NIMBLOOM",
+  "category": "儿童气象交互装置",
+  "tagline": "捏一朵会下雨的云",
+  "page": "daily-20261230-moyun-cloud-maker.html",
+  "og": "og-daily-20261230-moyun-cloud-maker.jpg",
+  "poster": "daily/20261230/moyun-cloud-maker-poster.jpg"
+ },
+ {
+  "date": "2026-12-30",
+  "slug": "yintu-trail-tendril",
+  "nameCn": "引途",
+  "nameEn": "TRAILTENDRIL",
+  "category": "户外路径绳装备",
+  "tagline": "一条会自己找路的绳",
+  "page": "daily-20261230-yintu-trail-tendril.html",
+  "og": "og-daily-20261230-yintu-trail-tendril.jpg",
+  "poster": "daily/20261230/yintu-trail-tendril-poster.jpg"
  }
 ]
