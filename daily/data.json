@@ -1186,5 +1186,27 @@
   "page": "daily-20261230-yintu-trail-tendril.html",
   "og": "og-daily-20261230-yintu-trail-tendril.jpg",
   "poster": "daily/20261230/yintu-trail-tendril-poster.jpg"
+ },
+ {
+  "date": "2026-12-31",
+  "slug": "strata-desk",
+  "nameCn": "层析",
+  "nameEn": "StrataDesk",
+  "category": "桌面信息实体化工作台",
+  "tagline": "把窗口，拆成岩层",
+  "page": "daily-20261231-strata-desk.html",
+  "og": "og-daily-20261231-strata-desk.jpg",
+  "poster": "daily/20261231/strata-desk-poster.jpg"
+ },
+ {
+  "date": "2026-12-31",
+  "slug": "trace-lume",
+  "nameCn": "踪光",
+  "nameEn": "TraceLume",
+  "category": "随身轨迹光绘设备",
+  "tagline": "把走过的路，亮给夜看",
+  "page": "daily-20261231-trace-lume.html",
+  "og": "og-daily-20261231-trace-lume.jpg",
+  "poster": "daily/20261231/trace-lume-poster.jpg"
  }
 ]
