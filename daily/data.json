@@ -1230,5 +1230,27 @@
   "page": "daily-20270101-lumen-court.html",
   "og": "og-daily-20270101-lumen-court.jpg",
   "poster": "daily/20270101/lumen-court-poster.jpg"
+ },
+ {
+  "date": "2027-01-02",
+  "slug": "spectra-pin",
+  "nameCn": "知微",
+  "nameEn": "SpectraPin",
+  "category": "随身光谱感知终端",
+  "tagline": "把成分别在衣领",
+  "page": "daily-20270102-spectra-pin.html",
+  "og": "og-daily-20270102-spectra-pin.jpg",
+  "poster": "daily/20270102/spectra-pin-poster.jpg"
+ },
+ {
+  "date": "2027-01-02",
+  "slug": "chrono-column",
+  "nameCn": "岁藏",
+  "nameEn": "ChronoColumn",
+  "category": "城市公共记忆装置",
+  "tagline": "把此刻种进街角",
+  "page": "daily-20270102-chrono-column.html",
+  "og": "og-daily-20270102-chrono-column.jpg",
+  "poster": "daily/20270102/chrono-column-poster.jpg"
  }
 ]
